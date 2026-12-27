@@ -28,7 +28,7 @@
 - **双端同源**：Windows exe 与 Android apk 在编译期内嵌同一份 Blender 导出的模型资产 `skyforge_models.bin`（43 个机体条目：39 架玩家机 + 4 架赤隼敌机涂装，约 8.0 MB），两端外观完全一致；
 - **5 张战区地图**：曙光群岛、北境冰原、赤岩熔漠、幽蓝夜海，以及新增的 **霓虹都会 NEON HARBOR CITY**（滨海大都会天际线 + 摩天楼群 + 霓虹灯带，通用地图且为民航航线模式专属空域），各有独立地形、岛屿、航点、云层与天空配色；
 - **4 种玩法模式**：巡航训练 / 制空对抗 / 极速穿环 / **民航航线**；前三种可与 5 张地图自由组合（15 种），民航航线固定执飞霓虹都会；
-- **航空公司经营 + 1000 项科技点**：驾驶客机穿越 8 个城市航点、返场对准 36 号跑道平稳着陆 → 按着陆评分与准点情况结算金钱与科技点；**制空对抗每击落 1 架敌机 +￥5,000、极速穿环每穿过 1 个光环 +￥5,000**（实时入账并自动存档）；金钱可购买 A320neo / 787-9 解锁高额订单，科技点可在 10 大类 × 100 项 = 1000 项科技树中升级（加成作用于全部飞行、着陆与战斗），进度自动存档；
+- **航空公司经营 + 1000 项科技点**：驾驶客机穿越 8 个城市航点、返场对准 36 号跑道平稳着陆 → 按着陆评分与准点情况结算金钱与科技点；**制空对抗每击落 1 架敌机 +￥5,000、极速穿环每穿过 1 个光环 +￥5,000**（实时入账并自动存档）；金钱可购买 A320neo / 787-9 解锁高额订单，也可在「科技树」页直接用金币兑换科技点（**￥500 → 10 点、￥2,500 → 55 点、￥10,000 → 250 点**，大额档位加赠 +10% / +25%）；科技点可在 10 大类 × 100 项 = 1000 项科技树中升级（加成作用于全部飞行、着陆与战斗），进度自动存档；
 - **光追风格画面**：海面实时平面反射、软阴影、HDR + 4× MSAA、两级泛光、ACES 色调映射、程序化 HDR 天空与体积云；
 - **零外部依赖**：没有一张图片、一个模型文件或字体文件——飞机模型是内嵌的 Blender 二进制资产，其余全部在启动时程序化生成。
 
@@ -39,9 +39,10 @@
 - 完整空战闭环：机炮、锁定式空空导弹、来袭告警（RWR）、热焰弹诱骗、敌机 AI（巡航/追踪/规避）、两波敌机、S/A/B/C/D 评级；
 - 无限弹药（机炮 / 导弹 / 热焰弹只需等冷却，数量不减）；
 - **击落 / 穿环现金奖励**：制空对抗每击落 1 架敌机 +￥5,000，极速穿环每穿过 1 个光环 +￥5,000；事件发生当帧直接入账到航空公司资金并写入存档（中途退出也保留），Toast、HUD 状态行「奖金 ￥xx」与结算面板底部奖励条实时显示本局累计奖金（固定金额，不乘科技倍率）；
+- **金币兑换科技点**：航空公司面板「科技树」页底部新增金色「金币兑换科技点 · CASH → TECH POINTS」面板，三个档位一键把资金换成科技点——`￥500 → 10`、`￥2,500 → 55（+10%）`、`￥10,000 → 250（+25%）`，基础比率 ￥50 = 1 科技点；到账即时计入可用科技点 / 累计科技点并自动存档，资金不足的档位按钮置灰、点击提示「无法兑换科技点：资金不足」且不扣款；兑换为固定比率，不乘商业运营 / 客舱服务倍率；
 - **加力推力翻倍 + 武器冷却减半**：节流 > 93% 的加力额外推力由 +30% 上调到 +60%，开加力平飞极速约 1.26× 标称极速（原 1.14×）；机炮射击间隔减半，导弹发射冷却由 1.05 s 减半到 0.52 s；
 - **作者密码 `7878` 三档循环**：标准 → 「作者模式」（**无限机炮 + 推力 129**）→ 「超推狂暴」（39 架全机增益）→ 标准；
-- **民航航线 + 航空公司面板**：机库按 `L`（或点顶栏「航空公司」）打开全屏面板，含「概览 / 航线订单 / 机队 / 科技树」四个页签——接单、买机、单类升级 / 本类一键 / 全局一键（最便宜优先）升级；8 条城市环线订单（￥2,600 ～ ￥26,000）、3 架客机（C919 默认拥有，A320neo ￥16,800，787-9 ￥68,000）、10 大类共 1000 项科技点；
+- **民航航线 + 航空公司面板**：机库按 `L`（或点顶栏「航空公司」）打开全屏面板，含「概览 / 航线订单 / 机队 / 科技树」四个页签——接单、买机、单类升级 / 本类一键 / 全局一键（最便宜优先）升级；8 条城市环线订单（￥2,600 ～ ￥26,000）、3 架客机（C919 默认拥有，A320neo ￥16,800，787-9 ￥68,000）、10 大类共 1000 项科技点，以及科技树页底部的**金币兑换科技点**面板（￥500 → 10 / ￥2,500 → 55 / ￥10,000 → 250）；
 - **Blender 建模管线**：`tools/blender/` 脚本在 Blender 5.3 中生成 39 架飞机（36 架战机 + 3 架客机，另含 4 套「赤隼」敌机涂装）→ `.blend` 源文件 + `skyforge_models.bin`（SFM1）→ `include_bytes!` 同时编进 exe 与 apk；
 - **Android 触控版**：浮动虚拟摇杆 + 6 按钮触控 HUD，顶栏「航空公司」按钮可开经营面板，暂停页带「作者码 7878」按钮（触屏也能切三档）；
 - 程序化合成音效（Windows 版默认静音，可一键开启；Android 版静音运行）；
@@ -143,10 +144,10 @@
 
 | 页签 | 内容 |
 | --- | --- |
-| **概览** | 资金 / 科技点 / 完成航班 / 机队规模 / 科技树点亮进度、当前已接订单与赚钱流程提示（民航订单 + 制空对抗击落 ￥5,000/架 + 极速穿环 ￥5,000/环） |
+| **概览** | 资金 / 科技点 / 完成航班 / 机队规模 / 科技树点亮进度、当前已接订单与赚钱流程提示（民航订单 + 制空对抗击落 ￥5,000/架 + 极速穿环 ￥5,000/环 + 金币兑换科技点档位） |
 | **航线订单** | 8 条城市环线订单，可接单（「★ 已接单」）；标注基础报酬、科技点、准点目标时长与机型要求（任意客机 / 需 A320neo / 787-9 / 需 787-9） |
 | **机队** | 3 架客机：C919 翔凤（默认拥有）、A320neo 新引擎选装（￥16,800）、波音 787-9 梦想客机（￥68,000），购买后永久拥有并写入存档；显示每架客机的性能档案与执飞说明 |
-| **科技树** | 10 大类 × 100 项 = **1000 项科技点**：选类 → 单级升级 / 「本类一键升级」/「全局一键升级（最便宜优先）」 |
+| **科技树** | 10 大类 × 100 项 = **1000 项科技点**：选类 → 单级升级 / 「本类一键升级」/「全局一键升级（最便宜优先）」；页底内置金色**金币兑换科技点**面板（￥500 → 10 / ￥2,500 → 55 / ￥10,000 → 250） |
 
 **10 大类科技（每类 100 层，层数 0–100 累加生效）**：
 
@@ -165,6 +166,7 @@
 - **起飞与起落架**：滑跑时按住 Shift 加油门，速度超过**抬轮速度（0.82 × 标称起飞速度，C919 约 85 m/s）**后按住 S / ↓ 拉杆立刻抬头离地（HUD 速度块下方实时显示「抬轮速度 / 当前速度」）；继续爬离跑道 40 m 后起落架自动收起（提示「起落架已收起」）；8 个航点飞完进入返场进近时起落架**自动放下**（HUD 显示「进近着陆 · 起落架放下」），地面滑跑 / 自动刹车时始终放下；提前落地后加油门拉杆可再次起飞，已通过航点保留。（v9.2 修复：v9.1 中着陆判定会把刚抬轮离地的飞机当帧按回跑道导致「拉不起来」，现已在离地帧与爬升段屏蔽接地捕获。）
 - **着陆评分（0–100）**：从 100 分起扣——下沉率 ×2.4、中线偏移 ×(24 / 22 m)、坡度 ×1.15、超接地速度 ×0.22（最多扣 18），再加起降保障科技加成（最多 +10），下限 20 分。评级：**完美着陆 S ≥ 92 / 平稳着陆 A ≥ 80 / 合格着陆 B ≥ 65 / 颠簸着陆 C**。
 - **结算公式**：金钱 = 订单报酬 × (0.55 + 0.45 × 着陆评分/100) × 客舱服务倍率，超时（实际用时 > 目标 + 10 s）再 × 0.85，四舍五入到 10 且保底 ￥10；科技点 = 订单科技点 × (0.60 + 0.40 × 着陆评分/100) × 商业运营倍率，保底 1 点。初始资金 ￥5,000、初始科技点 0；所有进度自动写入本地存档 `skyforge_airline.txt`。
+- **金币兑换科技点**：在「科技树」页底部的金色「金币兑换科技点 · CASH → TECH POINTS」面板（同时显示当前资金与可用科技点余额），可直接用航空公司资金购买科技点，三个档位：`￥500 → 10 科技点`、`￥2,500 → 55 科技点`（+10%）、`￥10,000 → 250 科技点`（+25%）；基准比率 ￥50 = 1 科技点，大额档位为固定金额加赠、不乘科技倍率；兑换即时到账，同时计入可用科技点、累计获得与总科技点并立即写入 `skyforge_airline.txt`；资金不足的档位按钮置灰，点击会提示「无法兑换科技点：资金不足（需 ￥xx，当前 ￥yy）」且不扣款。
 - **8 条订单**：晨光通勤·都会环线（￥2,600 / 40 科技点 / 240 s / 任意客机）→ 霓虹观光·追光天际线（￥3,600 / 60 / 230 s / 任意）→ 滨海夜航·东港走廊（￥5,200 / 90 / 220 s / 任意）→ 跨湾商务快线（￥6,800 / 120 / 210 s / 需 A320neo 或 787-9）→ 云顶雪峰观景航班（￥8,600 / 160 / 220 s / 需 A320neo 或 787-9）→ 都会贵宾环线（￥11,000 / 200 / 210 s / 需 A320neo 或 787-9）→ 梦想客机·宽体展示航班（￥18,000 / 320 / 200 s / 需 787-9）→ 追光一号·旗舰跨洋（￥26,000 / 480 / 200 s / 需 787-9）。
 - 战斗机不可执飞航班订单；未购买的客机在列表中带「未购买」标记，需先在「机队」页购买。
 
@@ -345,7 +347,7 @@ skyforge-rt/
 ```powershell
 cd skyforge-rt
 cargo build --release      # 产物：target\release\SkyforgeRT.exe
-cargo test --release       # 飞行模型 / 航空公司经营 / 民航着陆与起飞模拟（自动飞控落 36 号跑道、跑道头接地、提前落地保护、俯冲仍坠毁、民航正常起飞离地不被按回跑道、提前落地后可再次起飞、制空对抗击落每架 +￥5,000、极速穿环每环 +￥5,000）单元测试 + Blender 模型资产解析 / 与原程序化几何一致性测试
+cargo test --release       # 飞行模型 / 航空公司经营 / 民航着陆与起飞模拟（自动飞控落 36 号跑道、跑道头接地、提前落地保护、俯冲仍坠毁、民航正常起飞离地不被按回跑道、提前落地后可再次起飞、制空对抗击落每架 +￥5,000、极速穿环每环 +￥5,000、金币兑换科技点三档（￥500→10、￥2,500→55、￥10,000→250，余额不足不扣款））单元测试 + Blender 模型资产解析 / 与原程序化几何一致性测试
 ```
 
 Android 交叉编译与打包（需要 JDK 21、Android SDK Platform 36、Build-Tools 36.0.0、NDK 28 clang 工具链，以及 `rustup target add aarch64-linux-android`）：
@@ -372,8 +374,8 @@ game-1/
 ```
 
 > 本版本文件校验（SHA-256）：
-> - `SkyforgeRT.exe`（24,862,208 字节）：`9E0A68E37C8F580AF069F2CCD3DA04CCDB0BD495FC3B7EDF34DEC8FAA28D3E99`
-> - `SkyforgeRT.apk`（23,699,959 字节）：`8463D30DAE6955B5FC76BF302C15A93BCE532997009A35388B74DC5D3C18E961`
+> - `SkyforgeRT.exe`（24,865,792 字节）：`784BFB7E07B50E067C6CEDB93E42F7156BB2689EE14779342F171127BE18C70E`
+> - `SkyforgeRT.apk`（23,708,151 字节）：`74EB0461A7D63AAE52C6FD738F4ED12662C4AB584A8410440D111459A121620E`
 
 ### 说明与已知限制
 
@@ -408,7 +410,7 @@ game-1/
 - **One model asset, two platforms** — the Windows exe and the Android apk embed the very same Blender-exported asset `skyforge_models.bin` at compile time (43 airframe entries: 39 player aircraft + 4 Red Falcon enemy liveries, ~8.0 MB), so both look identical.
 - **5 theatre maps** — Dawn Archipelago, Frostfall Reach, Ember Mesa, Nocturne Sea and the new **Neon Harbor City** (a dusk waterfront metropolis with skyscraper skyline, neon light bands and a landmark tower; a general-purpose theatre and the dedicated airspace of Airline Ops), each with its own terrain, islands, waypoints, clouds and sky palette.
 - **4 game modes** — Cruise Training / Air Superiority / Time Attack / **Airline Ops**; the three combat modes combine freely with all 5 maps (15 combinations), while Airline Ops always flies over Neon Harbor City.
-- **Airline management + 1,000 tech points** — fly an airliner through 8 city waypoints, return and land smoothly on Runway 36 to earn money and tech points based on your landing score and punctuality; **Air Superiority pays +￥5,000 per enemy shot down and Time Attack pays +￥5,000 per ring passed** (credited and saved instantly); buy the A320neo / 787-9 with money to unlock high-paying orders, and spend tech points in a 10-category × 100-item = **1,000-item tech tree** (bonuses apply to all flight, landing and combat), with automatic local saving.
+- **Airline management + 1,000 tech points** — fly an airliner through 8 city waypoints, return and land smoothly on Runway 36 to earn money and tech points based on your landing score and punctuality; **Air Superiority pays +￥5,000 per enemy shot down and Time Attack pays +￥5,000 per ring passed** (credited and saved instantly); buy the A320neo / 787-9 with money to unlock high-paying orders, **or convert funds straight into tech points on the Tech Tree tab (￥500 → 10, ￥2,500 → 55, ￥10,000 → 250; +10% / +25% bonus on the larger tiers)**, and spend tech points in a 10-category × 100-item = **1,000-item tech tree** (bonuses apply to all flight, landing and combat), with automatic local saving.
 - **Ray-traced-style visuals** — real-time planar sea reflections, soft shadows, HDR + 4× MSAA, two-stage bloom, ACES tone mapping, procedural HDR sky and volumetric clouds.
 - **Zero external assets** — no image, model or font files: aircraft meshes are an embedded Blender binary asset, and everything else is generated procedurally at startup.
 
@@ -419,9 +421,10 @@ game-1/
 - Complete air-combat loop: cannon, lock-on air-to-air missiles, incoming-missile warning (RWR), flare decoys, enemy AI (patrol / pursue / evade), two enemy waves, S/A/B/C/D rating.
 - Infinite ammo — cannon, missiles and flares only need cooldown, counts never drop.
 - **Cash rewards per kill / per ring** — Air Superiority pays ￥5,000 for every enemy shot down and Time Attack pays ￥5,000 for every ring passed; the money is credited to the airline funds on the very frame of the event and saved immediately (kept even if you quit early); the kill / ring toast, the HUD status line ("奖金 ￥xx") and the gold reward strip on the result screen all show the running total (flat amounts, not multiplied by tech bonuses).
+- **Money → tech point exchange** — the gold "金币兑换科技点 · CASH → TECH POINTS" panel at the bottom of the Tech Tree tab converts airline funds into tech points in one click: `￥500 → 10`, `￥2,500 → 55 (+10%)`, `￥10,000 → 250 (+25%)`, base rate ￥50 = 1 tech point; points are credited instantly to the available / earned / lifetime totals and auto-saved; a tier you cannot afford is greyed out and clicking it reports "无法兑换科技点：资金不足" without charging anything; the exchange rate is fixed and unaffected by Cabin Service / Business multipliers;
 - **Double afterburner thrust + halved weapon cooldowns** — above 93% throttle the afterburner bonus went from +30% to +60% of rated thrust, so full-afterburner level speed is now ~1.26× listed vmax (was 1.14×); the cannon interval is halved and the missile launch cooldown drops from 1.05 s to 0.52 s.
 - **Author code `7878` cycles three tiers** — Standard → "Author Mode" (**infinite cannon + thrust 129**) → "Overdrive" (a buff for all 39 aircraft) → Standard.
-- **Airline Ops + Airline company panel** — press `L` in the hangar (or click "航空公司" in the top bar) to open the full-screen panel with four tabs: Overview / Route Orders / Fleet / Tech Tree — accept orders, buy airliners, upgrade a single item / max out one category / global one-click upgrade (cheapest first). 8 city-loop orders (￥2,600 – ￥26,000), 3 airliners (C919 owned by default, A320neo ￥16,800, 787-9 ￥68,000) and 10 categories × 100 = 1,000 tech points.
+- **Airline Ops + Airline company panel** — press `L` in the hangar (or click "航空公司" in the top bar) to open the full-screen panel with four tabs: Overview / Route Orders / Fleet / Tech Tree — accept orders, buy airliners, upgrade a single item / max out one category / global one-click upgrade (cheapest first). 8 city-loop orders (￥2,600 – ￥26,000), 3 airliners (C919 owned by default, A320neo ￥16,800, 787-9 ￥68,000) and 10 categories × 100 = 1,000 tech points, plus the **money → tech point exchange** panel at the bottom of the Tech Tree tab (￥500 → 10 / ￥2,500 → 55 / ￥10,000 → 250).
 - **Blender modelling pipeline** — scripts under `tools/blender/` build all 39 aircraft (36 jets + 3 airliners, plus 4 Red Falcon enemy liveries) in Blender 5.3, producing an editable `.blend` source and `skyforge_models.bin` (SFM1), which is compiled into both the exe and the apk via `include_bytes!`.
 - **Android touch build** — floating virtual stick + 6-button touch HUD, an "航空公司" (Airline) button in the top bar for the management panel, and an "Author code 7878" button on the pause screen so the three tiers work without a keyboard.
 - Procedurally synthesized audio (muted by default on Windows, one-key toggle; the Android build runs silent).
@@ -523,10 +526,10 @@ Open the full-screen management panel with "航空公司" in the hangar top bar 
 
 | Tab | Contents |
 | --- | --- |
-| **Overview** | Money / tech points / flights completed / fleet size / tech-tree progress, the accepted order and a how-to-earn walkthrough (airline orders + ￥5,000 per kill in Air Superiority + ￥5,000 per ring in Time Attack) |
+| **Overview** | Money / tech points / flights completed / fleet size / tech-tree progress, the accepted order and a how-to-earn walkthrough (airline orders + ￥5,000 per kill in Air Superiority + ￥5,000 per ring in Time Attack + the money → tech exchange tiers) |
 | **Route Orders** | 8 city-loop orders with an Accept button ("★ 已接单" when active), showing base pay, tech points, target on-time duration and aircraft requirement (any airliner / needs A320neo or 787-9 / needs 787-9) |
 | **Fleet** | 3 airliners: COMAC C919 (owned by default), Airbus A320neo (￥16,800) and Boeing 787-9 Dreamliner (￥68,000); purchases are permanent and saved, and each card shows the aircraft's dossier |
-| **Tech Tree** | 10 categories × 100 items = **1,000 tech points**: pick a category → upgrade one level / "Max this category" / "Global one-click upgrade (cheapest first)" |
+| **Tech Tree** | 10 categories × 100 items = **1,000 tech points**: pick a category → upgrade one level / "Max this category" / "Global one-click upgrade (cheapest first)"; a gold **money → tech point exchange** panel sits at the bottom (￥500 → 10 / ￥2,500 → 55 / ￥10,000 → 250) |
 
 **The 10 tech categories (100 levels each, levels 0–100 stack)**:
 
@@ -545,6 +548,7 @@ Open the full-screen management panel with "航空公司" in the hangar top bar 
 - **Take-off & landing gear**: hold Shift to spool up and, once past the **rotation speed (0.82 × rated take-off speed, ≈85 m/s for the C919)**, hold S / ↓ to pull the nose up and lift off right away (the HUD speed block shows "rotation speed / current speed"); the gear retracts automatically once 40 m above the runway during climb-out (toast "起落架已收起"), **extends automatically** when the 8th waypoint starts the approach phase (HUD shows "进近着陆 · 起落架放下") and is always down during the ground roll / auto-brake rollout; after an early touchdown, throttle up and pull to take off again — passed waypoints are kept. (v9.2 fix: in v9.1 the touchdown check re-captured the aircraft on the very frame it lifted off, gluing it to the runway — lift-off frames and the climb-out are now excluded from touchdown capture.)
 - **Landing score (0–100)**: starts at 100 and deducts sink rate × 2.4, centreline offset × (24 / 22 m), bank × 1.15 and excess touchdown speed × 0.22 (max 18), plus the Landing Ops bonus (up to +10), floored at 20. Grades: **Perfect S ≥ 92 / Smooth A ≥ 80 / Pass B ≥ 65 / Bumpy C**.
 - **Settlement formulas**: money = order pay × (0.55 + 0.45 × landing score / 100) × Cabin Service multiplier, × 0.85 if late (elapsed > target + 10 s), rounded to the nearest 10 with a ￥10 floor; tech points = order tech × (0.60 + 0.40 × landing score / 100) × Business multiplier, minimum 1. Starting funds are ￥5,000 with 0 tech points; all progress is auto-saved to `skyforge_airline.txt`.
+- **Money → tech points**: the gold "金币兑换科技点 · CASH → TECH POINTS" panel at the bottom of the Tech Tree tab (it also shows your current funds and available tech points) buys tech points with airline funds in three fixed tiers — `￥500 → 10`, `￥2,500 → 55` (+10%), `￥10,000 → 250` (+25%); base rate ￥50 = 1 tech point and the bonus on larger tiers is a flat amount not multiplied by tech bonuses. Points land immediately in the available tech points and the earned / lifetime counters and are written to `skyforge_airline.txt` right away; an unaffordable tier is greyed out, and clicking it reports "无法兑换科技点：资金不足（需 ￥xx，当前 ￥yy）" without charging anything.
 - **The 8 orders**: Morning Commute · City Loop (￥2,600 / 40 tech / 240 s / any airliner) → Neon Sightseeing · Skyline (￥3,600 / 60 / 230 s / any) → Harbor Night Flight · East Port Corridor (￥5,200 / 90 / 220 s / any) → Cross-Bay Business Express (￥6,800 / 120 / 210 s / needs A320neo or 787-9) → Cloud Peak Scenic Flight (￥8,600 / 160 / 220 s / needs A320neo or 787-9) → City VIP Loop (￥11,000 / 200 / 210 s / needs A320neo or 787-9) → Dreamliner Wide-body Showcase (￥18,000 / 320 / 200 s / needs 787-9) → Skyforge One · Flagship Transoceanic (￥26,000 / 480 / 200 s / needs 787-9).
 - Combat jets cannot fly airline orders; unowned airliners carry a "未购买" (not owned) tag in the list and must be bought on the Fleet tab first.
 
@@ -725,7 +729,7 @@ Build & test:
 ```powershell
 cd skyforge-rt
 cargo build --release      # output: target\release\SkyforgeRT.exe
-cargo test --release       # flight-model / airline-economy tests + landing & take-off simulation tests (autopilot onto Runway 36, threshold touchdown, early-touchdown protection, steep dive still crashes, normal airline take-off is not re-captured on the runway, re-takeoff after an early touchdown, +￥5,000 per Dogfight kill, +￥5,000 per Time Attack ring) + Blender asset parsing / procedural-parity tests
+cargo test --release       # flight-model / airline-economy tests + landing & take-off simulation tests (autopilot onto Runway 36, threshold touchdown, early-touchdown protection, steep dive still crashes, normal airline take-off is not re-captured on the runway, re-takeoff after an early touchdown, +￥5,000 per Dogfight kill, +￥5,000 per Time Attack ring, the three money → tech exchange tiers ￥500→10 / ￥2,500→55 / ￥10,000→250 with an insufficient-funds guard) + Blender asset parsing / procedural-parity tests
 ```
 
 Android cross-compilation & packaging (requires JDK 21, Android SDK Platform 36, Build-Tools 36.0.0, the NDK 28 clang toolchain, and `rustup target add aarch64-linux-android`):
@@ -752,8 +756,8 @@ game-1/
 ```
 
 > Checksums of this release (SHA-256):
-> - `SkyforgeRT.exe` (24,862,208 bytes): `9E0A68E37C8F580AF069F2CCD3DA04CCDB0BD495FC3B7EDF34DEC8FAA28D3E99`
-> - `SkyforgeRT.apk` (23,699,959 bytes): `8463D30DAE6955B5FC76BF302C15A93BCE532997009A35388B74DC5D3C18E961`
+> - `SkyforgeRT.exe` (24,865,792 bytes): `784BFB7E07B50E067C6CEDB93E42F7156BB2689EE14779342F171127BE18C70E`
+> - `SkyforgeRT.apk` (23,708,151 bytes): `74EB0461A7D63AAE52C6FD738F4ED12662C4AB584A8410440D111459A121620E`
 
 ### Notes & known limitations
 
