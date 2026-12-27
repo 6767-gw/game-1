@@ -128,7 +128,7 @@
 | **01 巡航训练** | 穿越 8 个航点，熟悉起降与转向。飞完全部航点结算评级；坠毁扣分并空中重生。 |
 | **02 制空对抗** | 两波「赤隼」敌机。敌机编队进入空域并发射导弹（HUD 有「导弹来袭」告警与距离），用 `C` 热焰弹规避、锁定后 `F` 击落；两波全灭胜利，座机被击落失败。 |
 | **03 极速穿环** | 95 秒限时穿越尽可能多的航点。离地瞬间开始倒计时，坠毁每次扣 6 秒；倒计时结束结算评级与奖励分。 |
-| **04 民航航线** | 驾驶**已拥有的客机**（C919 / A320neo / 787-9）在「霓虹都会」执飞已接订单：起飞后依次穿越 8 个城市航点（摩天楼天际线 → 北湾 → 云顶雪山 → 东湾）→ 返场从南侧进近门对准 36 号跑道平稳接地 → 自动刹车滑跑至停稳，按**着陆评分**与**准点**结算金钱与科技点。 |
+| **04 民航航线** | 驾驶**已拥有的客机**（C919 / A320neo / 787-9）在「霓虹都会」执飞已接订单：起飞后依次穿越 8 个城市航点（摩天楼天际线 → 北湾 → 云顶雪山 → 东湾）→ 返场沿南侧五边下滑线与 6 个绿色引导环对准 36 号跑道平稳接地 → 自动刹车滑跑至停稳，按**着陆评分**与**准点**结算金钱与科技点。 |
 
 > 前三种模式在「曙光群岛」上分别对应三套时段光照：巡航＝黎明、制空对抗＝黄昏、极速穿环＝正午；其余战区（冰原 / 熔漠 / 夜海 / 霓虹都会）各有独立的固定光照与天空配色。民航航线固定使用「霓虹都会」，并在选择该模式时自动切到地图 5 与一架已拥有的客机。
 
@@ -157,7 +157,8 @@
 
 - 每类 100 项科技名由 10 个阶名（微调 / 校准 / 强化 / 增压 / 超频 / 矢量 / 磁流 / 离子 / 聚变 / 曲率）× 罗马数字 I–X 组成；升级费用随层数递增（`10 + 4×当前层数 + 20×(当前层数÷10)` 科技点），单类 100 层全部升满共需 29,800 点。
 - 科技加成对**所有模式、所有机型**生效：加力推力、机动、极速、机体强度、锁定速度、武器伤害、减伤进入飞行 / 战斗计算；航班收入与科技点倍率进入结算；起降保障放宽接地容错（允许更大下沉率 / 坡度，并给着陆评分加分与接地后小幅修复机体）。
-- **民航航线玩法**：机库选「民航航线」→ 自动切到霓虹都会 + 已拥有客机 → 起飞机头离地开始计时 → 8 个城市航点（HUD 有航点距离、计时与订单信息行，雷达标出下一航点）→ 全部通过后进入返场进近（HUD 光柱指引跑道）→ 在 36 号跑道范围内接地：需机头基本水平、下沉率与坡度在容限内、速度不低于失速线的 70%，否则按坠毁处理（本班失事、本单无收入，可重飞）→ 接地成功进入自动刹车滑跑，停稳即结束并结算。
+- **民航航线玩法**：机库选「民航航线」→ 自动切到霓虹都会 + 已拥有客机 → 起飞机头离地开始计时 → 8 个城市航点（HUD 有航点距离、计时与订单信息行，雷达标出下一航点）→ 第 6 个航点之后航线切到城市南侧的**五边进近线**（第 7 点 `(420,150,3500)` → 第 8 点 `(0,105,3150)`，正对 36 号跑道中线、已在约 3° 下滑道高度上）→ 飞过最后一个光环后进入返场进近：跟着 6 个**绿色下滑引导环**（z = 3450 → 3000 → 2550 → 2100 → 1650 → 1200 m，间隔 450 m，约 3° 下滑角）逐级下降，接地区立有绿色光柱；HUD 实时显示距接地区距离、中线偏移、离地高度、下沉率与航向偏差，下沉率超过上限时变红告警 → 在 36 号跑道**整条道面（含两端）任意位置**接地都算数（机轮离道面 ≤ 1.2 m）：机头俯仰 −37°…+20°、下沉率 ≤ 30 m/s（起降保障满级 +18 → 48 m/s）、坡度 ≤ 32°（满级 +9.6° → 41.6°）、速度 ≥ 失速线的 55%，超出容限（大角度俯冲砸地 / 大坡度 / 失速）才按坠毁处理（本班失事、本单无收入，可重飞）→ 接地成功进入自动刹车滑跑，停稳即结束并结算。
+- **提前落地保护**：还没飞完 8 个城市航点（进近阶段之前）把客机稳稳落在跑道上**不再判坠毁**——只是本次落地不计成绩、不结算，已通过的航点全部保留，并提示「尚未飞完 8 个城市航点 · 落地不计成绩」，加大油门滑跑起飞即可继续飞完航段；真正的大角度俯冲砸地 / 大坡度 / 失速仍按坠毁处理。
 - **着陆评分（0–100）**：从 100 分起扣——下沉率 ×2.4、中线偏移 ×(24 / 22 m)、坡度 ×1.15、超接地速度 ×0.22（最多扣 18），再加起降保障科技加成（最多 +10），下限 20 分。评级：**完美着陆 S ≥ 92 / 平稳着陆 A ≥ 80 / 合格着陆 B ≥ 65 / 颠簸着陆 C**。
 - **结算公式**：金钱 = 订单报酬 × (0.55 + 0.45 × 着陆评分/100) × 客舱服务倍率，超时（实际用时 > 目标 + 10 s）再 × 0.85，四舍五入到 10 且保底 ￥10；科技点 = 订单科技点 × (0.60 + 0.40 × 着陆评分/100) × 商业运营倍率，保底 1 点。初始资金 ￥5,000、初始科技点 0；所有进度自动写入本地存档 `skyforge_airline.txt`。
 - **8 条订单**：晨光通勤·都会环线（￥2,600 / 40 科技点 / 240 s / 任意客机）→ 霓虹观光·追光天际线（￥3,600 / 60 / 230 s / 任意）→ 滨海夜航·东港走廊（￥5,200 / 90 / 220 s / 任意）→ 跨湾商务快线（￥6,800 / 120 / 210 s / 需 A320neo 或 787-9）→ 云顶雪峰观景航班（￥8,600 / 160 / 220 s / 需 A320neo 或 787-9）→ 都会贵宾环线（￥11,000 / 200 / 210 s / 需 A320neo 或 787-9）→ 梦想客机·宽体展示航班（￥18,000 / 320 / 200 s / 需 787-9）→ 追光一号·旗舰跨洋（￥26,000 / 480 / 200 s / 需 787-9）。
@@ -260,7 +261,7 @@
 | 4 | **幽蓝夜海** | 深蓝月夜配一轮冷月，月光把雾岛山脊与环礁照成银蓝色，海面铺开一条月光浪线（极夜冷月） | 幽影主岛、月蚀峰、雾岛（3 座雾岛）+ 星环礁、磷光环礁（2 座环礁） |
 | 5 | **霓虹都会** | 黄昏时分的滨海大都会：摩天楼群亮起万家灯火，霓虹灯带与追光塔倒映海湾，暖橙地平线 + 蓝调暮色（蓝调霓虹）；**通用地图，同时是民航航线模式的专属执飞空域** | 追光都会主岛、东港半岛、西湾新区（3 座都会高台，建有摩天楼群 / 霓虹灯带 / 追光塔 / 东港双子塔）+ 云顶雪山（雪峰）+ 灯塔礁（环礁） |
 
-- 每张地图都有独立的 8 个航点、地形网格、云层分布与高度（种子、云团数量、海拔区间各不相同）以及专属配色；霓虹都会的 8 个城市航点沿「都会天际线 → 北湾 → 云顶雪山 → 东湾」绕城一周，最后引导你从南侧进近门对准 36 号跑道。
+- 每张地图都有独立的 8 个航点、地形网格、云层分布与高度（种子、云团数量、海拔区间各不相同）以及专属配色；霓虹都会的 8 个城市航点沿「都会天际线 → 北湾 → 云顶雪山 → 东湾」绕城一周；最后两点（`(420,150,3500)` → `(0,105,3150)`）组成正对 36 号跑道的五边下滑线，飞完后跟着 6 个绿色引导环逐级下降到接地区。
 - 切换地图后，菜单与出击会即时切换对应的地形、云层与天空环境；敌方 AI、雷达、撞山判定、回合逻辑全部按当前地图计算。
 - 前三种战斗模式（巡航训练 / 制空对抗 / 极速穿环）可与 5 张地图自由组合（15 种玩法组合）；民航航线固定使用霓虹都会。
 
@@ -340,7 +341,7 @@ skyforge-rt/
 ```powershell
 cd skyforge-rt
 cargo build --release      # 产物：target\release\SkyforgeRT.exe
-cargo test --release       # 飞行模型单元测试 + Blender 模型资产解析 / 与原程序化几何一致性测试
+cargo test --release       # 飞行模型 / 航空公司经营 / 民航着陆模拟（自动飞控落 36 号跑道、跑道头接地、提前落地保护、俯冲仍坠毁）单元测试 + Blender 模型资产解析 / 与原程序化几何一致性测试
 ```
 
 Android 交叉编译与打包（需要 JDK 21、Android SDK Platform 36、Build-Tools 36.0.0、NDK 28 clang 工具链，以及 `rustup target add aarch64-linux-android`）：
@@ -367,8 +368,8 @@ game-1/
 ```
 
 > 本版本文件校验（SHA-256）：
-> - `SkyforgeRT.exe`（24,846,336 字节）：`C9DC843396805522C80EE1C47D8F6AF59CE5F45ACCC57C05B8E1C53F0EEE7AA2`
-> - `SkyforgeRT.apk`（23,687,671 字节）：`307D13857D18BFFEFA0EBF234A02279AB128CC362485319B9D3193B1EB34C071`
+> - `SkyforgeRT.exe`（24,851,968 字节）：`91E7FBD1934E986F4ECE9F1F4E9C272A1F051CCB0FD3B2B523FA548000B0B482`
+> - `SkyforgeRT.apk`（23,691,767 字节）：`1335B79D995994B6467496BE1404BE91E0F88B8EB9B5016270362DB1F152EFAF`
 
 ### 说明与已知限制
 
@@ -380,7 +381,7 @@ game-1/
 - 机库展示台会缓慢自转，超重型机（安-225 / B-2A / 运-20B / 图-160M）转到机头正对镜头时在画面中会显大，属正常透视效果；可拖动鼠标把视角转开。
 - 多张战区地图的 3 套「模式时段光照」只作用于「曙光群岛」；冰原 / 熔漠 / 夜海 / 霓虹都会各有独立固定的天空与光照。
 - **民航航线仅限「霓虹都会」地图**：选择民航航线模式时地图会自动切到地图 5，且必须驾驶已拥有的客机（战斗机不可执飞订单）；首次选该模式会自动切换到已拥有的客机（默认 C919）。
-- 民航航线中若未能在跑道范围内以合规姿态接地（硬着陆 / 大坡度 / 失速 / 撞楼撞海等），该航班按失事处理：本单无收入与科技点，可在结算界面重飞；接地后会自动刹车滑跑，无需手动操作。
+- 民航航线中若未能在跑道范围内以合规姿态接地（大角度俯冲 / 大坡度 / 失速 / 撞楼撞海等），该航班按失事处理：本单无收入与科技点，可在结算界面重飞；接地后会自动刹车滑跑，无需手动操作。整条跑道（含两端）都可接地；航段没飞完就提前落在跑道上不算坠毁，可原地重新起飞继续飞完航点。
 - 航空公司存档 `skyforge_airline.txt` 与日志同目录（Windows：exe 同目录；Android：应用内部存储 `files/` 目录，与 `skyforge_rt.log` 同处）。删除该文件即可重置资金、已购客机与科技树进度。
 - 若运行异常，可查看 exe 同目录 `skyforge_rt.log`（含按键事件与 panic 信息）；Android 版日志位于应用内部存储 `/data/data/io.github.gw6767.skyforge/files/skyforge_rt.log`。
 
@@ -503,7 +504,7 @@ Download and install `SkyforgeRT.apk` (requires Android 8.0+, arm64-v8a device w
 | **01 Cruise Training** | Fly through 8 waypoints to practise take-off, landing and turns. Complete all waypoints for a rating; crashing costs points and respawns you mid-air. |
 | **02 Air Superiority** | Two waves of "Red Falcon" enemies. They enter the airspace and launch missiles (the HUD shows an incoming-missile warning and range); evade with `C` flares and lock on with `F` to shoot them down. Clear both waves to win; being shot down fails the mission. |
 | **03 Time Attack** | 95 seconds on the clock — pass as many waypoints as possible. The countdown starts at lift-off; each crash costs 6 seconds; remaining time is converted into bonus score. |
-| **04 Airline Ops** | Fly an **owned airliner** (C919 / A320neo / 787-9) on the accepted order over Neon Harbor City: after take-off pass 8 city waypoints in sequence (skyline → north bay → Cloud Peak → east bay) → return and line up with Runway 36 from the southern approach gate for a smooth touchdown → auto-brake rollout to a stop and settle **money and tech points** from the **landing score** and **punctuality**. |
+| **04 Airline Ops** | Fly an **owned airliner** (C919 / A320neo / 787-9) on the accepted order over Neon Harbor City: after take-off pass 8 city waypoints in sequence (skyline → north bay → Cloud Peak → east bay) → return along the southern final-approach line and 6 green glide-slope rings, line up with Runway 36 and touch down smoothly → auto-brake rollout to a stop and settle **money and tech points** from the **landing score** and **punctuality**. |
 
 > On Dawn Archipelago the three combat modes use three times of day: Cruise = dawn, Air Superiority = dusk, Time Attack = noon. The other theatres (Frostfall / Ember / Nocturne / Neon Harbor City) each have their own fixed lighting and sky palette. Airline Ops is fixed to Neon Harbor City and automatically switches to map 5 plus an owned airliner when selected.
 
@@ -532,7 +533,8 @@ Open the full-screen management panel with "航空公司" in the hangar top bar 
 
 - Each category's 100 items are named from 10 tier names (微调 / 校准 / 强化 / 增压 / 超频 / 矢量 / 磁流 / 离子 / 聚变 / 曲率) × Roman numerals I–X. Upgrade cost grows with the level (`10 + 4×current level + 20×(current level÷10)` tech points); maxing one category costs 29,800 points in total.
 - Tech bonuses apply to **every mode and every aircraft**: thrust, agility, top speed, hull strength, lock speed, weapon damage and damage reduction feed the flight / combat model; income and tech multipliers feed the settlement; Landing Ops widens the touchdown tolerances (higher allowed sink rate / bank), adds to the landing score and repairs a little hull on touchdown.
-- **How an Airline Ops flight works**: pick "民航航线" in the hangar → the game switches to Neon Harbor City + an owned airliner → the clock starts at lift-off → pass 8 city waypoints (the HUD shows waypoint distance, elapsed time and an order status line; the radar marks the next waypoint) → after the last one, an approach phase guides you back to the runway with a light pillar → touch down inside Runway 36 with the nose roughly level, sink rate and bank within tolerance and speed at least 70% of the stall speed; otherwise the flight is treated as a crash (flight lost, no payout for this order, retry allowed) → a good touchdown enters the auto-brake rollout, and coming to a stop ends the flight and settles the order.
+- **How an Airline Ops flight works**: pick "民航航线" in the hangar → the game switches to Neon Harbor City + an owned airliner → the clock starts at lift-off → pass 8 city waypoints (the HUD shows waypoint distance, elapsed time and an order status line; the radar marks the next waypoint) → after waypoint 6 the route swings onto a **final-approach line south of the city** (waypoint 7 `(420,150,3500)` → waypoint 8 `(0,105,3150)`, lined up with Runway 36 centreline and already at ~3° glide-slope height) → once the last ring is passed the approach phase begins: descend along 6 **green glide-slope rings** (z = 3450 → 3000 → 2550 → 2100 → 1650 → 1200 m, 450 m apart, ~3° slope) toward the green beacon column at the touchdown zone; the HUD shows distance to the touchdown zone, centreline offset, height above the runway, sink rate and heading error, and turns red when the sink rate limit is exceeded → touching down **anywhere on the full Runway 36 surface (ends included)** counts (wheels within 1.2 m of the surface) as long as pitch is between −37° and +20°, sink rate ≤ 30 m/s (up to +18 with maxed Landing Ops → 48 m/s), bank ≤ 32° (up to +9.6° → 41.6°) and speed ≥ 55% of stall speed; only exceeding those limits (steep dive into the ground / excessive bank / stall) is treated as a crash (flight lost, no payout for this order, retry allowed) → a good touchdown enters the auto-brake rollout, and coming to a stop ends the flight and settles the order.
+- **Early-touchdown protection**: if you set the airliner down safely on the runway before all 8 city waypoints are flown (before the approach phase), it is **no longer a crash** — the landing simply scores nothing and does not settle the order, all passed waypoints are kept, a toast "尚未飞完 8 个城市航点 · 落地不计成绩" appears, and you can throttle up, take off again and finish the route; a genuine steep dive into the ground / excessive bank / stall still crashes.
 - **Landing score (0–100)**: starts at 100 and deducts sink rate × 2.4, centreline offset × (24 / 22 m), bank × 1.15 and excess touchdown speed × 0.22 (max 18), plus the Landing Ops bonus (up to +10), floored at 20. Grades: **Perfect S ≥ 92 / Smooth A ≥ 80 / Pass B ≥ 65 / Bumpy C**.
 - **Settlement formulas**: money = order pay × (0.55 + 0.45 × landing score / 100) × Cabin Service multiplier, × 0.85 if late (elapsed > target + 10 s), rounded to the nearest 10 with a ￥10 floor; tech points = order tech × (0.60 + 0.40 × landing score / 100) × Business multiplier, minimum 1. Starting funds are ￥5,000 with 0 tech points; all progress is auto-saved to `skyforge_airline.txt`.
 - **The 8 orders**: Morning Commute · City Loop (￥2,600 / 40 tech / 240 s / any airliner) → Neon Sightseeing · Skyline (￥3,600 / 60 / 230 s / any) → Harbor Night Flight · East Port Corridor (￥5,200 / 90 / 220 s / any) → Cross-Bay Business Express (￥6,800 / 120 / 210 s / needs A320neo or 787-9) → Cloud Peak Scenic Flight (￥8,600 / 160 / 220 s / needs A320neo or 787-9) → City VIP Loop (￥11,000 / 200 / 210 s / needs A320neo or 787-9) → Dreamliner Wide-body Showcase (￥18,000 / 320 / 200 s / needs 787-9) → Skyforge One · Flagship Transoceanic (￥26,000 / 480 / 200 s / needs 787-9).
@@ -635,7 +637,7 @@ Pick a map on the "战区地图" (theatre) strip at the bottom of the left panel
 | 4 | **Nocturne Sea** | Deep-blue moonlit night with a cold moon; moonlight paints the mist-island ridges and atolls silver-blue and lays a glitter path across the sea (Polar Night Moon) | Shadow Isle, Eclipse Peak, Mist Island (3 mist) + Star Ring Atoll, Phosphor Atoll (2 atolls) |
 | 5 | **Neon Harbor City** | A waterfront metropolis at dusk: skyscrapers light up along the skyline, neon light bands and a landmark tower shimmer in the bay, warm orange horizon under a blue-hour sky (Blue-Hour Neon); **a general-purpose theatre and the dedicated airspace of Airline Ops** | Skyforge Main City, East Port Peninsula, West Bay District (3 city plateaus covered with skyscraper clusters / neon bands / the Skyforge Tower / East Port Twin Towers) + Cloud Peak (snow peak) + Lighthouse Reef (atoll) |
 
-- Every map has its own 8 waypoints, terrain mesh, cloud distribution and altitude band (different seeds, cluster counts and altitude ranges) and its own palette; the 8 city waypoints of Neon Harbor City loop around the city (skyline → north bay → Cloud Peak → east bay) and finally lead you through the southern approach gate onto Runway 36.
+- Every map has its own 8 waypoints, terrain mesh, cloud distribution and altitude band (different seeds, cluster counts and altitude ranges) and its own palette; the 8 city waypoints of Neon Harbor City loop around the city (skyline → north bay → Cloud Peak → east bay); the last two (`(420,150,3500)` → `(0,105,3150)`) form a final-approach line straight onto Runway 36, followed by 6 green glide-slope rings down to the touchdown zone.
 - Switching a map immediately swaps terrain, clouds and sky for both the hangar and the sortie; enemy AI, radar, terrain-crash checks and round logic all follow the active map.
 - The three combat modes (Cruise Training / Air Superiority / Time Attack) work on all 5 maps (15 combinations); Airline Ops is fixed to Neon Harbor City.
 
@@ -715,7 +717,7 @@ Build & test:
 ```powershell
 cd skyforge-rt
 cargo build --release      # output: target\release\SkyforgeRT.exe
-cargo test --release       # flight-model unit tests + Blender asset parsing / procedural-parity tests
+cargo test --release       # flight-model / airline-economy tests + landing-simulation tests (autopilot onto Runway 36, threshold touchdown, early-touchdown protection, steep dive still crashes) + Blender asset parsing / procedural-parity tests
 ```
 
 Android cross-compilation & packaging (requires JDK 21, Android SDK Platform 36, Build-Tools 36.0.0, the NDK 28 clang toolchain, and `rustup target add aarch64-linux-android`):
@@ -742,8 +744,8 @@ game-1/
 ```
 
 > Checksums of this release (SHA-256):
-> - `SkyforgeRT.exe` (24,846,336 bytes): `C9DC843396805522C80EE1C47D8F6AF59CE5F45ACCC57C05B8E1C53F0EEE7AA2`
-> - `SkyforgeRT.apk` (23,687,671 bytes): `307D13857D18BFFEFA0EBF234A02279AB128CC362485319B9D3193B1EB34C071`
+> - `SkyforgeRT.exe` (24,851,968 bytes): `91E7FBD1934E986F4ECE9F1F4E9C272A1F051CCB0FD3B2B523FA548000B0B482`
+> - `SkyforgeRT.apk` (23,691,767 bytes): `1335B79D995994B6467496BE1404BE91E0F88B8EB9B5016270362DB1F152EFAF`
 
 ### Notes & known limitations
 
@@ -755,7 +757,7 @@ game-1/
 - The hangar turntable spins slowly; very heavy aircraft (An-225 / B-2A / Y-20B / Tu-160M) look large when their nose faces the camera — normal perspective; drag the mouse to rotate the view away.
 - The three "mode time-of-day" palettes only apply to Dawn Archipelago; Frostfall / Ember / Nocturne / Neon Harbor City each have their own fixed sky and lighting.
 - **Airline Ops is restricted to Neon Harbor City**: selecting the mode switches the map to #5 and requires an owned airliner (combat jets cannot fly orders); the first time the mode is selected an owned airliner is picked automatically (C919 by default).
-- In Airline Ops, failing to touch down inside the runway with a valid attitude (hard landing / excessive bank / stall / hitting a tower or the sea, etc.) counts as a lost flight: no money or tech points for the order, and you may retry from the result screen; after a good touchdown the aircraft brakes automatically — no manual braking.
+- In Airline Ops, failing to touch down inside the runway with a valid attitude (steep dive / excessive bank / stall / hitting a tower or the sea, etc.) counts as a lost flight: no money or tech points for the order, and you may retry from the result screen; after a good touchdown the aircraft brakes automatically — no manual braking. The whole runway (ends included) can be used for touchdown, and touching down early before the route is finished is not a crash — you can take off again and continue.
 - The airline save `skyforge_airline.txt` lives next to the log (Windows: beside the exe; Android: the app's internal `files/` folder, alongside `skyforge_rt.log`). Delete that file to reset money, owned airliners and tech-tree progress.
 - If something goes wrong, check `skyforge_rt.log` next to the executable (key events and panic messages); on Android the log lives in the app's internal storage at `/data/data/io.github.gw6767.skyforge/files/skyforge_rt.log`.
 
