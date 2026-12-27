@@ -37,7 +37,7 @@
 - 完整空战闭环：机炮、锁定式空空导弹、来袭告警（RWR）、热焰弹诱骗、敌机 AI（巡航/追踪/规避）、两波敌机、S/A/B/C/D 评级；
 - 无限弹药（机炮 / 导弹 / 热焰弹只需等冷却，数量不减）；
 - **加力推力翻倍 + 武器冷却减半**：节流 > 93% 的加力额外推力由 +30% 上调到 +60%，开加力平飞极速约 1.26× 标称极速（原 1.14×）；机炮射击间隔减半，导弹发射冷却由 1.05 s 减半到 0.52 s；
-- **作者密码 `7878` 三档循环**：标准 → 「作者模式 · 低难度」→ 「超推狂暴」（36 架全机增益）→ 标准；
+- **作者密码 `7878` 三档循环**：标准 → 「作者模式」（**无限机炮 + 推力 129**）→ 「超推狂暴」（36 架全机增益）→ 标准；
 - **Blender 建模管线**：`tools/blender/` 脚本在 Blender 5.3 中生成 36 架战机（含 4 套「赤隼」敌机涂装）→ `.blend` 源文件 + `skyforge_models.bin`（SFM1）→ `include_bytes!` 同时编进 exe 与 apk；
 - **Android 触控版**：浮动虚拟摇杆 + 6 按钮触控 HUD，暂停页带「作者码 7878」按钮（触屏也能切三档）；
 - 程序化合成音效（Windows 版默认静音，可一键开启；Android 版静音运行）；
@@ -58,7 +58,7 @@
 
 - 启动后横屏进入机库：单指在 3D 区域拖动旋转视角，点按选择机型 / 模式 / 地图，点「开始飞行」出击；
 - 飞行中为触控 HUD：左半屏任意位置按下出现**浮动虚拟摇杆**（左右 = 滚转/压坡度协调转弯，上下 = 俯仰），右下角 6 个圆形按钮（机炮、导弹、热焰、加力、减速、视角），左上角为暂停；
-- 暂停界面左下角有「作者码 7878」按钮，点一下循环三档（标准 → 低难度 → 超推狂暴），按钮文字会随之变为「作者码 · 低难度」/「作者码 · 超推狂暴」；
+- 暂停界面左下角有「作者码 7878」按钮，点一下循环三档（标准 → 作者模式 → 超推狂暴），按钮文字会随之变为「作者码 · 低难度」/「作者码 · 超推狂暴」；
 - Android 版**静音运行**（音频模块在 Android 上停用）；
 - **已知限制**：APK 已完成交叉编译、v2/v3 签名与 16 KB 页对齐校验，但开发环境没有 Android 真机或模拟器，**尚未做实机运行验证**；如遇到启动异常欢迎提 Issue。
 
@@ -135,12 +135,14 @@
 | 档位 | 顶部徽标 | 说明 |
 | --- | --- | --- |
 | 0 · 标准 | 无 | 默认难度 |
-| 1 · 作者模式 · 低难度 | 绿色「作者模式 · 低难度」 | 降低难度（见下） |
+| 1 · 作者模式（无限机炮 + 推力 129） | 绿色「作者模式 · 无限机炮」（暂停面板徽标为「作者模式 · 无限机炮 · 推力129」） | 降低难度 + 无限机炮 + 全机推力 129（见下） |
 | 2 · 超推狂暴 | 橙色「超推狂暴 · 36 架全机增益」 | 36 架战机全部吃到增益（见下） |
 
-当前档位会即时显示在机库顶栏、HUD 顶栏（「作者模式」/「超推狂暴」）与暂停面板徽标上；飞行途中在暂停界面输入也会立刻对当前座机生效（血量按当前百分比换算）。
+当前档位会即时显示在机库顶栏、HUD 顶栏（「作者模式 · 无限机炮 · 推力129」/「超推狂暴」）与暂停面板徽标上；飞行途中在暂停界面输入也会立刻对当前座机生效（血量按当前百分比换算）。
 
-**① 作者模式 · 低难度**
+**① 作者模式（无限机炮 + 推力 129）**
+- **无限机炮**：机炮冷却清零——按住开火键即连续双管齐射（每秒 60 轮、约 120 发，帧率无关），HUD 武器卡显示「无限连射」，无需等待任何冷却；
+- **推力 129**：座机额定推力直接给到 129（全场原最高为 X-15A-2 的 42），起飞滑跑与加速几乎瞬间拉满（极速仍受 1.28× 标称极速上限约束）；
 - 敌机血量 −30%，航速与转向更慢；敌机导弹齐射上限 1 发、发射间隔约翻倍，导弹更慢更笨、寿命更短；
 - 敌机机炮射程更近、开火窗口更窄、散布翻倍、连射更短、冷却更长；
 - 我方受到的导弹 / 机炮 / 撞机伤害降至 45%；
@@ -313,8 +315,8 @@ game-1/
 ```
 
 > 本版本文件校验（SHA-256）：
-> - `SkyforgeRT.exe`（23,972,352 字节）：`BD415E5467BE4F7025EBED2CC037634F031F126DB8DBBC7FDFA6B0F6C6A2DB21`
-> - `SkyforgeRT.apk`（22,946,295 字节）：`E764D5038F85FD64734A9ACDF3D75A288127C6C3E7A9CC6ACCB62876D0488443`
+> - `SkyforgeRT.exe`（23,972,864 字节）：`0115CDC82A9F0755B2B616AA3AF5C753F1C21C3F75AAFFF26C94035D32B47744`
+> - `SkyforgeRT.apk`（22,946,295 字节）：`F33608CCFE34AE13BE8DE7AC1EBAC34E1BF579BE1D698D0C4944F1DCF8D0ACC2`
 
 ### 说明与已知限制
 
@@ -356,7 +358,7 @@ game-1/
 - Complete air-combat loop: cannon, lock-on air-to-air missiles, incoming-missile warning (RWR), flare decoys, enemy AI (patrol / pursue / evade), two enemy waves, S/A/B/C/D rating.
 - Infinite ammo — cannon, missiles and flares only need cooldown, counts never drop.
 - **Double afterburner thrust + halved weapon cooldowns** — above 93% throttle the afterburner bonus went from +30% to +60% of rated thrust, so full-afterburner level speed is now ~1.26× listed vmax (was 1.14×); the cannon interval is halved and the missile launch cooldown drops from 1.05 s to 0.52 s.
-- **Author code `7878` cycles three tiers** — Standard → "Author Mode · Easy" → "Overdrive" (a buff for all 36 aircraft) → Standard.
+- **Author code `7878` cycles three tiers** — Standard → "Author Mode" (**infinite cannon + thrust 129**) → "Overdrive" (a buff for all 36 aircraft) → Standard.
 - **Blender modelling pipeline** — scripts under `tools/blender/` build all 36 aircraft (plus 4 Red Falcon enemy liveries) in Blender 5.3, producing an editable `.blend` source and `skyforge_models.bin` (SFM1), which is compiled into both the exe and the apk via `include_bytes!`.
 - **Android touch build** — floating virtual stick + 6-button touch HUD, and an "Author code 7878" button on the pause screen so the three tiers work without a keyboard.
 - Procedurally synthesized audio (muted by default on Windows, one-key toggle; the Android build runs silent).
@@ -377,7 +379,7 @@ Download and install `SkyforgeRT.apk` (requires Android 8.0+, arm64-v8a device w
 
 - Launches in landscape straight into the hangar: drag with one finger in the 3D view to rotate it, tap to pick aircraft / mode / map, then tap "开始飞行" (Start) to sortie.
 - In flight the HUD is touch-driven: press anywhere on the left half of the screen to summon a **floating virtual stick** (left / right = roll and bank-to-turn, up / down = pitch); six round buttons sit at the bottom right (cannon, missile, flares, afterburner, decelerate, camera); the pause button is at the top left.
-- The pause screen has an "作者码 7878" button at the bottom left; each tap cycles one tier (Standard → Easy → Overdrive) and the label changes to "作者码 · 低难度" / "作者码 · 超推狂暴" accordingly.
+- The pause screen has an "作者码 7878" button at the bottom left; each tap cycles one tier (Standard → Author Mode → Overdrive) and the label changes to "作者码 · 低难度" / "作者码 · 超推狂暴" accordingly.
 - The Android build runs **silent** (the audio module is disabled on Android).
 - **Known limitation**: the APK has been cross-compiled, signed (v2 + v3) and verified for 16 KB page alignment, but the development environment had no Android device or emulator, so **it has not been run on real hardware yet** — please open an issue if it fails to start.
 
@@ -454,12 +456,14 @@ Type `7` `8` `7` `8` (top row or numpad) in the **hangar menu** or on the **paus
 | Tier | Top-bar badge | What it does |
 | --- | --- | --- |
 | 0 · Standard | — | Default difficulty |
-| 1 · Author Mode · Easy | green "作者模式 · 低难度" badge | Easier enemies and lighter penalties (below) |
+| 1 · Author Mode (infinite cannon + thrust 129) | green "作者模式 · 无限机炮" badge (pause-panel badge reads "作者模式 · 无限机炮 · 推力129") | Easier enemies + infinite cannon + thrust 129 on every airframe (below) |
 | 2 · Overdrive | orange "超推狂暴 · 36 架全机增益" badge | Buffs every one of the 36 airframes (below) |
 
-The active tier is shown immediately in the hangar top bar, the HUD top strip ("作者模式" / "超推狂暴") and the pause-panel badge. Toggling mid-flight from the pause screen re-bases the hull HP to the new maximum while keeping the current damage percentage.
+The active tier is shown immediately in the hangar top bar, the HUD top strip ("作者模式 · 无限机炮 · 推力129" / "超推狂暴") and the pause-panel badge. Toggling mid-flight from the pause screen re-bases the hull HP to the new maximum while keeping the current damage percentage.
 
-**① Author Mode · Easy**
+**① Author Mode (infinite cannon + thrust 129)**
+- **Infinite cannon** — the gun cooldown is wiped: hold the trigger for continuous twin-barrel fire (60 bursts ≈ 120 rounds per second, frame-rate independent); the HUD weapon card reads "无限连射" and no cooldown ever applies.
+- **Thrust 129** — rated thrust is pinned to 129 on every airframe (the stock maximum is the X-15A-2's 42), so take-off rolls and acceleration are near-instant (top speed still obeys the 1.28× vmax clamp).
 - Enemy HP −30%, slower speed and turn rate; enemy missile salvos capped at 1 with roughly double the launch interval, slower and shorter-lived missiles.
 - Enemy cannon range is shorter, firing windows narrower, spread doubled, bursts shorter and cooldowns longer.
 - Damage taken by the player from missiles / cannon / collisions drops to 45%.
@@ -632,8 +636,8 @@ game-1/
 ```
 
 > Checksums of this release (SHA-256):
-> - `SkyforgeRT.exe` (23,972,352 bytes): `BD415E5467BE4F7025EBED2CC037634F031F126DB8DBBC7FDFA6B0F6C6A2DB21`
-> - `SkyforgeRT.apk` (22,946,295 bytes): `E764D5038F85FD64734A9ACDF3D75A288127C6C3E7A9CC6ACCB62876D0488443`
+> - `SkyforgeRT.exe` (23,972,864 bytes): `0115CDC82A9F0755B2B616AA3AF5C753F1C21C3F75AAFFF26C94035D32B47744`
+> - `SkyforgeRT.apk` (22,946,295 bytes): `F33608CCFE34AE13BE8DE7AC1EBAC34E1BF579BE1D698D0C4944F1DCF8D0ACC2`
 
 ### Notes & known limitations
 
