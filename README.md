@@ -1,16 +1,17 @@
 # 追光长空 · SKYFORGE RT
 
-**纯 Rust 编写的 Windows 3D 光追风格飞行射击游戏** —— 单文件可执行程序，零外部资源：所有飞机模型、地形、贴图、字体均为程序化生成或内嵌。
+**纯 Rust + Blender 建模的 3D 光追风格飞行射击游戏** —— Windows 单文件 exe 与 Android APK 双端发布：36 架战机全部在 Blender 中建模，导出的模型资产在编译期内嵌进 exe 与 apk，两端共用同一份 Blender 网格；地形、天空、UI 与字体为程序化生成。
 
-> A ray-traced-style 3D flight combat game for Windows written in pure Rust — single executable, zero external assets: every aircraft model, terrain, texture and font is generated procedurally or embedded.
+> A ray-traced-style 3D flight combat game written in pure Rust with aircraft modelled in Blender — shipped as a single Windows executable and an Android APK that embed the very same Blender-authored model asset at compile time; terrain, sky, UI and font are generated procedurally.
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64%20%C2%B7%20Android%208%2B%20arm64-0078D6)
 ![Rust](https://img.shields.io/badge/Rust-stable-orange?logo=rust)
+![Blender](https://img.shields.io/badge/models-Blender%205.3%20authored-F5792A?logo=blender&logoColor=white)
 ![wgpu](https://img.shields.io/badge/wgpu-26.0.1-2ea44f)
 ![Aircraft](https://img.shields.io/badge/aircraft-36-e63946)
 ![Theatres](https://img.shields.io/badge/theatres-4-1d9bf0)
 ![Modes](https://img.shields.io/badge/modes-3-ffb703)
-![Size](https://img.shields.io/badge/exe-~16.5%20MB-555)
+![Size](https://img.shields.io/badge/exe-~23.9%20MB%20%C2%B7%20apk-~22.9%20MB-555)
 
 **简体中文** ｜ [English](#english) ｜ [GitHub 仓库](https://github.com/6767-gw/game-1) ｜ [在线页面（GitHub Pages）](https://6767-gw.github.io/game-1/)
 
@@ -20,13 +21,14 @@
 
 ### 简介
 
-《追光长空 · SKYFORGE RT》是一款用 Rust（`wgpu 26` + `winit 0.30`）从零实现的 Windows 3D 飞行射击游戏：
+《追光长空 · SKYFORGE RT》是一款用 Rust（`wgpu 26` + `winit 0.30`）从零实现的 3D 飞行射击游戏，同时发布 **Windows exe** 与 **Android APK**：
 
-- **36 种可选机型**：从歼-10C、F-22A 到安-225、B-2A、图-160M，再到米格-25PD、SR-71A、苏-47、歼-36、X-15A-2、F-14D 六款「超推 HYPER」高推力爽机，每架都有独立 3D 模型、尺寸、飞行参数与 6 项能力条；
+- **36 种可选机型**：从歼-10C、F-22A 到安-225、B-2A、图-160M，再到米格-25PD、SR-71A、苏-47、歼-36、X-15A-2、F-14D 六款「超推 HYPER」高推力爽机，每架都有独立的 **Blender 建模** 3D 模型、尺寸、飞行参数与 6 项能力条；
+- **双端同源**：Windows exe 与 Android apk 在编译期内嵌同一份 Blender 导出的模型资产 `skyforge_models.bin`（40 个机体条目：36 架玩家机 + 4 架赤隼敌机涂装，约 7.4 MB），两端外观完全一致；
 - **4 张战区地图**：曙光群岛、北境冰原、赤岩熔漠、幽蓝夜海，各有独立地形、岛屿、航点、云层与天空配色；
 - **3 种玩法模式**：巡航训练 / 制空对抗 / 极速穿环，与 4 张地图自由组合（12 种组合）；
 - **光追风格画面**：海面实时平面反射、软阴影、HDR + 4× MSAA、两级泛光、ACES 色调映射、程序化 HDR 天空与体积云；
-- **零外部依赖**：没有一张图片、一个模型文件或字体文件——全部在启动时程序化生成或内嵌于 exe。
+- **零外部依赖**：没有一张图片、一个模型文件或字体文件——飞机模型是内嵌的 Blender 二进制资产，其余全部在启动时程序化生成。
 
 ### 特性亮点
 
@@ -36,17 +38,29 @@
 - 无限弹药（机炮 / 导弹 / 热焰弹只需等冷却，数量不减）；
 - **加力推力翻倍 + 武器冷却减半**：节流 > 93% 的加力额外推力由 +30% 上调到 +60%，开加力平飞极速约 1.26× 标称极速（原 1.14×）；机炮射击间隔减半，导弹发射冷却由 1.05 s 减半到 0.52 s；
 - **作者密码 `7878` 三档循环**：标准 → 「作者模式 · 低难度」→ 「超推狂暴」（36 架全机增益）→ 标准；
-- 程序化合成音效（默认静音，可一键开启）；
+- **Blender 建模管线**：`tools/blender/` 脚本在 Blender 5.3 中生成 36 架战机（含 4 套「赤隼」敌机涂装）→ `.blend` 源文件 + `skyforge_models.bin`（SFM1）→ `include_bytes!` 同时编进 exe 与 apk；
+- **Android 触控版**：浮动虚拟摇杆 + 6 按钮触控 HUD，暂停页带「作者码 7878」按钮（触屏也能切三档）；
+- 程序化合成音效（Windows 版默认静音，可一键开启；Android 版静音运行）；
 - 鼠标可拖拽旋转的 3D 机库转台，平台尺寸随机型体量自适应。
 
 ### 运行
 
-双击 `SkyforgeRT.exe` 即可，约 1.5 秒进入机库主菜单。
+双击 `SkyforgeRT.exe` 即可，数秒内进入机库主菜单（内嵌 40 个 Blender 模型的上传约 2 秒）。
 
 - 系统：Windows 10 / 11 x64，需要支持 Vulkan 或 DX12 的独立显卡或核显（开发机 RX 580，1920×1080 流畅）；
 - 窗口默认 1600×900，按 `F11` 或点右上角「全屏」切换无边框全屏；
 - **默认静音启动**（无音乐、无音效），需要声音时按 `M` 或点右上角「音效」按钮；
 - 首次运行会在 exe 同目录生成 `skyforge_rt.log`（记录启动、开局、按键与异常，便于排查）。
+
+#### Android 版（APK）
+
+下载并安装 `SkyforgeRT.apk`（要求 Android 8.0+、arm64-v8a 设备，Vulkan 或 OpenGL ES 3.0 驱动）。
+
+- 启动后横屏进入机库：单指在 3D 区域拖动旋转视角，点按选择机型 / 模式 / 地图，点「开始飞行」出击；
+- 飞行中为触控 HUD：左半屏任意位置按下出现**浮动虚拟摇杆**（左右 = 滚转/压坡度协调转弯，上下 = 俯仰），右下角 6 个圆形按钮（机炮、导弹、热焰、加力、减速、视角），左上角为暂停；
+- 暂停界面左下角有「作者码 7878」按钮，点一下循环三档（标准 → 低难度 → 超推狂暴），按钮文字会随之变为「作者码 · 低难度」/「作者码 · 超推狂暴」；
+- Android 版**静音运行**（音频模块在 Android 上停用）；
+- **已知限制**：APK 已完成交叉编译、v2/v3 签名与 16 KB 页对齐校验，但开发环境没有 Android 真机或模拟器，**尚未做实机运行验证**；如遇到启动异常欢迎提 Issue。
 
 ### 操作键位
 
@@ -85,6 +99,22 @@
 #### 结算界面
 
 `R` / `Enter` 再次挑战，`Esc` 返回机库（也可直接点击按钮）。
+
+#### 触控操作（Android 版）
+
+| 操作 | 触控方式 |
+| --- | --- |
+| 机库旋转视角 | 在 3D 区域单指拖动 |
+| 选择机型 / 模式 / 地图 / 开始 | 点按对应按钮 |
+| 俯仰 | 左半屏任意位置按住出现浮动虚拟摇杆：上推 = 抬头（同 `S` / `↓`），下拉 = 低头 |
+| 转弯（滚转） | 虚拟摇杆左右 = 滚转 / 压坡度协调转弯（同 `A` / `D`） |
+| 机炮 | 右下「机炮」按钮，按住连射 |
+| 导弹 | 右下「导弹」按钮 |
+| 热焰弹 | 右下「热焰」按钮 |
+| 加力 / 减速 | 按住右下「加力」/「减速」按钮 |
+| 切换视角 | 右下「视角」按钮 |
+| 暂停 / 恢复 | 左上角暂停按钮 |
+| 作者码（三档难度） | 暂停界面左下角「作者码 7878」按钮，点一下循环一档 |
 
 ### 三种模式
 
@@ -148,7 +178,7 @@
 | 17 | 苏-35S 超侧卫 | 超机动重型制空战斗机 | 35 | X-15A-2 火箭试验机 `HYPER` | 火箭动力高超音速试验机 |
 | 18 | 米格-29 支点 | 前线制空战斗机 | 36 | F-14D 超级雄猫 `HYPER` | 舰载重型制空战斗机 |
 
-- 01–10 为手工程序化建模；11–36 由**参数化建模系统**（`AirSpec` 规格表 + `build_air_spec`）生成：升力体机身、5 种座舱（气泡/串列/并排/运输机窗带/隐身小舱）、腹部盒 / 两侧盒 / DSI 进气道、主翼（上反/下反、翼尖吊舱、前掠翼、鸭翼）、单垂尾 / 双垂尾 / 外倾双垂尾 / V 尾 / T 尾 / 双尾撑 / **无垂尾**、单发 / 并列双发 / 宽间距双发 / 翼下或机身侧 2–4 发吊舱发动机 / **三发（两侧双发 + 机背中发）**、单轮 / 双轮 / 四轮小车起落架与专属涂装。
+- **36 架全部由 Blender 建模**：`tools/blender/` 的 Blender Python 脚本在 Blender 5.3 里生成网格对象（机身 + 起落架两个对象、共享 PBR 顶点属性材质、自定义法线），保存为 `assets/models/skyforge_models.blend` 并导出 `assets/models/skyforge_models.bin`（SFM1）；其中 01–10 与 B-2A 为手工机型（`sf_hc.py`），11–36 由**参数化规格表**（`AirSpec` → `air_specs.json` + `sf_spec.py`）生成：升力体机身、5 种座舱（气泡/串列/并排/运输机窗带/隐身小舱）、腹部盒 / 两侧盒 / DSI 进气道、主翼（上反/下反、翼尖吊舱、前掠翼、鸭翼）、单垂尾 / 双垂尾 / 外倾双垂尾 / V 尾 / T 尾 / 双尾撑 / **无垂尾**、单发 / 并列双发 / 宽间距双发 / 翼下或机身侧 2–4 发吊舱发动机 / **三发（两侧双发 + 机背中发）**、单轮 / 双轮 / 四轮小车起落架与专属涂装。
 - B-2A 幽灵为单独手工建模的锯齿后缘飞翼（4 喷口 + 翼面小隆起座舱）。
 - 四架重型机（安-225、B-2A、运-20B、图-160M）在列表里带橙色 `HEAVY` 徽标。
 - 六架「超推」新机（31–36）在列表里带红色 `HYPER` 徽标。
@@ -165,7 +195,7 @@
 | 35 | X-15A-2 火箭试验机 | 火箭动力高超音速试验机 | 720 m/s | 42 | 全场第一推力（42），单发巨型喷口 + 橙色火焰，没有进气口的纯暴力火箭 |
 | 36 | F-14D 超级雄猫 | 舰载重型制空战斗机 | 600 m/s | 34 | 宽间距双发 + 双垂尾 + 可变后掠翼造型，8 导弹 6 热焰弹的舰队防空核心 |
 
-> 极速、推力为游戏内数值（极速单位 m/s；马赫数 = 速度 ÷ 340）。6 款新机均沿用参数化建模系统生成，并新增了「无垂尾」与「三发」两种建模分支。
+> 极速、推力为游戏内数值（极速单位 m/s；马赫数 = 速度 ÷ 340）。6 款新机均由 Blender 参数化脚本（`sf_spec.py`）生成，并新增了「无垂尾」与「三发」两种建模分支。
 
 ### 四张战区地图
 
@@ -191,31 +221,64 @@
   - 程序化 HDR 天空：太阳盘 + 大气辉光 + 卷云；曙光群岛三套时段配色 + 冰原晴空 / 赤漠落日 / 极夜冷月三套战区配色（共 6 套）；
   - 体积感云团 billboard、尾焰 / 加力蓝焰、热焰弹、曳光弹、导弹烟迹、撞击水花烟雾；
   - 机库场景：圆形发光平台、灯柱、轮转展示台与切机摆动动画（平台尺寸随机型体量自适应）。
-- **多地图渲染**：静态网格槽位 91 个——4 张地形网格 + 36 套玩家机体 / 起落架 + 4 套敌机机体 / 起落架 + 基地 / 雷达 / 航点环 / 机库 / 导弹 / 海面。
+- **多地图渲染**：静态网格槽位 92 个——4 张地形网格 + 36 套玩家机体 / 起落架 + 4 套敌机机体 / 起落架 + 基地 / 雷达 / 航点环 / 机库 / 导弹 / 海面；全部机体网格来自 Blender 导出的模型资产（`skyforge_models.bin`，40 条目约 7.4 MB），缺失时回退到旧的程序化建模。
+- **跨平台**：同一份 `lib.rs` 共享 crate 同时编译为 Windows 原生 exe（`main.rs` → `desktop_main`）与 Android 原生库 `libskyforge.so`（`android_main`，`#[no_mangle]` 导出给 NativeActivity）；Android 上 wgpu 使用 Vulkan 后端，并自动回退 OpenGL ES。
 - **飞行模型**：升力 / 阻力 / 推力 / 失速、起落架与地面滑跑、跑道约束、加力推力（节流 > 93% 额外 +60% 推力）、G 载荷与过载提示、地形撞海 / 撞山判定、空中重生；压坡度协调转弯。
 - **战斗**：机炮（射速 / 散布 / 命中率统计）、锁定式空空导弹（锁定环 / 目标框 / 锁定音）、来袭导弹告警 RWR、热焰弹诱骗、敌机 AI（巡航 / 追踪 / 规避）、波次生成、得分与评级（S/A/B/C/D 与评语）。
 - **界面**：内嵌中文字体渲染的矢量 HUD（速度 / 马赫 / 高度 / 垂直速度 / G / 节流 / 加力条 / 航向罗盘 / 武器卡 / 雷达 / 准星 / 锁定环 / 告警横幅 / Toast / 提示条 / 任务进度），主菜单（可滚动机型列表 + 滚动条 + 战区地图条）、暂停、帮助、结算弹层全部为程序化绘制。
+
+### Blender 建模管线
+
+- **脚本目录 `skyforge-rt/tools/blender/`**：
+  - `build_skyforge_models.py`：入口，在 Blender 5.3 无界面模式下运行（`blender -b --factory-startup --python …`）；
+  - `sf_core.py`：向量 / 矩阵、材质角色与网格构建器（放样机身、机翼、尾翼、盒体、圆柱、椭球等图元）；
+  - `sf_hc.py`：10 架手工机型（安-225、歼-20、歼-16、歼-10C、歼-35A、F-22A、F-35A、苏-57、台风、阵风）+ B-2A；
+  - `sf_spec.py` + `air_specs.json`：11–36 参数化机型（规格表由 `cargo test dump_air_specs_and_stats` 从 `data.rs` 导出，保证与机型数据一致）。
+- **输出**：
+  - `assets/models/skyforge_models.blend`：Blender 源文件，40 个机体对象（每架分机身 / 起落架两个对象，共享顶点属性 PBR 材质 `Skyforge_PBR`），可在 Blender 里继续编辑；
+  - `assets/models/skyforge_models.bin`：SFM1 二进制资产（40 条目：36 架玩家机 + 4 架「赤隼」敌机涂装，7,403,988 字节），由 `include_bytes!` 同时编进 exe 与 apk。
+- **重新生成**：
+
+```powershell
+cd skyforge-rt
+blender.exe -b --factory-startup --python tools\blender\build_skyforge_models.py -- --out-bin assets\models\skyforge_models.bin --out-blend assets\models\skyforge_models.blend
+# 如改动了机型规格表，先重新导出 air_specs.json：
+$env:SF_SPECS_OUT = "tools\blender\air_specs.json"; cargo test --release dump_air_specs_and_stats -- --nocapture
+```
+
+- **运行时接入**：`src/gfx/blender_models.rs` 解析 SFM1 → `MeshBuilder`；`lib.rs` 的 `upload_static` 优先使用 Blender 模型，缺失条目时回退到 `models.rs` 的程序化建模。单元测试 `parses_asset`、`matches_procedural` 校验 Blender 网格与原程序化几何逐顶点一致（最大误差 < 3e-4）。
 
 ### 工程结构与构建
 
 ```
 skyforge-rt/
 ├─ Cargo.toml
+├─ assets/
+│  ├─ models/skyforge_models.bin     Blender 导出模型资产（SFM1，编译期内嵌进 exe 与 apk）
+│  ├─ models/skyforge_models.blend   Blender 源文件（40 个机体对象）
+│  └─ simhei.ttf                     内嵌中文字体
+├─ tools/blender/                    Blender 建模脚本与参数化规格表（见上一节）
+├─ android/
+│  ├─ AndroidManifest.xml
+│  ├─ res/mipmap-xxxhdpi/ic_launcher.png  应用图标
+│  └─ build_apk.ps1                  APK 打包签名脚本（aapt2 + zipalign -P 16 + apksigner）
 └─ src/
-   ├─ main.rs        应用状态机、输入（机型/模式/地图选择）、相机、场景/FX 组装、每帧渲染调度
-   ├─ screens.rs     菜单 / HUD / 暂停 / 帮助 / 结算 全部 2D 界面（含列表滚动窗口与地图条）
+   ├─ lib.rs         共享 crate 根：状态机、输入（键鼠 / 触控）、相机、场景 / FX 组装、每帧渲染调度、android_main
+   ├─ main.rs        Windows 入口（调用 desktop_main）
+   ├─ screens.rs     菜单 / HUD / 暂停 / 帮助 / 结算 / 触控 HUD 全部 2D 界面（含列表滚动窗口与地图条）
    ├─ ui.rs          2D 顶点批处理 + 字体图集（ab_glyph）
    ├─ flight.rs      飞行动力学与输入
    ├─ combat.rs      任务逻辑：武器、锁定、敌机 AI、波次、计分、评级、按地图取航点
    ├─ data.rs        36 种机型数据、三种模式、4 张战区地图（岛屿/航点/配色/云参数）、环境配色
-   ├─ models.rs      程序化飞机建模（10 手工机型 + 26 参数化机型 + 4 种敌机 + 导弹 + 起落架）
+   ├─ models.rs      程序化飞机建模（作为 Blender 资产缺失时的回退；同时导出参数化机型规格）
    ├─ world.rs       多地图地形/云层/基地跑道/海面/航点环/机库平台（ACTIVE_MAP 活动地图）
-   ├─ audio.rs       cpal 实时合成音效（默认静音）
+   ├─ audio.rs       cpal 实时合成音效（默认静音；Android 上为静音实现）
    ├─ mathx.rs       glam 辅助
    └─ gfx/
-      ├─ mesh.rs     网格构建器
-      ├─ render.rs   wgpu 渲染器（槽位管理 / 阴影 / 反射 / 主场景 / 泛光 / 合成 / UI 管线）
-      └─ shaders/*.wgsl  scene / sky / ocean / fx / shadow / post / composite / ui
+      ├─ blender_models.rs  SFM1 模型资产解析（aircraft(index, enemy)）
+      ├─ mesh.rs            网格构建器
+      ├─ render.rs          wgpu 渲染器（槽位管理 / 阴影 / 反射 / 主场景 / 泛光 / 合成 / UI 管线）
+      └─ shaders/*.wgsl     scene / sky / ocean / fx / shadow / post / composite / ui
 ```
 
 构建与测试：
@@ -223,8 +286,18 @@ skyforge-rt/
 ```powershell
 cd skyforge-rt
 cargo build --release      # 产物：target\release\SkyforgeRT.exe
-cargo test --release       # 5 个飞行模型单元测试（压坡度转弯、无辅助滚转、方向舵、加力 / 超推狂暴极速与机动增益）
+cargo test --release       # 飞行模型单元测试 + Blender 模型资产解析 / 与原程序化几何一致性测试
 ```
+
+Android 交叉编译与打包（需要 JDK 21、Android SDK Platform 36、Build-Tools 36.0.0、NDK 28 clang 工具链，以及 `rustup target add aarch64-linux-android`）：
+
+```powershell
+# 设置好 NDK 的 linker / CC / CXX / AR 环境变量后：
+cargo build --release --target aarch64-linux-android --lib   # 产物：target\aarch64-linux-android\release\libskyforge.so
+pwsh -NoProfile -File android\build_apk.ps1                    # 打包并签名 SkyforgeRT.apk（输出到工程上一级目录）
+```
+
+APK 信息：包名 `io.github.gw6767.skyforge`，应用名「追光长空」，minSdk 26 / targetSdk 36，仅 `arm64-v8a`，v2 + v3 签名，16 KB 页对齐（`zipalign -P 16`）。签名 keystore 只保留在本地，不随仓库公开。
 
 依赖版本（均已锁定）：`wgpu =26.0.1`、`winit =0.30.13`、`glam =0.30.9`、`bytemuck =1.23.0`、`cpal =0.15.3`、`ab_glyph =0.2.33`、`pollster =0.4.0`。
 
@@ -235,21 +308,28 @@ GitHub 仓库：<https://github.com/6767-gw/game-1>（GitHub Pages：<https://67
 ```
 game-1/
 ├─ README.md          本说明（中英双语）
-└─ SkyforgeRT.exe     可直接运行的 Windows 可执行文件（最新版）
+├─ SkyforgeRT.exe     可直接运行的 Windows 可执行文件（内嵌 Blender 模型资产）
+└─ SkyforgeRT.apk     Android 安装包（arm64-v8a，内嵌同一份 Blender 模型资产）
 ```
+
+> 本版本文件校验（SHA-256）：
+> - `SkyforgeRT.exe`（23,972,352 字节）：`BD415E5467BE4F7025EBED2CC037634F031F126DB8DBBC7FDFA6B0F6C6A2DB21`
+> - `SkyforgeRT.apk`（22,946,295 字节）：`E764D5038F85FD64734A9ACDF3D75A288127C6C3E7A9CC6ACCB62876D0488443`
 
 ### 说明与已知限制
 
-- 游戏**默认静音**（按 `M` 开启合成音效：引擎轰鸣、加力、锁定音、告警、机炮与 UI 音）。
+- 游戏**默认静音**（Windows 版按 `M` 开启合成音效：引擎轰鸣、加力、锁定音、告警、机炮与 UI 音）；**Android 版无音频输出**（静音运行）。
+- **Android 版尚未在真机 / 模拟器上实测**：交叉编译、APK 结构、ELF 16 KB 页对齐、v2/v3 签名校验均已通过，但触控手感与各厂商 GPU 驱动（Vulkan / GLES 3.0）兼容性未经实机验证。
+- Blender 导出的模型网格与原程序化几何逐顶点一致（最大误差 < 3e-4），画面观感与原版相同；要改造型请修改 `tools/blender/` 脚本后重新导出。
 - 座舱视角为简化的机头视角（无独立座舱内饰建模）。
 - 制空对抗中任何原因的坠机都会显示为「座机被敌机击落」的失败文案。
 - 机库展示台会缓慢自转，超重型机（安-225 / B-2A / 运-20B / 图-160M）转到机头正对镜头时在画面中会显大，属正常透视效果；可拖动鼠标把视角转开。
 - 多张战区地图的 3 套「模式时段光照」只作用于「曙光群岛」；冰原 / 熔漠 / 夜海各有独立固定的天空与光照。
-- 若运行异常，可查看 exe 同目录 `skyforge_rt.log`（含按键事件与 panic 信息）。
+- 若运行异常，可查看 exe 同目录 `skyforge_rt.log`（含按键事件与 panic 信息）；Android 版日志位于应用内部存储 `/data/data/io.github.gw6767.skyforge/files/skyforge_rt.log`。
 
 ### 声明
 
-- 本作是个人兴趣向的虚构游戏作品；机型名称、尺寸与性能多为艺术化、简化处理，所有模型均为程序化生成的风格化近似，与任何飞机制造商、军方或组织无关，也不构成对真实装备性能的描述。
+- 本作是个人兴趣向的虚构游戏作品；机型名称、尺寸与性能多为艺术化、简化处理，所有模型均为 Blender 脚本建模的风格化近似，与任何飞机制造商、军方或组织无关，也不构成对真实装备性能的描述。
 - 游戏内不含任何联网、内购或数据收集功能。
 
 ---
@@ -260,13 +340,14 @@ game-1/
 
 ### Overview
 
-**Skyforge RT** (追光长空) is a 3D flight combat game for Windows written from scratch in Rust (`wgpu 26` + `winit 0.30`):
+**Skyforge RT** (追光长空) is a 3D flight combat game written from scratch in Rust (`wgpu 26` + `winit 0.30`) with all aircraft modelled in Blender, shipping as both a **Windows executable** and an **Android APK**:
 
-- **36 playable aircraft** — from the J-10C and F-22A to the An-225, B-2A and Tu-160M, plus six high-thrust "HYPER" showstoppers (MiG-25PD, SR-71A, Su-47, J-36, X-15A-2, F-14D); each has its own 3D model, dimensions, flight parameters and six stat bars.
+- **36 playable aircraft** — from the J-10C and F-22A to the An-225, B-2A and Tu-160M, plus six high-thrust "HYPER" showstoppers (MiG-25PD, SR-71A, Su-47, J-36, X-15A-2, F-14D); each has its own **Blender-modelled** 3D model, dimensions, flight parameters and six stat bars.
+- **One model asset, two platforms** — the Windows exe and the Android apk embed the very same Blender-exported asset `skyforge_models.bin` at compile time (40 airframe entries: 36 player aircraft + 4 Red Falcon enemy liveries, ~7.4 MB), so both look identical.
 - **4 theatre maps** — Dawn Archipelago, Frostfall Reach, Ember Mesa and Nocturne Sea, each with its own terrain, islands, waypoints, clouds and sky palette.
 - **3 game modes** — Cruise Training / Air Superiority / Time Attack, freely combinable with any map (12 combinations).
 - **Ray-traced-style visuals** — real-time planar sea reflections, soft shadows, HDR + 4× MSAA, two-stage bloom, ACES tone mapping, procedural HDR sky and volumetric clouds.
-- **Zero external assets** — no image, model or font files: everything is generated procedurally at startup or embedded in the executable.
+- **Zero external assets** — no image, model or font files: aircraft meshes are an embedded Blender binary asset, and everything else is generated procedurally at startup.
 
 ### Highlights
 
@@ -276,17 +357,29 @@ game-1/
 - Infinite ammo — cannon, missiles and flares only need cooldown, counts never drop.
 - **Double afterburner thrust + halved weapon cooldowns** — above 93% throttle the afterburner bonus went from +30% to +60% of rated thrust, so full-afterburner level speed is now ~1.26× listed vmax (was 1.14×); the cannon interval is halved and the missile launch cooldown drops from 1.05 s to 0.52 s.
 - **Author code `7878` cycles three tiers** — Standard → "Author Mode · Easy" → "Overdrive" (a buff for all 36 aircraft) → Standard.
-- Procedurally synthesized audio (muted by default, one-key toggle).
+- **Blender modelling pipeline** — scripts under `tools/blender/` build all 36 aircraft (plus 4 Red Falcon enemy liveries) in Blender 5.3, producing an editable `.blend` source and `skyforge_models.bin` (SFM1), which is compiled into both the exe and the apk via `include_bytes!`.
+- **Android touch build** — floating virtual stick + 6-button touch HUD, and an "Author code 7878" button on the pause screen so the three tiers work without a keyboard.
+- Procedurally synthesized audio (muted by default on Windows, one-key toggle; the Android build runs silent).
 - Draggable 3D hangar turntable whose platform scales with the aircraft's size.
 
 ### Running
 
-Just double-click `SkyforgeRT.exe`; the hangar menu is ready in about 1.5 seconds.
+Just double-click `SkyforgeRT.exe`; the hangar menu is ready within a few seconds (uploading the 40 embedded Blender models takes about 2 seconds).
 
 - OS: Windows 10 / 11 x64 with a Vulkan- or DX12-capable GPU (developed and tested on an RX 580 at 1920×1080).
 - The window starts at 1600×900; press `F11` or click "全屏" (Fullscreen) to toggle borderless fullscreen.
 - **Starts muted** (no music, no sound effects). Press `M` or click "音效" (Sound) to enable.
 - On first launch a `skyforge_rt.log` file is created next to the executable (startup, mission start, key presses, errors).
+
+#### Android build (APK)
+
+Download and install `SkyforgeRT.apk` (requires Android 8.0+, arm64-v8a device with a Vulkan or OpenGL ES 3.0 driver).
+
+- Launches in landscape straight into the hangar: drag with one finger in the 3D view to rotate it, tap to pick aircraft / mode / map, then tap "开始飞行" (Start) to sortie.
+- In flight the HUD is touch-driven: press anywhere on the left half of the screen to summon a **floating virtual stick** (left / right = roll and bank-to-turn, up / down = pitch); six round buttons sit at the bottom right (cannon, missile, flares, afterburner, decelerate, camera); the pause button is at the top left.
+- The pause screen has an "作者码 7878" button at the bottom left; each tap cycles one tier (Standard → Easy → Overdrive) and the label changes to "作者码 · 低难度" / "作者码 · 超推狂暴" accordingly.
+- The Android build runs **silent** (the audio module is disabled on Android).
+- **Known limitation**: the APK has been cross-compiled, signed (v2 + v3) and verified for 16 KB page alignment, but the development environment had no Android device or emulator, so **it has not been run on real hardware yet** — please open an issue if it fails to start.
 
 ### Controls
 
@@ -325,6 +418,22 @@ Just double-click `SkyforgeRT.exe`; the hangar menu is ready in about 1.5 second
 #### Result screen
 
 `R` / `Enter` to retry, `Esc` to return to the hangar (or click the buttons).
+
+#### Touch controls (Android build)
+
+| Action | Touch |
+| --- | --- |
+| Rotate the hangar view | Drag with one finger in the 3D view |
+| Select aircraft / mode / map / start | Tap the corresponding buttons |
+| Pitch | Press anywhere on the left half to summon the floating virtual stick: push up = nose up (same as `S` / `↓`), pull down = nose down |
+| Turn (roll) | Stick left / right = roll and bank-to-turn (same as `A` / `D`) |
+| Cannon | "机炮" button (bottom right), hold for continuous fire |
+| Missile | "导弹" button (bottom right) |
+| Flares | "热焰" button (bottom right) |
+| Afterburner / decelerate | Hold the "加力" / "减速" buttons (bottom right) |
+| Camera | "视角" button (bottom right) |
+| Pause / resume | Pause button at the top left |
+| Author code (3 tiers) | "作者码 7878" button at the bottom left of the pause screen — one tap per tier |
 
 ### Game modes
 
@@ -388,7 +497,7 @@ The active tier is shown immediately in the hangar top bar, the HUD top strip ("
 | 17 | Su-35S Super Flanker | Super-maneuverable heavy fighter | 35 | X-15A-2 `HYPER` | Rocket-powered hypersonic testbed |
 | 18 | MiG-29 Fulcrum | Frontline air-superiority fighter | 36 | F-14D Super Tomcat `HYPER` | Carrier-based heavy fleet defender |
 
-- Aircraft 01–10 are hand-built procedurally; 11–36 are generated by a **parametric modelling system** (`AirSpec` table + `build_air_spec`): blended fuselage lofts, 5 canopy styles (bubble / tandem / side-by-side / transport window band / stealth hump), box / side-box / DSI intakes, wings (anhedral/dihedral, wingtip pods, forward-swept wings, canards), single / twin / canted twin / V-tail / T-tail / twin-boom / **tailless** tails, single / paired / wide-spaced twin / podded 2–4 engine layouts / **triple engines (two flanking + one dorsal centre)**, single / dual / four-wheel bogie landing gear and dedicated liveries.
+- **All 36 aircraft are modelled in Blender**: the Blender Python scripts under `tools/blender/` build mesh objects in Blender 5.3 (two objects per aircraft — airframe + landing gear — sharing a vertex-attribute PBR material, with custom normals), save `assets/models/skyforge_models.blend` and export `assets/models/skyforge_models.bin` (SFM1). Aircraft 01–10 and the B-2A are hand-modelled (`sf_hc.py`); 11–36 come from the **parametric spec table** (`AirSpec` → `air_specs.json` + `sf_spec.py`): blended fuselage lofts, 5 canopy styles (bubble / tandem / side-by-side / transport window band / stealth hump), box / side-box / DSI intakes, wings (anhedral/dihedral, wingtip pods, forward-swept wings, canards), single / twin / canted twin / V-tail / T-tail / twin-boom / **tailless** tails, single / paired / wide-spaced twin / podded 2–4 engine layouts / **triple engines (two flanking + one dorsal centre)**, single / dual / four-wheel bogie landing gear and dedicated liveries.
 - The B-2A Spirit is a separately hand-modelled flying wing with a sawtooth trailing edge (4 exhausts + small cockpit hump).
 - The four heavies (An-225, B-2A, Y-20B, Tu-160M) carry an orange `HEAVY` badge in the list.
 - The six "HYPER" newcomers (31–36) carry a red `HYPER` badge in the list.
@@ -405,7 +514,7 @@ The active tier is shown immediately in the hangar top bar, the HUD top strip ("
 | 35 | X-15A-2 | Rocket-powered hypersonic testbed | 720 m/s | 42 | Highest thrust in the game (42), single giant rocket nozzle with orange flame — pure brute force with no intakes |
 | 36 | F-14D Super Tomcat | Carrier-based heavy fleet defender | 600 m/s | 34 | Wide-spaced twin engines, twin tails and swing-wing silhouette; 8 missiles and 6 flares guarding the fleet |
 
-> Top speed and thrust are in-game values (speed in m/s; Mach = speed ÷ 340). All six newcomers are built with the parametric modeling system, which gained two new branches: **tailless** tails and **triple** engines.
+> Top speed and thrust are in-game values (speed in m/s; Mach = speed ÷ 340). All six newcomers are built by the Blender parametric script (`sf_spec.py`), which gained two new branches: **tailless** tails and **triple** engines.
 
 ### Four theatre maps
 
@@ -431,31 +540,64 @@ Pick a map on the "战区地图" (theatre) strip at the bottom of the left panel
   - Procedural HDR sky: sun disc + atmospheric glow + cirrus; 3 time-of-day palettes for Dawn Archipelago plus Frost Clear Sky / Ember Sunset / Polar Night Moon (6 palettes in total).
   - Volumetric billboard clouds, exhaust and afterburner plumes, flares, tracers, missile smoke trails, splash and debris FX.
   - Hangar scene: glowing circular platform, light masts, rotating turntable and aircraft-switch swing animation (platform size adapts to the aircraft).
-- **Multi-map rendering**: 91 static mesh slots — 4 terrain meshes + 36 player airframes / gear sets + 4 enemy airframes / gear sets + base / radar / waypoint rings / hangar / missiles / ocean.
+- **Multi-map rendering**: 92 static mesh slots — 4 terrain meshes + 36 player airframes / gear sets + 4 enemy airframes / gear sets + base / radar / waypoint rings / hangar / missiles / ocean; every aircraft mesh comes from the Blender-exported asset (`skyforge_models.bin`, 40 entries, ~7.4 MB), falling back to the legacy procedural builder if an entry is missing.
+- **Cross-platform**: the same shared crate `lib.rs` compiles to a native Windows exe (`main.rs` → `desktop_main`) and to the Android native library `libskyforge.so` (`android_main`, exported `#[no_mangle]` for NativeActivity); on Android wgpu uses the Vulkan backend with automatic OpenGL ES fallback.
 - **Flight model**: lift / drag / thrust / stall, landing gear and ground roll, runway constraints, afterburner thrust (+60% above 93% throttle), G-load and overload cues, terrain / sea crash detection, mid-air respawn, bank-to-turn coordination.
 - **Combat**: cannon (fire rate / spread / hit statistics), lock-on air-to-air missiles (lock ring / target box / lock tone), RWR incoming-missile warning, flare decoys, enemy AI (patrol / pursue / evade), wave spawning, scoring and S/A/B/C/D rating with remarks.
 - **UI**: vector HUD rendered with an embedded Chinese/English glyph font (speed / Mach / altitude / vertical speed / G / throttle / afterburner bar / heading compass / weapon cards / radar / reticle / lock ring / warning banners / toasts / hints / mission progress). The main menu (scrollable aircraft list + scrollbar + theatre strip), pause, help and result overlays are all drawn procedurally.
+
+### Blender modelling pipeline
+
+- **Scripts in `skyforge-rt/tools/blender/`**:
+  - `build_skyforge_models.py` — entry point, run headless via `blender -b --factory-startup --python …`;
+  - `sf_core.py` — vectors / matrices, material roles and the mesh builder (lofted fuselages, wings, fins, boxes, cylinders, ellipsoids, …);
+  - `sf_hc.py` — 10 hand-modelled aircraft (An-225, J-20, J-16, J-10C, J-35A, F-22A, F-35A, Su-57, Typhoon, Rafale) + B-2A;
+  - `sf_spec.py` + `air_specs.json` — the 11–36 parametric aircraft (the spec table is dumped from `data.rs` by `cargo test dump_air_specs_and_stats`, so it stays in sync with the aircraft data).
+- **Outputs**:
+  - `assets/models/skyforge_models.blend` — Blender source file with 40 airframe objects (each split into airframe + landing-gear objects sharing the vertex-attribute PBR material `Skyforge_PBR`), editable in Blender;
+  - `assets/models/skyforge_models.bin` — SFM1 binary asset (40 entries: 36 player + 4 Red Falcon enemy liveries, 7,403,988 bytes) embedded into both exe and apk via `include_bytes!`.
+- **Regenerate**:
+
+```powershell
+cd skyforge-rt
+blender.exe -b --factory-startup --python tools\blender\build_skyforge_models.py -- --out-bin assets\models\skyforge_models.bin --out-blend assets\models\skyforge_models.blend
+# after editing the aircraft spec table, re-dump air_specs.json first:
+$env:SF_SPECS_OUT = "tools\blender\air_specs.json"; cargo test --release dump_air_specs_and_stats -- --nocapture
+```
+
+- **Runtime hook-up**: `src/gfx/blender_models.rs` parses SFM1 → `MeshBuilder`; `upload_static` in `lib.rs` prefers the Blender model and falls back to the procedural `models.rs` builder when an entry is missing. Unit tests `parses_asset` and `matches_procedural` verify the Blender mesh matches the original procedural geometry vertex-for-vertex (max error < 3e-4).
 
 ### Project layout & build
 
 ```
 skyforge-rt/
 ├─ Cargo.toml
+├─ assets/
+│  ├─ models/skyforge_models.bin     Blender-exported model asset (SFM1, embedded into exe & apk at compile time)
+│  ├─ models/skyforge_models.blend   Blender source file (40 airframe objects)
+│  └─ simhei.ttf                     embedded CJK font
+├─ tools/blender/                    Blender modelling scripts & parametric spec table (see previous section)
+├─ android/
+│  ├─ AndroidManifest.xml
+│  ├─ res/mipmap-xxxhdpi/ic_launcher.png  app icon
+│  └─ build_apk.ps1                  APK packaging/signing script (aapt2 + zipalign -P 16 + apksigner)
 └─ src/
-   ├─ main.rs        app state machine, input (aircraft/mode/map selection), camera, scene/FX assembly, per-frame rendering
-   ├─ screens.rs     menu / HUD / pause / help / result 2D screens (incl. scrolling list window & theatre strip)
+   ├─ lib.rs         shared crate root: state machine, input (keyboard/mouse + touch), camera, scene/FX assembly, per-frame rendering, android_main
+   ├─ main.rs        Windows entry point (calls desktop_main)
+   ├─ screens.rs     menu / HUD / pause / help / result / touch HUD 2D screens (incl. scrolling list window & theatre strip)
    ├─ ui.rs          2D vertex batching + glyph atlas (ab_glyph)
    ├─ flight.rs      flight dynamics & controls
    ├─ combat.rs      mission logic: weapons, lock-on, enemy AI, waves, scoring, rating, per-map waypoints
    ├─ data.rs        36 aircraft definitions, 3 modes, 4 theatre maps (islands/waypoints/palettes/cloud params), env palettes
-   ├─ models.rs      procedural aircraft modelling (10 hand-built + 26 parametric + 4 enemy types + missiles + gear)
+   ├─ models.rs      procedural aircraft modelling (fallback when the Blender asset is missing; also dumps the parametric spec)
    ├─ world.rs       multi-map terrain/clouds/base runway/ocean/waypoint rings/hangar platform (ACTIVE_MAP)
-   ├─ audio.rs       cpal real-time synthesized sound (muted by default)
+   ├─ audio.rs       cpal real-time synthesized sound (muted by default; silent stub on Android)
    ├─ mathx.rs       glam helpers
    └─ gfx/
-      ├─ mesh.rs     mesh builder
-      ├─ render.rs   wgpu renderer (slot management / shadow / reflection / scene / bloom / composite / UI pipelines)
-      └─ shaders/*.wgsl  scene / sky / ocean / fx / shadow / post / composite / ui
+      ├─ blender_models.rs  SFM1 model-asset parser (aircraft(index, enemy))
+      ├─ mesh.rs            mesh builder
+      ├─ render.rs          wgpu renderer (slot management / shadow / reflection / scene / bloom / composite / UI pipelines)
+      └─ shaders/*.wgsl     scene / sky / ocean / fx / shadow / post / composite / ui
 ```
 
 Build & test:
@@ -463,8 +605,18 @@ Build & test:
 ```powershell
 cd skyforge-rt
 cargo build --release      # output: target\release\SkyforgeRT.exe
-cargo test --release       # 5 flight-model unit tests (bank-to-turn, free roll, rudder, afterburner / overdrive top-speed & agility boosts)
+cargo test --release       # flight-model unit tests + Blender asset parsing / procedural-parity tests
 ```
+
+Android cross-compilation & packaging (requires JDK 21, Android SDK Platform 36, Build-Tools 36.0.0, the NDK 28 clang toolchain, and `rustup target add aarch64-linux-android`):
+
+```powershell
+# with the NDK linker / CC / CXX / AR environment variables set:
+cargo build --release --target aarch64-linux-android --lib   # output: target\aarch64-linux-android\release\libskyforge.so
+pwsh -NoProfile -File android\build_apk.ps1                    # packages & signs SkyforgeRT.apk (written one level above the project)
+```
+
+APK details: package `io.github.gw6767.skyforge`, app label 追光长空, minSdk 26 / targetSdk 36, `arm64-v8a` only, v2 + v3 signatures, 16 KB page alignment (`zipalign -P 16`). The release keystore stays local and is not published in the repository.
 
 Pinned dependencies: `wgpu =26.0.1`, `winit =0.30.13`, `glam =0.30.9`, `bytemuck =1.23.0`, `cpal =0.15.3`, `ab_glyph =0.2.33`, `pollster =0.4.0`.
 
@@ -475,19 +627,26 @@ Repository root layout:
 ```
 game-1/
 ├─ README.md          this document (Chinese + English)
-└─ SkyforgeRT.exe     ready-to-run Windows executable (latest build)
+├─ SkyforgeRT.exe     ready-to-run Windows executable (embeds the Blender model asset)
+└─ SkyforgeRT.apk     Android package (arm64-v8a, embeds the same Blender model asset)
 ```
+
+> Checksums of this release (SHA-256):
+> - `SkyforgeRT.exe` (23,972,352 bytes): `BD415E5467BE4F7025EBED2CC037634F031F126DB8DBBC7FDFA6B0F6C6A2DB21`
+> - `SkyforgeRT.apk` (22,946,295 bytes): `E764D5038F85FD64734A9ACDF3D75A288127C6C3E7A9CC6ACCB62876D0488443`
 
 ### Notes & known limitations
 
-- The game **starts muted** (press `M` to enable synthesized SFX: engine roar, afterburner, lock tone, warnings, cannon and UI sounds).
+- The game **starts muted** (press `M` on Windows to enable synthesized SFX: engine roar, afterburner, lock tone, warnings, cannon and UI sounds); **the Android build has no audio output** and runs silent.
+- **The Android build has not been tested on a real device or emulator**: cross-compilation, the APK structure, ELF 16 KB page alignment and v2/v3 signature verification all pass, but touch feel and GPU driver compatibility across vendors (Vulkan / GLES 3.0) are unverified on hardware.
+- The Blender-exported meshes match the original procedural geometry vertex-for-vertex (max error < 3e-4), so the visuals are identical to the procedural version; edit the scripts in `tools/blender/` and re-export to change a shape.
 - The cockpit view is a simplified nose view (no separate cockpit interior model).
 - In Air Superiority, any crash is reported as "aircraft shot down".
 - The hangar turntable spins slowly; very heavy aircraft (An-225 / B-2A / Y-20B / Tu-160M) look large when their nose faces the camera — normal perspective; drag the mouse to rotate the view away.
 - The three "mode time-of-day" palettes only apply to Dawn Archipelago; Frostfall / Ember / Nocturne each have their own fixed sky and lighting.
-- If something goes wrong, check `skyforge_rt.log` next to the executable (key events and panic messages).
+- If something goes wrong, check `skyforge_rt.log` next to the executable (key events and panic messages); on Android the log lives in the app's internal storage at `/data/data/io.github.gw6767.skyforge/files/skyforge_rt.log`.
 
 ### Disclaimer
 
-- This is a personal, hobbyist fictional game. Aircraft names, dimensions and performance figures are artistically simplified; all models are stylised procedural approximations and are not affiliated with any manufacturer, military or organisation, nor do they describe real equipment performance.
+- This is a personal, hobbyist fictional game. Aircraft names, dimensions and performance figures are artistically simplified; all models are stylised approximations modelled by Blender scripts and are not affiliated with any manufacturer, military or organisation, nor do they describe real equipment performance.
 - The game performs no networking, contains no in-app purchases and collects no data.
