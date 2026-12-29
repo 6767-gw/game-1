@@ -9,10 +9,10 @@
 ![Blender](https://img.shields.io/badge/models-Blender%205.3%20authored-F5792A?logo=blender&logoColor=white)
 ![wgpu](https://img.shields.io/badge/wgpu-26.0.1-2ea44f)
 ![Aircraft](https://img.shields.io/badge/aircraft-46-e63946)
-![Theatres](https://img.shields.io/badge/theatres-5-1d9bf0)
+![Theatres](https://img.shields.io/badge/theatres-6-1d9bf0)
 ![Modes](https://img.shields.io/badge/modes-4-ffb703)
 ![Tech points](https://img.shields.io/badge/tech%20tree-1000-30c48d)
-![Size](https://img.shields.io/badge/exe-~25.0%20MB%20%C2%B7%20apk-~23.8%20MB-555)
+![Size](https://img.shields.io/badge/exe-~25.0%20MB%20%C2%B7%20apk-~23.9%20MB-555)
 
 **简体中文** ｜ [English](#english) ｜ [GitHub 仓库](https://github.com/6767-gw/game-1) ｜ [在线页面（GitHub Pages）](https://6767-gw.github.io/game-1/)
 
@@ -26,10 +26,11 @@
 
 - **46 种可选机型**：40 架战机 / 特种机（歼-10C、F-22A 到安-225、B-2A、图-160M；米格-25PD、SR-71A、苏-47、歼-36、X-15A-2、F-14D 六款「超推 HYPER」高推力爽机；以及 **v9.5 新增四款全场最强战机：歼-50 玄鸟、米格-41 猎狐犬 II、F-47 下一代空优战机、追光者 X-900 终极验证机（六项满分）**）+ 6 架民航客机（C919 翔凤、A320neo、波音 787-9 梦想客机、C929 宽体客机、A380-800 空中巨无霸、追光 S-1 超音速客机），每架都有独立的 **Blender 建模** 3D 模型、尺寸、飞行参数与 6 项能力条；
 - **双端同源**：Windows exe 与 Android apk 在编译期内嵌同一份 Blender 导出的模型资产 `skyforge_models.bin`（50 个机体条目：46 架玩家机 + 4 架赤隼敌机涂装，约 9.2 MB），两端外观完全一致；
-- **5 张战区地图**：曙光群岛、北境冰原、赤岩熔漠、幽蓝夜海，以及新增的 **霓虹都会 NEON HARBOR CITY**（滨海大都会天际线 + 摩天楼群 + 霓虹灯带，通用地图且为民航航线模式专属空域），各有独立地形、岛屿、航点、云层与天空配色；
-- **4 种玩法模式**：巡航训练 / 制空对抗 / 极速穿环 / **民航航线**；前三种可与 5 张地图自由组合（15 种），民航航线固定执飞霓虹都会；
+- **6 张战区地图**：曙光群岛、北境冰原、赤岩熔漠、幽蓝夜海、**霓虹都会 NEON HARBOR CITY**（滨海大都会天际线 + 摩天楼群 + 霓虹灯带，通用地图且为民航航线模式专属空域），以及 **v9.7 新增的第 6 张地图「种子世界 SEEDCRAFT」**——像 Minecraft 一样用 **18 位种子**驱动柏林噪声（Perlin fbm + ridged + 域扭曲）实时生成整座群岛：同一种子 = 同一个世界，每次启动随机抽一颗 18 位种子，桌面端按 `R`（或点「随机换种」）换种、按 `N`（或点「手动输入」）输入任意 18 位数字；
+- **4 种玩法模式**：巡航训练 / 制空对抗 / 极速穿环 / **民航航线**；前三种可与 6 张地图自由组合（18 种），民航航线固定执飞霓虹都会；
 - **航空公司经营 + 1000 项科技点**：驾驶客机穿越 8 个城市航点、返场对准 36 号跑道平稳着陆 → 按着陆评分与准点情况结算金钱与科技点；**制空对抗每击落 1 架敌机 +￥5,000、极速穿环每穿过 1 个光环 +￥5,000**，**作者模式（7878 档位 1 / 2）下每次击落 / 穿环直接 +￥1,000,000**（实时入账并自动存档）；金钱可在「科技树」页直接用金币兑换科技点（**￥500 → 10 点、￥2,500 → 55 点、￥10,000 → 250 点**，大额档位加赠 +10% / +25%，或点面板底部整行「★ 一键兑换科技点」把全部资金按最优档位一次换完、不足 ￥50 的零头留作资金）；科技点可在 10 大类 × 100 项 = 1000 项科技树中升级（加成作用于全部飞行、着陆与战斗），进度自动存档；
 - **全机型资金购买**：全部 46 架战机 / 客机都要用资金解锁（新档免费拥有歼-10C 猛龙与 C919 翔凤）—— 在机库选中任意机型按 `B` 或 `Enter` 购买，客机也可在「机队」页购买；旧版 v9.4 存档自动迁移（原 40 架战机全部保留为已拥有，新四款战机与三款新客机需另行购买）；
+- **种子世界 SEEDCRAFT（18 位种子 · 柏林噪声全随机）**：第 6 张地图由一颗 18 位十进制种子（10^17 ～ 999,999,999,999,999,999，首位 1–9）完全决定——10 套主题（翡翠群岛 / 绯樱列岛 / 金秋大陆 / 紫晶荒原 / 霜蓝极境 / 熔岩火域 / 青碧幻海 / 极光夜境 / 琥珀荒丘 / 珊瑚浅湾，各自带天空 / 海面 / 云色与地表色带）、5–7 座岛屿（主岛 / 环礁 / 雪峰 / 红岩 / 雾岛 5 种地貌，按主题权重随机）、每岛用 Perlin 噪声 fbm + ridged 叠层加域扭曲算出高度场（环礁成环、雪峰山脊更锐、红岩呈阶梯台地）、26–43 团云、8 个航点（前 7 个环形航点绕岛分布，末航点为进近门，可进近降落）；基地起飞走廊永远清空。菜单选中「种子世界」后顶部浮条实时显示种子 / 主题 / 岛数 / 云数，按 `R` 或点「随机换种」换一颗不同的 18 位种子（约 0.25 s 重建地形与云层），按 `N` 或点「手动输入」逐位敲入 18 位数字（Enter 确认 / Esc 取消 / Backspace 删除，非法种子给出橙色提示并停留在输入态）；HUD 顶栏徽标与雷达、撞山判定、航点环全部同步为种子世界数据；Android 触控端浮条提供「随机换种」按钮；
 - **空战导弹无需锁定 · 自动追踪**：按 `F` 直接发射，导弹自动挑选空域内敌机（前向 60° 锥内优先、其次最近），以比例导引提前量追踪，目标被击落或失效时途中自动重捕获下一架敌机，并带近炸引信放宽命中半径；
 - **所有机型、所有模式都可跑道降落**：不止民航客机 —— 任意战机 / 运输机 / 轰炸机在任意模式返场对准 36 号跑道轻接地即判「着陆成功」，按接地质量给出 S/A/B/C 评级并奖励 +100 ～ +500 分，加力滑跑拉动即可再次起飞；
 - **光追风格画面**：海面实时平面反射、软阴影、HDR + 4× MSAA、两级泛光、ACES 色调映射、程序化 HDR 天空与体积云；
@@ -64,7 +65,7 @@
 
 下载并安装 `SkyforgeRT.apk`（要求 Android 8.0+、arm64-v8a 设备，Vulkan 或 OpenGL ES 3.0 驱动）。
 
-- 启动后横屏进入机库：单指在 3D 区域拖动旋转视角，点按选择机型 / 模式 / 地图，点「开始飞行」出击；顶栏「航空公司」按钮打开经营面板（接单 / 买机 / 科技树，点按操作）；
+- 启动后横屏进入机库：单指在 3D 区域拖动旋转视角，点按选择机型 / 模式 / 地图，点「开始飞行」出击；顶栏「航空公司」按钮打开经营面板（接单 / 买机 / 科技树，点按操作）；选「种子世界」后点种子浮条上的「随机换种」按钮即可换一颗随机 18 位种子（触控端不提供键盘输入）；
 - 飞行中为触控 HUD：左半屏任意位置按下出现**浮动虚拟摇杆**（左右 = 滚转/压坡度协调转弯，上下 = 俯仰），右下角 6 个圆形按钮（机炮、导弹、热焰、加力、减速、视角），左上角为暂停（民航航线模式下接地后自动刹车滑跑，无需手动刹车）；
 - 暂停界面左下角有「作者码 7878」按钮，点一下循环三档（标准 → 作者模式 → 超推狂暴），按钮文字会随之变为「作者码 · 低难度」/「作者码 · 超推狂暴」；
 - Android 版**静音运行**（音频模块在 Android 上停用）；
@@ -79,7 +80,8 @@
 | 选择机型（46 种） | `↑` / `↓` 或 `W` / `S`，或鼠标点击左侧列表（显示 10 行，随选择自动滚动，右侧滚动条；未拥有的机型带「未购买 · ￥价格」标记，客机带 `PAX` 徽标） |
 | 购买选中机型 | `B`（或未拥有时按 `Enter` / 点击「购买解锁 ￥xx」：资金足够立即购买并解锁，再按一次 Enter / 点击开始飞行；资金不足提示差额） |
 | 切换模式（4 种） | `←` / `→` 或 `A` / `D`，或点击底部模式卡 |
-| 切换战区地图（5 张） | `Tab` 循环，或 `1`–`5` 直选，或点击左侧面板底部的地图条（民航航线固定「霓虹都会」） |
+| 切换战区地图（6 张） | `Tab` 循环，或 `1`–`6` 直选，或点击左侧面板底部的地图条（民航航线固定「霓虹都会」） |
+| 种子世界：换种 / 输入种子 | 选中「种子世界」后：`R` 或点浮条「随机换种」按钮随机换一颗 18 位种子；`N` 或点「手动输入」按钮进入输入态，逐位敲入 18 位数字（10^17–10^18−1，首位 1–9），`Enter` 生成世界 / `Backspace` 删除 / `Esc` 取消（在任意地图按 `N` 会先切到种子世界再进入输入态） |
 | 航空公司经营面板 | `L`（或点顶栏「航空公司」）：概览 / 航线订单 / 机队 / 科技树；面板打开时 `1`–`4` 切页签、`Esc` 或 `L` 关闭，按钮可鼠标点击；「科技树」页底部兑换面板可点三个档位按钮，或点整行「★ 一键兑换科技点」把全部资金一次换完 |
 | 开始任务 | `Enter` / `空格`，或点击「开始飞行」（民航航线为「执飞航班」）；未拥有的机型会先走购买流程 |
 | 旋转机库视角 | 鼠标按住拖拽 3D 区域 |
@@ -300,9 +302,9 @@
 
 </details>
 
-### 五张战区地图
+### 六张战区地图
 
-在机库左侧面板底部「战区地图」一栏选择（`Tab` 循环 / `1`–`5` 直选 / 鼠标点击）。HUD 顶栏左侧显示当前战区徽标，右下角雷达按该战区实际岛屿轮廓绘制。
+在机库左侧面板底部「战区地图」一栏选择（`Tab` 循环 / `1`–`6` 直选 / 鼠标点击）。HUD 顶栏左侧显示当前战区徽标，右下角雷达按该战区实际岛屿轮廓绘制。
 
 | # | 战区 | 地貌与光照 | 岛屿 |
 | --- | --- | --- | --- |
@@ -311,10 +313,13 @@
 | 3 | **赤岩熔漠** | 层层台地与风蚀柱林染成赭红，夕阳把海面烤成铜色，沙尘薄雾压低能见度（赤漠落日） | 赤岩台地、丹霞岛、火焰山、风蚀柱林（4 座红岩）+ 月牙绿洲（环礁） |
 | 4 | **幽蓝夜海** | 深蓝月夜配一轮冷月，月光把雾岛山脊与环礁照成银蓝色，海面铺开一条月光浪线（极夜冷月） | 幽影主岛、月蚀峰、雾岛（3 座雾岛）+ 星环礁、磷光环礁（2 座环礁） |
 | 5 | **霓虹都会** | 黄昏时分的滨海大都会：摩天楼群亮起万家灯火，霓虹灯带与追光塔倒映海湾，暖橙地平线 + 蓝调暮色（蓝调霓虹）；**通用地图，同时是民航航线模式的专属执飞空域** | 追光都会主岛、东港半岛、西湾新区（3 座都会高台，建有摩天楼群 / 霓虹灯带 / 追光塔 / 东港双子塔）+ 云顶雪山（雪峰）+ 灯塔礁（环礁） |
+| 6 | **种子世界** | **v9.7 新增 · 柏林噪声全随机世界**：由一颗 18 位十进制种子完全决定——随机抽中 10 套主题之一（翡翠群岛 / 绯樱列岛 / 金秋大陆 / 紫晶荒原 / 霜蓝极境 / 熔岩火域 / 青碧幻海 / 极光夜境 / 琥珀荒丘 / 珊瑚浅湾），天空、太阳、雾、海面、云色与地表色带随主题整套切换 | 5–7 座程序化岛屿：主岛 / 环礁 / 雪峰 / 红岩 / 雾岛（环礁为环状礁盘、雪峰 ridged 山脊、红岩 4–6 级阶梯台地），位置、半径、峰值都由种子决定；基地起飞走廊始终清空 |
 
-- 每张地图都有独立的 8 个航点、地形网格、云层分布与高度（种子、云团数量、海拔区间各不相同）以及专属配色；霓虹都会的 8 个城市航点沿「都会天际线 → 北湾 → 云顶雪山 → 东湾」绕城一周；最后两点（`(420,150,3500)` → `(0,105,3150)`）组成正对 36 号跑道的五边下滑线，飞完后跟着 6 个绿色引导环逐级下降到接地区。
+- 每张地图都有独立的 8 个航点、地形网格、云层分布与高度（种子、云团数量、海拔区间各不相同）以及专属配色；霓虹都会的 8 个城市航点沿「都会天际线 → 北湾 → 云顶雪山 → 东湾」绕城一周；最后两点（`(420,150,3500)` → `(0,105,3150)`）组成正对 36 号跑道的五边下滑线，飞完后跟着 6 个绿色引导环逐级下降到接地区。种子世界的 8 个航点同样由种子生成：起飞门 → 6 个绕岛环形航点（高度贴合地形再抬升 170–260 m）→ 1 个位于 `x∈[-45,45]`、正对 36 号跑道上空（`z≈3120–3220`，高度约 112–138 m）的进近门，飞完后同样跟着引导环降落。
 - 切换地图后，菜单与出击会即时切换对应的地形、云层与天空环境；敌方 AI、雷达、撞山判定、回合逻辑全部按当前地图计算。
-- 前三种战斗模式（巡航训练 / 制空对抗 / 极速穿环）可与 5 张地图自由组合（15 种玩法组合）；民航航线固定使用霓虹都会。
+- 前三种战斗模式（巡航训练 / 制空对抗 / 极速穿环）可与 6 张地图自由组合（18 种玩法组合）；民航航线固定使用霓虹都会。
+- **种子世界怎么玩**：菜单按 `6` 或点地图条「种子世界」选中 → 3D 机库顶部出现种子浮条（当前 18 位种子 / 主题 / 岛数 / 云团数）→ `R` 随机换一颗（保证与当前不同）、`N` 手动输入 18 位数字（首位必须 1–9，满 18 位按 Enter；非法输入会显示橙色错误提示并保留已输入的数字，Backspace 可删除、Esc 取消）→ 换种后原地重建地形网格、云层与雷达轮廓（约 0.25 s，日志记录 `seed terrain rebuilt …`）→ Enter 起飞，HUD 左上角徽标显示「种子世界 + 18 位种子」。
+- **确定性**：同一颗种子在 Windows 与 Android、任何一次启动都会生成完全相同的主题、岛屿、地形高度、航点与云层——把种子发给朋友即可飞同一张图。
 
 ### 画面与技术
 
@@ -322,15 +327,15 @@
 - **光追风格特效**：
   - 海面**实时平面反射**（半分辨率镜像 pass，含天空 / 岛屿 / 战机倒影与日落波光），`G` 可开关对比；
   - 2048² 软阴影（PCF 采样）；
-  - 程序化 HDR 天空：太阳盘 + 大气辉光 + 卷云；曙光群岛三套时段配色 + 冰原晴空 / 赤漠落日 / 极夜冷月 / 蓝调霓虹四套战区配色（共 7 套）；
+  - 程序化 HDR 天空：太阳盘 + 大气辉光 + 卷云；曙光群岛三套时段配色 + 冰原晴空 / 赤漠落日 / 极夜冷月 / 蓝调霓虹四套战区配色（共 7 套）+ 种子世界 10 套主题配色；
   - 体积感云团 billboard、尾焰 / 加力蓝焰、热焰弹、曳光弹、导弹烟迹、撞击水花烟雾；
   - 机库场景：圆形发光平台、灯柱、轮转展示台与切机摆动动画（平台尺寸随机型体量自适应）；
   - 霓虹都会城市天际线：都会高台上程序化生成的摩天楼群（玻璃幕墙 + 窗灯）、霓虹灯带、追光塔与东港双子塔，以及民航航线的航点光柱与返场进近引导环。
-- **多地图渲染**：113 个静态网格槽位 + 1 个海面槽位（共 114 个网格槽）——5 张地形网格 + 46 套玩家机体 / 起落架 + 4 套敌机机体 / 起落架 + 基地 / 雷达 / 航点环 / 机库 / 导弹 / 城市天际线；全部机体网格来自 Blender 导出的模型资产（`skyforge_models.bin`，50 条目约 9.2 MB），缺失时回退到旧的程序化建模。
+- **多地图渲染**：114 个静态网格槽位 + 1 个海面槽位（共 115 个网格槽）——6 张地形网格（5 张固定地图 + 1 个种子世界动态网格，换种时重建上传）+ 46 套玩家机体 / 起落架 + 4 套敌机机体 / 起落架 + 基地 / 雷达 / 航点环 / 机库 / 导弹 / 城市天际线；全部机体网格来自 Blender 导出的模型资产（`skyforge_models.bin`，50 条目约 9.2 MB），缺失时回退到旧的程序化建模。
 - **跨平台**：同一份 `lib.rs` 共享 crate 同时编译为 Windows 原生 exe（`main.rs` → `desktop_main`）与 Android 原生库 `libskyforge.so`（`android_main`，`#[no_mangle]` 导出给 NativeActivity）；Android 上 wgpu 使用 Vulkan 后端，并自动回退 OpenGL ES。
 - **飞行模型**：升力 / 阻力 / 推力 / 失速、起落架与地面滑跑、跑道约束、加力推力（节流 > 93% 额外 +60% 推力）、G 载荷与过载提示、地形撞海 / 撞山判定、空中重生；压坡度协调转弯。
 - **战斗**：机炮（射速 / 散布 / 命中率统计）、**无锁定自动追踪空空导弹**（按 F 直接发射；自动选敌 / 前向 60° 锥优先 / 途中重捕获 / 比例导引提前量 / 近炸引信；锁定环、目标框与锁定音保留作提前锁定辅助）、来袭导弹告警 RWR、热焰弹诱骗、敌机 AI（巡航 / 追踪 / 规避）、波次生成、得分与评级（S/A/B/C/D 与评语）、任意模式任意机型跑道降落与着陆奖励分。
-- **界面**：内嵌中文字体渲染的矢量 HUD（速度 / 马赫 / 高度 / 垂直速度 / G / 节流 / 加力条 / 航向罗盘 / 武器卡 / 雷达 / 准星 / 锁定环 / 告警横幅 / Toast / 提示条 / 任务进度 / 民航航线订单状态行与航点雷达），主菜单（可滚动机型列表 + 滚动条 + 战区地图条 + 资金/科技点/已接订单钱包条）、**航空公司全屏面板**（概览 / 航线订单 / 机队 / 科技树）、暂停、帮助、结算弹层全部为程序化绘制。
+- **界面**：内嵌中文字体渲染的矢量 HUD（速度 / 马赫 / 高度 / 垂直速度 / G / 节流 / 加力条 / 航向罗盘 / 武器卡 / 雷达 / 准星 / 锁定环 / 告警横幅 / Toast / 提示条 / 任务进度 / 民航航线订单状态行与航点雷达），主菜单（可滚动机型列表 + 滚动条 + 6 图战区条 + 种子世界浮条 + 资金/科技点/已接订单钱包条）、**航空公司全屏面板**（概览 / 航线订单 / 机队 / 科技树）、暂停、帮助、结算弹层全部为程序化绘制。
 
 ### Blender 建模管线
 
@@ -375,11 +380,12 @@ skyforge-rt/
    ├─ flight.rs      飞行动力学与输入（含科技加成参数）
    ├─ combat.rs      任务逻辑：武器、无锁定自动追踪导弹、敌机 AI、波次、计分、评级、全机型接地判定 / 自动滑跑 / 订单结算
    ├─ airline.rs     航空公司经营：金钱、科技点、10 大类 × 100 项科技树（1000 项）、6 架客机机队、10 条订单、全 46 架机型价格与资金购买、SFAL2 存档（兼容 SFAL1 迁移）、结算公式与 skyforge_airline.txt 本地存档
-   ├─ data.rs        46 种机型（40 战机 / 特种机 + 6 客机）数据、四种模式、5 张战区地图（岛屿/航点/配色/云参数）、环境配色
+   ├─ data.rs        46 种机型（40 战机 / 特种机 + 6 客机）数据、四种模式、6 张战区地图（5 张固定 + 种子世界占位，岛屿/航点/配色/云参数）、环境配色
+   ├─ seedworld.rs   种子世界生成器：18 位种子 → 10 主题 / 5–7 岛 / 8 航点 / 云层，Perlin fbm + ridged + 域扭曲高度场，随机换种与全局世界管理
    ├─ models.rs      程序化飞机建模（作为 Blender 资产缺失时的回退；同时导出参数化机型规格）
    ├─ world.rs       多地图地形/城市天际线/云层/基地跑道/海面/航点环/机库平台（ACTIVE_MAP 活动地图）
    ├─ audio.rs       cpal 实时合成音效（默认静音；Android 上为静音实现）
-   ├─ mathx.rs       glam 辅助
+   ├─ mathx.rs       glam 辅助 + 种子化 Perlin 噪声（noise2 / fbm / ridged）
    └─ gfx/
       ├─ blender_models.rs  SFM1 模型资产解析（aircraft(index, enemy)）
       ├─ mesh.rs            网格构建器
@@ -392,7 +398,7 @@ skyforge-rt/
 ```powershell
 cd skyforge-rt
 cargo build --release      # 产物：target\release\SkyforgeRT.exe
-cargo test --release       # 35 项单元测试：飞行模型 / 航空公司经营（全机型资金购买、SFAL1→SFAL2 旧档迁移、金币兑换科技点三档 ￥500→10 / ￥2,500→55 / ￥10,000→250 与余额不足保护、一键兑换科技点最优档位贪心拆解 / 零头留资金 / 不足 ￥50 保护 / 存档往返）/ 民航着陆与起飞模拟（自动飞控落 36 号跑道、跑道头接地、提前落地保护、俯冲仍坠毁、正常起飞离地不被按回跑道、提前落地后可再次起飞）/ 制空对抗击落每架 +￥5,000、极速穿环每环 +￥5,000 / 作者模式档位每次 ￥1,000,000 / 导弹无锁定自动追踪 / 任意机型在制空对抗中降落并再次起飞 + Blender 模型资产解析（46 架玩家机 + 4 架敌机共 50 条目）/ 与原程序化几何一致性测试
+cargo test --release       # 42 项单元测试：飞行模型 / 航空公司经营（全机型资金购买、SFAL1→SFAL2 旧档迁移、金币兑换科技点三档 ￥500→10 / ￥2,500→55 / ￥10,000→250 与余额不足保护、一键兑换科技点最优档位贪心拆解 / 零头留资金 / 不足 ￥50 保护 / 存档往返）/ 民航着陆与起飞模拟（自动飞控落 36 号跑道、跑道头接地、提前落地保护、俯冲仍坠毁、正常起飞离地不被按回跑道、提前落地后可再次起飞）/ 制空对抗击落每架 +￥5,000、极速穿环每环 +￥5,000 / 作者模式档位每次 ￥1,000,000 / 导弹无锁定自动追踪 / 任意机型在制空对抗中降落并再次起飞 + Blender 模型资产解析（46 架玩家机 + 4 架敌机共 50 条目）/ 与原程序化几何一致性测试 / 种子世界（Perlin 确定性 / 种子敏感 / 18 位种子范围格式与解析 / 随机种子多样 / 同种子同世界 / 异种子异世界 / 基地走廊净空与 8 航点 / 动态换种全局重建）
 ```
 
 Android 交叉编译与打包（需要 JDK 21、Android SDK Platform 36、Build-Tools 36.0.0、NDK 28 clang 工具链，以及 `rustup target add aarch64-linux-android`）：
@@ -419,8 +425,8 @@ game-1/
 ```
 
 > 本版本文件校验（SHA-256）：
-> - `SkyforgeRT.exe`（26,166,272 字节）：`4143AD871BA3809F43D104739A2CCA7A4D2C931003B4FE084DC92D5858E777D0`
-> - `SkyforgeRT.apk`（25,006,583 字节）：`82330A6F5EECEA9DBBC5B4D6BF81D51C20B4C2382357AC980F39351FD623D283`
+> - `SkyforgeRT.exe`（26,214,400 字节）：`DEDD4D717BC72B62CF9A035495D2B1C3436E0904745CB1F308A44096CB687A09`
+> - `SkyforgeRT.apk`（25,043,447 字节）：`BEFABDCD245DF44E58E96635170343C413F03109BA8654E148459E3AC95FB213`
 
 ### 说明与已知限制
 
@@ -430,13 +436,14 @@ game-1/
 - 座舱视角为简化的机头视角（无独立座舱内饰建模）。
 - 制空对抗中任何原因的坠机都会显示为「座机被敌机击落」的失败文案。
 - 机库展示台会缓慢自转，超重型机（安-225 / B-2A / 运-20B / 图-160M）转到机头正对镜头时在画面中会显大，属正常透视效果；可拖动鼠标把视角转开。
-- 多张战区地图的 3 套「模式时段光照」只作用于「曙光群岛」；冰原 / 熔漠 / 夜海 / 霓虹都会各有独立固定的天空与光照。
+- 多张战区地图的 3 套「模式时段光照」只作用于「曙光群岛」；冰原 / 熔漠 / 夜海 / 霓虹都会各有独立固定的天空与光照；种子世界由抽取的主题决定，不随模式 / 时段变化。
 - **民航航线仅限「霓虹都会」地图**：选择民航航线模式时地图会自动切到地图 5，且必须驾驶已拥有的客机（战斗机不可执飞订单）；首次选该模式会自动切换到已拥有的客机（默认 C919）。
 - 民航航线中若未能在跑道范围内以合规姿态接地（大角度俯冲 / 大坡度 / 失速 / 撞楼撞海等），该航班按失事处理：本单无收入与科技点，可在结算界面重飞；接地后会自动刹车滑跑，无需手动操作。整条跑道（含两端）都可接地；航段没飞完就提前落在跑道上不算坠毁，可原地重新起飞继续飞完航点。
 - 存档 `skyforge_airline.txt` 与日志同目录（Windows：exe 同目录；Android：应用内部存储 `files/` 目录，与 `skyforge_rt.log` 同处）。删除该文件即可重置资金、已购机型（战机 / 客机）与科技树进度。
 - **全部 46 架机型都要用资金购买**：新档只免费拥有歼-10C 猛龙与 C919 翔凤；旧版 SFAL1 存档首次读取会自动把原 40 架战机 / 特种机全部标记为已拥有（原已购客机保持不变），新四款战机与 C929 / A380-800 / S-1 仍需购买，随后以 SFAL2 格式写回。
 - **作者模式 ￥1,000,000 奖励**：仅在 7878 档位 1（作者模式）与档位 2（超推狂暴）生效；标准档位下击落 / 穿环仍为 ￥5,000。
 - **任意模式任意机型都可跑道降落**：巡航 / 制空对抗 / 极速穿环中任何战机、运输机、轰炸机或客机轻接地都能获得 S/A/B/C 评级与 +100～+500 着陆奖励分并再次起飞；大角度俯冲砸地 / 大坡度 / 失速仍按坠毁处理。
+- **种子世界（v9.7）**：作为第 6 张独立地图加入，不取代任何原有地图；民航航线仍固定「霓虹都会」，种子世界没有城市天际线（无摩天楼群）；种子为 18 位十进制数（10^17 ～ 10^18−1，首位 1–9），输入非法（不足 18 位 / 含非数字）会提示并停留在输入态；换种后重建地形与云层约需 0.2–0.3 s（一次短暂卡顿属正常）；Android 触控端只提供「随机换种」按钮，无键盘输入；桌面端手动输入响应主键盘数字行与小键盘数字键。
 - 若运行异常，可查看 exe 同目录 `skyforge_rt.log`（含按键事件与 panic 信息）；Android 版日志位于应用内部存储 `/data/data/io.github.gw6767.skyforge/files/skyforge_rt.log`。
 
 ### 声明
@@ -456,10 +463,11 @@ game-1/
 
 - **46 playable aircraft** — 40 combat / special-mission aircraft (from the J-10C and F-22A to the An-225, B-2A and Tu-160M; six high-thrust "HYPER" showstoppers — MiG-25PD, SR-71A, Su-47, J-36, X-15A-2, F-14D — and **four all-new top-tier fighters in v9.5: J-50 XuanNiao, MiG-41 Foxhound II, F-47 NGAD and the Skyforge X-900 Flagship (six perfect 100 stats)**) and **6 airliners** (COMAC C919, Airbus A320neo, Boeing 787-9 Dreamliner, COMAC C929, Airbus A380-800 and Skyforge S-1 Supersonic); each has its own **Blender-modelled** 3D model, dimensions, flight parameters and six stat bars.
 - **One model asset, two platforms** — the Windows exe and the Android apk embed the very same Blender-exported asset `skyforge_models.bin` at compile time (50 airframe entries: 46 player aircraft + 4 Red Falcon enemy liveries, ~9.2 MB), so both look identical.
-- **5 theatre maps** — Dawn Archipelago, Frostfall Reach, Ember Mesa, Nocturne Sea and the new **Neon Harbor City** (a dusk waterfront metropolis with skyscraper skyline, neon light bands and a landmark tower; a general-purpose theatre and the dedicated airspace of Airline Ops), each with its own terrain, islands, waypoints, clouds and sky palette.
-- **4 game modes** — Cruise Training / Air Superiority / Time Attack / **Airline Ops**; the three combat modes combine freely with all 5 maps (15 combinations), while Airline Ops always flies over Neon Harbor City.
+- **6 theatre maps** — Dawn Archipelago, Frostfall Reach, Ember Mesa, Nocturne Sea, **Neon Harbor City** (a dusk waterfront metropolis with skyscraper skyline, neon light bands and a landmark tower; a general-purpose theatre and the dedicated airspace of Airline Ops) and **SEEDCRAFT (种子世界), all-new in v9.7** — a Minecraft-style procedural world fully determined by an **18-digit seed** and Perlin noise (fbm + ridged + domain warping): the same seed always yields the same world; a random 18-digit seed is drawn at every launch, press `R` (or click "随机换种") to reroll one and `N` (or click "手动输入") to type any 18-digit seed.
+- **4 game modes** — Cruise Training / Air Superiority / Time Attack / **Airline Ops**; the three combat modes combine freely with all 6 maps (18 combinations), while Airline Ops always flies over Neon Harbor City.
 - **Airline management + 1,000 tech points** — fly an airliner through 8 city waypoints, return and land smoothly on Runway 36 to earn money and tech points based on your landing score and punctuality; **Air Superiority pays +￥5,000 per enemy shot down and Time Attack pays +￥5,000 per ring passed — and on the author tiers (author code 7878 tier 1 / 2) each kill or ring pays ￥1,000,000** (credited and saved instantly); convert funds straight into tech points on the Tech Tree tab (￥500 → 10, ￥2,500 → 55, ￥10,000 → 250; +10% / +25% bonus on the larger tiers) — or hit the full-width "★ 一键兑换科技点" (one-click exchange all) button at the bottom of the panel to convert every last yuan at the best tiers at once, keeping any remainder under ￥50 as cash — and spend tech points in a 10-category × 100-item = **1,000-item tech tree** (bonuses apply to all flight, landing and combat), with automatic local saving.
 - **Every aircraft is bought with money** — all 46 jets / airliners must be unlocked with funds (a fresh save owns the J-10C and the C919 for free): select any aircraft in the hangar and press B or Enter to buy it, or buy airliners from the Fleet tab; v9.4 saves migrate automatically (all 40 original combat aircraft stay owned; the four new fighters and three new airliners must be bought).
+- **SEEDCRAFT — 18-digit seeds × Perlin noise, fully procedural** — the 6th map is completely determined by one 18-digit decimal seed (10^17 … 999,999,999,999,999,999, first digit 1–9): one of 10 themes (Emerald Isles / Sakura Isles / Golden Autumn / Amethyst Waste / Frostblue Reach / Magma Fields / Azure Dreamsea / Aurora Night / Amber Dunes / Coral Lagoon — each with its own sky / sun / fog / ocean / cloud colours and terrain colour ramp), 5–7 islands (Main / Atoll / Snow / RedRock / Mist, picked by theme-weighted random), each shaped by Perlin fbm + ridged octaves with domain warping (atolls form rings, snow peaks get sharp ridged crests, red-rock islands become 4–6-step terraces), 26–43 cloud clusters and 8 waypoints (ring waypoints around the islands plus a final approach gate so you can land); the base take-off corridor is always kept clear. With the 6th map selected the hangar shows a live seed bar (seed / theme / island count / cloud count): press `R` or click "随机换种" for a different random seed (terrain and clouds rebuild in ~0.25 s), press `N` or click "手动输入" to enter 18 digits (Enter confirm / Esc cancel / Backspace delete; an invalid seed shows an orange hint and keeps the input active); the HUD badge, radar, terrain-crash checks and waypoint rings all follow the seed world; the Android touch build offers the "随机换种" button on the bar (no keyboard entry).
 - **No-lock, auto-tracking air-to-air missiles** — press F and the missile picks a target by itself (preferring enemies inside a forward 60° cone, otherwise the nearest one), flies a proportional-navigation lead pursuit, re-acquires another live enemy mid-flight if its target is destroyed or lost, and carries a proximity fuse for a wider hit radius.
 - **Every aircraft can land on the runway in every mode** — not just airliners: any fighter / transport / bomber in any mode that returns and touches down gently on Runway 36 is credited with a safe landing, graded S / A / B / C from the same 0–100 landing score with a **+100 to +500 point** landing bonus, and can throttle up and take off again.
 - **Ray-traced-style visuals** — real-time planar sea reflections, soft shadows, HDR + 4× MSAA, two-stage bloom, ACES tone mapping, procedural HDR sky and volumetric clouds.
@@ -494,7 +502,7 @@ Just double-click `SkyforgeRT.exe`; the hangar menu is ready within a few second
 
 Download and install `SkyforgeRT.apk` (requires Android 8.0+, arm64-v8a device with a Vulkan or OpenGL ES 3.0 driver).
 
-- Launches in landscape straight into the hangar: drag with one finger in the 3D view to rotate it, tap to pick aircraft / mode / map, then tap "开始飞行" (Start) to sortie; the "航空公司" button in the top bar opens the management panel (accept orders / buy airliners / tech tree, all by tapping).
+- Launches in landscape straight into the hangar: drag with one finger in the 3D view to rotate it, tap to pick aircraft / mode / map, then tap "开始飞行" (Start) to sortie; the "航空公司" button in the top bar opens the management panel (accept orders / buy airliners / tech tree, all by tapping); with the 6th map selected, tap the "随机换种" button on the seed bar to draw a new random 18-digit seed (the touch build has no keyboard entry).
 - In flight the HUD is touch-driven: press anywhere on the left half of the screen to summon a **floating virtual stick** (left / right = roll and bank-to-turn, up / down = pitch); six round buttons sit at the bottom right (cannon, missile, flares, afterburner, decelerate, camera); the pause button is at the top left (in Airline Ops the aircraft brakes automatically after touchdown — no manual braking needed).
 - The pause screen has an "作者码 7878" button at the bottom left; each tap cycles one tier (Standard → Author Mode → Overdrive) and the label changes to "作者码 · 低难度" / "作者码 · 超推狂暴" accordingly.
 - The Android build runs **silent** (the audio module is disabled on Android).
@@ -509,7 +517,8 @@ Download and install `SkyforgeRT.apk` (requires Android 8.0+, arm64-v8a device w
 | Select aircraft (46) | `↑` / `↓` or `W` / `S`, or click the left-hand list (10 rows visible, auto-scrolls, scrollbar on the right; unowned aircraft carry a "未购买 · ￥price" tag, airliners carry a `PAX` badge) |
 | Buy the selected aircraft | `B` (or press `Enter` / click "购买解锁 ￥xx" while it is unowned: enough funds → buys and unlocks it immediately, press Enter / click again to sortie; not enough funds → a banner shows the shortfall) |
 | Switch mode (4) | `←` / `→` or `A` / `D`, or click the mode cards at the bottom |
-| Switch theatre map (5) | `Tab` cycles, `1`–`5` selects directly, or click the map strip at the bottom-left (Airline Ops is fixed to Neon Harbor City) |
+| Switch theatre map (6) | `Tab` cycles, `1`–`6` selects directly, or click the map strip at the bottom-left (Airline Ops is fixed to Neon Harbor City) |
+| Seed world: reroll / enter seed | With Seedcraft selected: `R` or the bar's "随机换种" button draws a new random 18-digit seed; `N` or the "手动输入" button enters edit mode — type 18 digits (10^17–10^18−1, first digit 1–9), `Enter` generates the world / `Backspace` deletes / `Esc` cancels (pressing `N` on any other map switches to Seedcraft first) |
 | Airline company panel | `L` (or the "航空公司" button in the top bar): Overview / Route Orders / Fleet / Tech Tree; while open, `1`–`4` switch tabs and `Esc` or `L` closes it; buttons are clickable; on the Tech Tree tab the bottom exchange panel offers three tier buttons plus a full-width "★ 一键兑换科技点" button that converts all funds at once |
 | Start mission | `Enter` / `Space`, or click the start button ("执飞航班" — Fly Flight — in Airline Ops); an unowned aircraft goes through the purchase flow first |
 | Rotate the hangar view | Click and drag inside the 3D view |
@@ -730,9 +739,9 @@ The active tier is shown immediately in the hangar top bar, the HUD top strip ("
 
 </details>
 
-### Five theatre maps
+### Six theatre maps
 
-Pick a map on the "战区地图" (theatre) strip at the bottom of the left panel in the hangar (`Tab` to cycle, `1`–`5` for direct selection, or click). The HUD shows the current theatre badge at the left of the top bar, and the radar draws the real island outlines of that theatre.
+Pick a map on the "战区地图" (theatre) strip at the bottom of the left panel in the hangar (`Tab` to cycle, `1`–`6` for direct selection, or click). The HUD shows the current theatre badge at the left of the top bar, and the radar draws the real island outlines of that theatre.
 
 | # | Theatre | Terrain & lighting | Islands |
 | --- | --- | --- | --- |
@@ -741,10 +750,13 @@ Pick a map on the "战区地图" (theatre) strip at the bottom of the left panel
 | 3 | **Ember Mesa** | Terraced mesas and wind-eroded pillar forests dyed ochre-red; the sunset turns the sea copper and dust haze lowers visibility (Ember Sunset) | Ember Mesa, Danxia Island, Flame Mountain, Wind Pillars (4 red-rock) + Crescent Oasis (atoll) |
 | 4 | **Nocturne Sea** | Deep-blue moonlit night with a cold moon; moonlight paints the mist-island ridges and atolls silver-blue and lays a glitter path across the sea (Polar Night Moon) | Shadow Isle, Eclipse Peak, Mist Island (3 mist) + Star Ring Atoll, Phosphor Atoll (2 atolls) |
 | 5 | **Neon Harbor City** | A waterfront metropolis at dusk: skyscrapers light up along the skyline, neon light bands and a landmark tower shimmer in the bay, warm orange horizon under a blue-hour sky (Blue-Hour Neon); **a general-purpose theatre and the dedicated airspace of Airline Ops** | Skyforge Main City, East Port Peninsula, West Bay District (3 city plateaus covered with skyscraper clusters / neon bands / the Skyforge Tower / East Port Twin Towers) + Cloud Peak (snow peak) + Lighthouse Reef (atoll) |
+| 6 | **Seedcraft** | **All-new in v9.7 · a fully procedural Perlin-noise world**: determined entirely by one 18-digit decimal seed — one of 10 themes is drawn at random (Emerald Isles / Sakura Isles / Golden Autumn / Amethyst Waste / Frostblue Reach / Magma Fields / Azure Dreamsea / Aurora Night / Amber Dunes / Coral Lagoon); sky, sun, fog, ocean, cloud colours and ground colour ramp all switch with the theme | 5–7 procedural islands: Main / Atoll / Snow / RedRock / Mist (atolls are ring-shaped reefs, snow peaks use ridged crests, red-rock islands form 4–6-step terraces); position, radius and peak height are all decided by the seed; the base take-off corridor is always kept clear |
 
-- Every map has its own 8 waypoints, terrain mesh, cloud distribution and altitude band (different seeds, cluster counts and altitude ranges) and its own palette; the 8 city waypoints of Neon Harbor City loop around the city (skyline → north bay → Cloud Peak → east bay); the last two (`(420,150,3500)` → `(0,105,3150)`) form a final-approach line straight onto Runway 36, followed by 6 green glide-slope rings down to the touchdown zone.
+- Every map has its own 8 waypoints, terrain mesh, cloud distribution and altitude band (different seeds, cluster counts and altitude ranges) and its own palette; the 8 city waypoints of Neon Harbor City loop around the city (skyline → north bay → Cloud Peak → east bay); the last two (`(420,150,3500)` → `(0,105,3150)`) form a final-approach line straight onto Runway 36, followed by 6 green glide-slope rings down to the touchdown zone. Seedcraft's 8 waypoints are also generated from the seed: take-off gate → 6 ring waypoints around the islands (each 170–260 m above the local terrain) → 1 approach gate at `x∈[-45,45]` lined up above Runway 36 (`z≈3120–3220`, 112–138 m up), followed by the same guidance rings down to touchdown.
 - Switching a map immediately swaps terrain, clouds and sky for both the hangar and the sortie; enemy AI, radar, terrain-crash checks and round logic all follow the active map.
-- The three combat modes (Cruise Training / Air Superiority / Time Attack) work on all 5 maps (15 combinations); Airline Ops is fixed to Neon Harbor City.
+- The three combat modes (Cruise Training / Air Superiority / Time Attack) work on all 6 maps (18 combinations); Airline Ops is fixed to Neon Harbor City.
+- **How Seedcraft plays**: press `6` in the hangar (or click the "种子世界" chip) → a seed bar appears at the top of the 3D hangar (18-digit seed / theme / island count / cloud count) → `R` rerolls a different random seed, `N` lets you type 18 digits (first digit 1–9; press Enter with 18 digits; an invalid seed shows an orange hint and keeps what you typed; Backspace deletes, Esc cancels) → rerolling rebuilds the terrain mesh, clouds and radar outlines in place (~0.25 s, logged as `seed terrain rebuilt …`) → press Enter to fly; the HUD badge at the top-left shows "种子世界 + the 18-digit seed".
+- **Deterministic**: the same seed produces exactly the same theme, islands, terrain heights, waypoints and clouds on Windows and Android, on every launch — share a seed with a friend and you fly the same world.
 
 ### Graphics & tech
 
@@ -752,15 +764,15 @@ Pick a map on the "战区地图" (theatre) strip at the bottom of the left panel
 - **Ray-traced-style effects**:
   - Real-time **planar sea reflection** (half-resolution mirror pass with sky / islands / aircraft reflections and sun glitter); toggle with `G`.
   - 2048² soft shadows (PCF sampling).
-  - Procedural HDR sky: sun disc + atmospheric glow + cirrus; 3 time-of-day palettes for Dawn Archipelago plus Frost Clear Sky / Ember Sunset / Polar Night Moon / Blue-Hour Neon (7 palettes in total).
+  - Procedural HDR sky: sun disc + atmospheric glow + cirrus; 3 time-of-day palettes for Dawn Archipelago plus Frost Clear Sky / Ember Sunset / Polar Night Moon / Blue-Hour Neon (7 palettes in total) + 10 Seedcraft theme palettes.
   - Volumetric billboard clouds, exhaust and afterburner plumes, flares, tracers, missile smoke trails, splash and debris FX.
   - Hangar scene: glowing circular platform, light masts, rotating turntable and aircraft-switch swing animation (platform size adapts to the aircraft).
   - Neon Harbor City skyline: procedural skyscraper clusters (glass curtain walls + lit windows), neon light bands, the Skyforge Tower and East Port Twin Towers on the city plateaus, plus waypoint light pillars and a return-approach guidance ring in Airline Ops.
-- **Multi-map rendering**: 113 static mesh slots plus 1 ocean slot (114 mesh slots in total) — 5 terrain meshes + 46 player airframe / gear sets + 4 enemy airframe / gear sets + base / radar / waypoint rings / hangar / missiles / city skyline; every aircraft mesh comes from the Blender-exported asset (`skyforge_models.bin`, 50 entries, ~9.2 MB), falling back to the legacy procedural builder if an entry is missing.
+- **Multi-map rendering**: 114 static mesh slots plus 1 ocean slot (115 mesh slots in total) — 6 terrain meshes (5 fixed maps + 1 dynamic Seedcraft mesh rebuilt and re-uploaded on every reroll) + 46 player airframe / gear sets + 4 enemy airframe / gear sets + base / radar / waypoint rings / hangar / missiles / city skyline; every aircraft mesh comes from the Blender-exported asset (`skyforge_models.bin`, 50 entries, ~9.2 MB), falling back to the legacy procedural builder if an entry is missing.
 - **Cross-platform**: the same shared crate `lib.rs` compiles to a native Windows exe (`main.rs` → `desktop_main`) and to the Android native library `libskyforge.so` (`android_main`, exported `#[no_mangle]` for NativeActivity); on Android wgpu uses the Vulkan backend with automatic OpenGL ES fallback.
 - **Flight model**: lift / drag / thrust / stall, landing gear and ground roll, runway constraints, afterburner thrust (+60% above 93% throttle), G-load and overload cues, terrain / sea crash detection, mid-air respawn, bank-to-turn coordination.
 - **Combat**: cannon (fire rate / spread / hit statistics), **no-lock auto-tracking air-to-air missiles** (press F to fire; auto target pick with forward-60°-cone priority, mid-flight re-acquisition, proportional-navigation lead, proximity fuse; the lock ring / target box / lock tone remain as an optional pre-lock aid), RWR incoming-missile warning, flare decoys, enemy AI (patrol / pursue / evade), wave spawning, scoring and S/A/B/C/D rating with remarks, runway touchdown with a landing bonus in every mode and for every aircraft.
-- **UI**: vector HUD rendered with an embedded Chinese/English glyph font (speed / Mach / altitude / vertical speed / G / throttle / afterburner bar / heading compass / weapon cards / radar / reticle / lock ring / warning banners / toasts / hints / mission progress / Airline Ops order status line and waypoint radar). The main menu (scrollable aircraft list + scrollbar + theatre strip + money/tech/order wallet strip), the **Airline company full-screen panel** (Overview / Route Orders / Fleet / Tech Tree), pause, help and result overlays are all drawn procedurally.
+- **UI**: vector HUD rendered with an embedded Chinese/English glyph font (speed / Mach / altitude / vertical speed / G / throttle / afterburner bar / heading compass / weapon cards / radar / reticle / lock ring / warning banners / toasts / hints / mission progress / Airline Ops order status line and waypoint radar). The main menu (scrollable aircraft list + scrollbar + 6-map theatre strip + Seedcraft seed bar + money/tech/order wallet strip), the **Airline company full-screen panel** (Overview / Route Orders / Fleet / Tech Tree), pause, help and result overlays are all drawn procedurally.
 
 ### Blender modelling pipeline
 
@@ -805,11 +817,12 @@ skyforge-rt/
    ├─ flight.rs      flight dynamics & controls (takes the tech bonus)
    ├─ combat.rs      mission logic: weapons, no-lock auto-tracking missiles, enemy AI, waves, scoring, rating, touchdown check for every aircraft / auto-brake rollout / Airline Ops order settlement
    ├─ airline.rs     airline management: money, tech points, 10 × 100 tech tree (1,000 items), 6-airliner fleet, 10 orders, prices for all 46 aircraft, money purchases, SFAL2 save (+ SFAL1 migration), settlement formulas and the skyforge_airline.txt local save
-   ├─ data.rs        46 aircraft definitions (40 combat / special-mission aircraft + 6 airliners), 4 modes, 5 theatre maps (islands/waypoints/palettes/cloud params), env palettes
+   ├─ data.rs        46 aircraft definitions (40 combat / special-mission aircraft + 6 airliners), 4 modes, 6 theatre maps (5 fixed + Seedcraft placeholder; islands/waypoints/palettes/cloud params), env palettes
+   ├─ seedworld.rs   Seedcraft generator: 18-digit seed → 10 themes / 5–7 islands / 8 waypoints / clouds, Perlin fbm + ridged + domain-warped height field, reroll & global world management
    ├─ models.rs      procedural aircraft modelling (fallback when the Blender asset is missing; also dumps the parametric spec)
    ├─ world.rs       multi-map terrain/city skyline/clouds/base runway/ocean/waypoint rings/hangar platform (ACTIVE_MAP)
    ├─ audio.rs       cpal real-time synthesized sound (muted by default; silent stub on Android)
-   ├─ mathx.rs       glam helpers
+   ├─ mathx.rs       glam helpers + seeded Perlin noise (noise2 / fbm / ridged)
    └─ gfx/
       ├─ blender_models.rs  SFM1 model-asset parser (aircraft(index, enemy))
       ├─ mesh.rs            mesh builder
@@ -822,7 +835,7 @@ Build & test:
 ```powershell
 cd skyforge-rt
 cargo build --release      # output: target\release\SkyforgeRT.exe
-cargo test --release       # 35 unit tests: flight model / airline economy (all-aircraft purchase with money, SFAL1 → SFAL2 save migration, the three money → tech exchange tiers ￥500→10 / ￥2,500→55 / ￥10,000→250 with an insufficient-funds guard, one-click exchange-all greedy best-tier breakdown / change kept under ￥50 / below-￥50 guard / save round-trip) / landing & take-off simulation (autopilot onto Runway 36, threshold touchdown, early-touchdown protection, steep dive still crashes, normal airline take-off is not re-captured on the runway, re-takeoff after an early touchdown) / +￥5,000 per Dogfight kill and +￥5,000 per Time Attack ring / ￥1,000,000 per kill and per ring on the author tiers / no-lock auto-tracking missiles / any aircraft landing in Air Superiority and taking off again + Blender asset parsing (46 player aircraft + 4 enemy = 50 entries) / procedural-parity tests
+cargo test --release       # 42 unit tests: flight model / airline economy (all-aircraft purchase with money, SFAL1 → SFAL2 save migration, the three money → tech exchange tiers ￥500→10 / ￥2,500→55 / ￥10,000→250 with an insufficient-funds guard, one-click exchange-all greedy best-tier breakdown / change kept under ￥50 / below-￥50 guard / save round-trip) / landing & take-off simulation (autopilot onto Runway 36, threshold touchdown, early-touchdown protection, steep dive still crashes, normal airline take-off is not re-captured on the runway, re-takeoff after an early touchdown) / +￥5,000 per Dogfight kill and +￥5,000 per Time Attack ring / ￥1,000,000 per kill and per ring on the author tiers / no-lock auto-tracking missiles / any aircraft landing in Air Superiority and taking off again + Blender asset parsing (46 player aircraft + 4 enemy = 50 entries) / procedural-parity tests / Seedcraft (Perlin determinism & seed sensitivity / 18-digit seed range, format & parsing / random seed variety / same seed → same world / different seeds → different worlds / base corridor clearance & 8 waypoints / live reroll rebuilds the global world)
 ```
 
 Android cross-compilation & packaging (requires JDK 21, Android SDK Platform 36, Build-Tools 36.0.0, the NDK 28 clang toolchain, and `rustup target add aarch64-linux-android`):
@@ -849,8 +862,8 @@ game-1/
 ```
 
 > Checksums of this release (SHA-256):
-> - `SkyforgeRT.exe` (26,166,272 bytes): `4143AD871BA3809F43D104739A2CCA7A4D2C931003B4FE084DC92D5858E777D0`
-> - `SkyforgeRT.apk` (25,006,583 bytes): `82330A6F5EECEA9DBBC5B4D6BF81D51C20B4C2382357AC980F39351FD623D283`
+> - `SkyforgeRT.exe` (26,214,400 bytes): `DEDD4D717BC72B62CF9A035495D2B1C3436E0904745CB1F308A44096CB687A09`
+> - `SkyforgeRT.apk` (25,043,447 bytes): `BEFABDCD245DF44E58E96635170343C413F03109BA8654E148459E3AC95FB213`
 
 ### Notes & known limitations
 
@@ -860,13 +873,14 @@ game-1/
 - The cockpit view is a simplified nose view (no separate cockpit interior model).
 - In Air Superiority, any crash is reported as "aircraft shot down".
 - The hangar turntable spins slowly; very heavy aircraft (An-225 / B-2A / Y-20B / Tu-160M) look large when their nose faces the camera — normal perspective; drag the mouse to rotate the view away.
-- The three "mode time-of-day" palettes only apply to Dawn Archipelago; Frostfall / Ember / Nocturne / Neon Harbor City each have their own fixed sky and lighting.
+- The three "mode time-of-day" palettes only apply to Dawn Archipelago; Frostfall / Ember / Nocturne / Neon Harbor City each have their own fixed sky and lighting; Seedcraft's look is decided by its drawn theme and does not change with mode or time of day.
 - **Airline Ops is restricted to Neon Harbor City**: selecting the mode switches the map to #5 and requires an owned airliner (combat jets cannot fly orders); the first time the mode is selected an owned airliner is picked automatically (C919 by default).
 - **All 46 aircraft are bought with money**: a fresh save only owns the J-10C and the C919 for free; reading an older SFAL1 save keeps all 40 original combat aircraft owned (plus the airliners already bought) and rewrites the file as SFAL2, while the four new fighters and the C929 / A380-800 / S-1 still have to be bought.
 - **Author-tier ￥1,000,000 rewards** only apply on author-code tier 1 (Author Mode) and tier 2 (Overdrive); on the standard tier kills / rings still pay ￥5,000.
 - **Landing on the runway works in every mode and for every aircraft**: in Cruise / Air Superiority / Time Attack any fighter, transport, bomber or airliner that touches down gently on Runway 36 gets a graded landing and a +100 to +500 point bonus and may take off again; a steep dive / excessive bank / stall still crashes.
 - In Airline Ops, failing to touch down inside the runway with a valid attitude (steep dive / excessive bank / stall / hitting a tower or the sea, etc.) counts as a lost flight: no money or tech points for the order, and you may retry from the result screen; after a good touchdown the aircraft brakes automatically — no manual braking. The whole runway (ends included) can be used for touchdown, and touching down early before the route is finished is not a crash — you can take off again and continue.
 - The save `skyforge_airline.txt` lives next to the log (Windows: beside the exe; Android: the app's internal `files/` folder, alongside `skyforge_rt.log`). Delete that file to reset money, owned aircraft (jets and airliners) and tech-tree progress.
+- **Seedcraft (v9.7)**: it is an additional 6th map and replaces none of the old ones; Airline Ops still flies over Neon Harbor City, and Seedcraft has no city skyline; the seed must be an 18-digit decimal number (10^17 – 10^18−1, first digit 1–9) — an invalid entry shows a hint and stays in edit mode; rerolling rebuilds terrain and clouds in ~0.2–0.3 s (a brief hitch is expected); the Android build only offers the "随机换种" button (no keyboard entry), and desktop typing accepts the top-row and numpad digits.
 - If something goes wrong, check `skyforge_rt.log` next to the executable (key events and panic messages); on Android the log lives in the app's internal storage at `/data/data/io.github.gw6767.skyforge/files/skyforge_rt.log`.
 
 ### Disclaimer
