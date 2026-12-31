@@ -1,6 +1,6 @@
 # 追光长空 · SKYFORGE RT
 
-**纯 Rust + Blender 建模的 3D 光追风格飞行射击游戏** —— Windows 单文件 exe 与 Android APK 双端发布：46 架飞机（40 架战机 / 特种机 + 6 架民航客机）全部在 Blender 中建模，导出的模型资产在编译期内嵌进 exe 与 apk，两端共用同一份 Blender 网格；地形、天空、UI 与字体为程序化生成。
+**纯 Rust + Blender 建模的 3D 光追风格飞行射击游戏** —— Windows 单文件 exe 与 Android APK 双端发布：49 架飞机（40 架战机 / 特种机 + 6 架民航客机 + 3 架无人机）全部在 Blender 中建模，导出的模型资产在编译期内嵌进 exe 与 apk，两端共用同一份 Blender 网格；地形、天空、UI 与字体为程序化生成。
 
 > A ray-traced-style 3D flight combat game written in pure Rust with aircraft modelled in Blender — shipped as a single Windows executable and an Android APK that embed the very same Blender-authored model asset at compile time; terrain, sky, UI and font are generated procedurally.
 
@@ -8,11 +8,11 @@
 ![Rust](https://img.shields.io/badge/Rust-stable-orange?logo=rust)
 ![Blender](https://img.shields.io/badge/models-Blender%205.3%20authored-F5792A?logo=blender&logoColor=white)
 ![wgpu](https://img.shields.io/badge/wgpu-26.0.1-2ea44f)
-![Aircraft](https://img.shields.io/badge/aircraft-46-e63946)
+![Aircraft](https://img.shields.io/badge/aircraft-49-e63946)
 ![Theatres](https://img.shields.io/badge/theatres-6-1d9bf0)
 ![Modes](https://img.shields.io/badge/modes-4-ffb703)
 ![Tech points](https://img.shields.io/badge/tech%20tree-1000-30c48d)
-![Size](https://img.shields.io/badge/exe-~25.0%20MB%20%C2%B7%20apk-~23.9%20MB-555)
+![Size](https://img.shields.io/badge/exe-~25.5%20MB%20%C2%B7%20apk-~24.4%20MB-555)
 
 **简体中文** ｜ [English](#english) ｜ [GitHub 仓库](https://github.com/6767-gw/game-1) ｜ [在线页面（GitHub Pages）](https://6767-gw.github.io/game-1/)
 
@@ -24,13 +24,14 @@
 
 《追光长空 · SKYFORGE RT》是一款用 Rust（`wgpu 26` + `winit 0.30`）从零实现的 3D 飞行射击游戏，同时发布 **Windows exe** 与 **Android APK**：
 
-- **46 种可选机型**：40 架战机 / 特种机（歼-10C、F-22A 到安-225、B-2A、图-160M；米格-25PD、SR-71A、苏-47、歼-36、X-15A-2、F-14D 六款「超推 HYPER」高推力爽机；以及 **v9.5 新增四款全场最强战机：歼-50 玄鸟、米格-41 猎狐犬 II、F-47 下一代空优战机、追光者 X-900 终极验证机（六项满分）**）+ 6 架民航客机（C919 翔凤、A320neo、波音 787-9 梦想客机、C929 宽体客机、A380-800 空中巨无霸、追光 S-1 超音速客机），每架都有独立的 **Blender 建模** 3D 模型、尺寸、飞行参数与 6 项能力条；
-- **双端同源**：Windows exe 与 Android apk 在编译期内嵌同一份 Blender 导出的模型资产 `skyforge_models.bin`（50 个机体条目：46 架玩家机 + 4 架赤隼敌机涂装，约 9.2 MB），两端外观完全一致；
+- **49 种可选机型**：40 架战机 / 特种机（歼-10C、F-22A 到安-225、B-2A、图-160M；米格-25PD、SR-71A、苏-47、歼-36、X-15A-2、F-14D 六款「超推 HYPER」高推力爽机；以及 **v9.5 新增四款全场最强战机：歼-50 玄鸟、米格-41 猎狐犬 II、F-47 下一代空优战机、追光者 X-900 终极验证机（六项满分）**）+ 6 架民航客机（C919 翔凤、A320neo、波音 787-9 梦想客机、C929 宽体客机、A380-800 空中巨无霸、追光 S-1 超音速客机）+ **v9.8 新增 3 架无人机：追光 FPV 穿越机、大疆 DJI FPV 数字图传穿越机、追光 Air 4 Pro 航拍无人机**，每架都有独立的 **Blender 建模** 3D 模型、尺寸、飞行参数与 6 项能力条；
+- **双端同源**：Windows exe 与 Android apk 在编译期内嵌同一份 Blender 导出的模型资产 `skyforge_models.bin`（53 个机体条目：49 架玩家机 + 4 架赤隼敌机涂装，约 9.3 MB），两端外观完全一致；
 - **6 张战区地图**：曙光群岛、北境冰原、赤岩熔漠、幽蓝夜海、**霓虹都会 NEON HARBOR CITY**（滨海大都会天际线 + 摩天楼群 + 霓虹灯带，通用地图且为民航航线模式专属空域），以及 **v9.7 新增的第 6 张地图「种子世界 SEEDCRAFT」**——像 Minecraft 一样用 **18 位种子**驱动柏林噪声（Perlin fbm + ridged + 域扭曲）实时生成整座群岛：同一种子 = 同一个世界，每次启动随机抽一颗 18 位种子，桌面端按 `R`（或点「随机换种」）换种、按 `N`（或点「手动输入」）输入任意 18 位数字；
 - **4 种玩法模式**：巡航训练 / 制空对抗 / 极速穿环 / **民航航线**；前三种可与 6 张地图自由组合（18 种），民航航线固定执飞霓虹都会；
 - **航空公司经营 + 1000 项科技点**：驾驶客机穿越 8 个城市航点、返场对准 36 号跑道平稳着陆 → 按着陆评分与准点情况结算金钱与科技点；**制空对抗每击落 1 架敌机 +￥5,000、极速穿环每穿过 1 个光环 +￥5,000**，**作者模式（7878 档位 1 / 2）下每次击落 / 穿环直接 +￥1,000,000**（实时入账并自动存档）；金钱可在「科技树」页直接用金币兑换科技点（**￥500 → 10 点、￥2,500 → 55 点、￥10,000 → 250 点**，大额档位加赠 +10% / +25%，或点面板底部整行「★ 一键兑换科技点」把全部资金按最优档位一次换完、不足 ￥50 的零头留作资金）；科技点可在 10 大类 × 100 项 = 1000 项科技树中升级（加成作用于全部飞行、着陆与战斗），进度自动存档；
-- **全机型资金购买**：全部 46 架战机 / 客机都要用资金解锁（新档免费拥有歼-10C 猛龙与 C919 翔凤）—— 在机库选中任意机型按 `B` 或 `Enter` 购买，客机也可在「机队」页购买；旧版 v9.4 存档自动迁移（原 40 架战机全部保留为已拥有，新四款战机与三款新客机需另行购买）；
+- **全机型资金购买（3 架无人机赠礼）**：46 架战机 / 客机都要用资金解锁（新档免费拥有歼-10C 猛龙、C919 翔凤，以及 v9.8 的三架无人机 47–49）—— 在机库选中任意机型按 `B` 或 `Enter` 购买，客机也可在「机队」页购买；旧版 v9.4 / 46 位 SFAL2 存档自动迁移（原 40 架战机全部保留为已拥有，三架无人机自动补赠，新四款战机与三款新客机需另行购买）；
 - **种子世界 SEEDCRAFT（18 位种子 · 柏林噪声全随机）**：第 6 张地图由一颗 18 位十进制种子（10^17 ～ 999,999,999,999,999,999，首位 1–9）完全决定——10 套主题（翡翠群岛 / 绯樱列岛 / 金秋大陆 / 紫晶荒原 / 霜蓝极境 / 熔岩火域 / 青碧幻海 / 极光夜境 / 琥珀荒丘 / 珊瑚浅湾，各自带天空 / 海面 / 云色与地表色带）、5–7 座岛屿（主岛 / 环礁 / 雪峰 / 红岩 / 雾岛 5 种地貌，按主题权重随机）、每岛用 Perlin 噪声 fbm + ridged 叠层加域扭曲算出高度场（环礁成环、雪峰山脊更锐、红岩呈阶梯台地）、26–43 团云、8 个航点（前 7 个环形航点绕岛分布，末航点为进近门，可进近降落）；基地起飞走廊永远清空。菜单选中「种子世界」后顶部浮条实时显示种子 / 主题 / 岛数 / 云数，按 `R` 或点「随机换种」换一颗不同的 18 位种子（约 0.25 s 重建地形与云层），按 `N` 或点「手动输入」逐位敲入 18 位数字（Enter 确认 / Esc 取消 / Backspace 删除，非法种子给出橙色提示并停留在输入态）；HUD 顶栏徽标与雷达、撞山判定、航点环全部同步为种子世界数据；Android 触控端浮条提供「随机换种」按钮；
+- **三架无人机（v9.8 新增 · 版本赠礼）**：机库末尾 47–49 号新增 **追光 FPV 穿越机（五寸花飞 · 滚转 4.40 rad/s、俯仰 2.25 rad/s 全场第一）**、**大疆 DJI FPV 数字图传穿越机（一体化机身 + 4K 云台 · 极速 360 m/s）**、**追光 Air 4 Pro 航拍无人机（三轴云台三摄 · 操控容错 100）**，列表带粉色 `UAV` 徽标；三架全部为 Blender 手工建模（约 5–6 倍真机尺寸，碳纤维机架 / 双叶桨 / 图传天线 / 云台相机 / 起落架一应俱全），均为 ￥0 赠礼 —— 新档默认拥有、旧档（SFAL1 与 46 位 SFAL2）读取时自动赠送；任意模式可驾驶、可在跑道轻接地降落，不可执飞民航航班订单；
 - **空战导弹无需锁定 · 自动追踪**：按 `F` 直接发射，导弹自动挑选空域内敌机（前向 60° 锥内优先、其次最近），以比例导引提前量追踪，目标被击落或失效时途中自动重捕获下一架敌机，并带近炸引信放宽命中半径；
 - **所有机型、所有模式都可跑道降落**：不止民航客机 —— 任意战机 / 运输机 / 轰炸机在任意模式返场对准 36 号跑道轻接地即判「着陆成功」，按接地质量给出 S/A/B/C 评级并奖励 +100 ～ +500 分，加力滑跑拉动即可再次起飞；
 - **光追风格画面**：海面实时平面反射、软阴影、HDR + 4× MSAA、两级泛光、ACES 色调映射、程序化 HDR 天空与体积云；
@@ -45,16 +46,16 @@
 - **击落 / 穿环现金奖励**：制空对抗每击落 1 架敌机 +￥5,000，极速穿环每穿过 1 个光环 +￥5,000；**作者模式（7878 档位 1「作者模式」或档位 2「超推狂暴」）下每次击落 / 穿环直接 +￥1,000,000**；事件发生当帧直接入账到航空公司资金并写入存档（中途退出也保留），Toast、HUD 状态行「奖金 ￥xx」与结算面板底部奖励条实时显示本局累计奖金（固定金额，不乘科技倍率）；
 - **金币兑换科技点**：航空公司面板「科技树」页底部新增金色「金币兑换科技点 · CASH → TECH POINTS」面板，三个档位一键把资金换成科技点——`￥500 → 10`、`￥2,500 → 55（+10%）`、`￥10,000 → 250（+25%）`，基础比率 ￥50 = 1 科技点；到账即时计入可用科技点 / 累计科技点并自动存档，资金不足的档位按钮置灰、点击提示「无法兑换科技点：资金不足」且不扣款；兑换为固定比率，不乘商业运营 / 客舱服务倍率；面板底部整行金色「★ 一键兑换科技点」按钮可把当前全部资金按最划算的档位组合一次换完——先用 ￥10,000 → 250，再用 ￥2,500 → 55，再用 ￥500 → 10，余款按基础比率 ￥50 → 1 点，不足 ￥50 的零头留在资金里；按钮实时预览「￥花费 → 科技点 +收益（余 ￥零头）」，资金不足 ￥50 时置灰并提示「无法一键兑换科技点：资金不足」，点击立即入账并存档；
 - **加力推力翻倍 + 武器冷却减半**：节流 > 93% 的加力额外推力由 +30% 上调到 +60%，开加力平飞极速约 1.26× 标称极速（原 1.14×）；机炮射击间隔减半，导弹发射冷却由 1.05 s 减半到 0.52 s；
-- **作者密码 `7878` 三档循环**：标准 → 「作者模式」（**无限机炮 + 推力 129 + 每次 ￥1,000,000**）→ 「超推狂暴」（**46 架全机增益 + 每次 ￥1,000,000**）→ 标准；
+- **作者密码 `7878` 三档循环**：标准 → 「作者模式」（**无限机炮 + 推力 129 + 每次 ￥1,000,000**）→ 「超推狂暴」（**49 架全机增益 + 每次 ￥1,000,000**）→ 标准；
 - **民航航线 + 航空公司面板**：机库按 `L`（或点顶栏「航空公司」）打开全屏面板，含「概览 / 航线订单 / 机队 / 科技树」四个页签——接单、买机、单类升级 / 本类一键 / 全局一键（最便宜优先）升级；**10 条城市环线订单（￥2,600 ～ ￥52,000）**、**6 架客机（C919 默认拥有，A320neo ￥16,800，787-9 ￥68,000，C929 ￥120,000，A380-800 ￥220,000，追光 S-1 ￥360,000）**、10 大类共 1000 项科技点，以及科技树页底部的**金币兑换科技点**面板（￥500 → 10 / ￥2,500 → 55 / ￥10,000 → 250 + 整行「★ 一键兑换科技点」按钮）；
-- **Blender 建模管线**：`tools/blender/` 脚本在 Blender 5.3 中生成 46 架飞机（40 架战机 / 特种机 + 6 架客机，另含 4 套「赤隼」敌机涂装）→ `.blend` 源文件 + `skyforge_models.bin`（SFM1）→ `include_bytes!` 同时编进 exe 与 apk；
+- **Blender 建模管线**：`tools/blender/` 脚本在 Blender 5.3 中生成 49 架飞机（40 架战机 / 特种机 + 6 架客机 + 3 架无人机，另含 4 套「赤隼」敌机涂装）→ `.blend` 源文件 + `skyforge_models.bin`（SFM1）→ `include_bytes!` 同时编进 exe 与 apk；
 - **Android 触控版**：浮动虚拟摇杆 + 6 按钮触控 HUD，顶栏「航空公司」按钮可开经营面板，暂停页带「作者码 7878」按钮（触屏也能切三档）；
 - 程序化合成音效（Windows 版默认静音，可一键开启；Android 版静音运行）；
 - 鼠标可拖拽旋转的 3D 机库转台，平台尺寸随机型体量自适应。
 
 ### 运行
 
-双击 `SkyforgeRT.exe` 即可，数秒内进入机库主菜单（内嵌 50 个 Blender 模型的上传约 2 秒）。
+双击 `SkyforgeRT.exe` 即可，数秒内进入机库主菜单（内嵌 53 个 Blender 模型的上传约 2 秒）。
 
 - 系统：Windows 10 / 11 x64，需要支持 Vulkan 或 DX12 的独立显卡或核显（开发机 RX 580，1920×1080 流畅）；
 - 窗口默认 1600×900，按 `F11` 或点右上角「全屏」切换无边框全屏；
@@ -65,7 +66,7 @@
 
 下载并安装 `SkyforgeRT.apk`（要求 Android 8.0+、arm64-v8a 设备，Vulkan 或 OpenGL ES 3.0 驱动）。
 
-- 启动后横屏进入机库：单指在 3D 区域拖动旋转视角，点按选择机型 / 模式 / 地图，点「开始飞行」出击；顶栏「航空公司」按钮打开经营面板（接单 / 买机 / 科技树，点按操作）；选「种子世界」后点种子浮条上的「随机换种」按钮即可换一颗随机 18 位种子（触控端不提供键盘输入）；
+- 启动后横屏进入机库：单指在 3D 区域拖动旋转视角，点按选择机型 / 模式 / 地图，点「开始飞行」出击；顶栏「航空公司」按钮打开经营面板（接单 / 买机 / 科技树，点按操作）；选「种子世界」后点种子浮条上的「随机换种」按钮即可换一颗随机 18 位种子（触控端不提供键盘输入）；列表末尾 47–49 号是 v9.8 三架赠礼无人机，点选即可驾驶；
 - 飞行中为触控 HUD：左半屏任意位置按下出现**浮动虚拟摇杆**（左右 = 滚转/压坡度协调转弯，上下 = 俯仰），右下角 6 个圆形按钮（机炮、导弹、热焰、加力、减速、视角），左上角为暂停（民航航线模式下接地后自动刹车滑跑，无需手动刹车）；
 - 暂停界面左下角有「作者码 7878」按钮，点一下循环三档（标准 → 作者模式 → 超推狂暴），按钮文字会随之变为「作者码 · 低难度」/「作者码 · 超推狂暴」；
 - Android 版**静音运行**（音频模块在 Android 上停用）；
@@ -77,7 +78,7 @@
 
 | 操作 | 按键 |
 | --- | --- |
-| 选择机型（46 种） | `↑` / `↓` 或 `W` / `S`，或鼠标点击左侧列表（显示 10 行，随选择自动滚动，右侧滚动条；未拥有的机型带「未购买 · ￥价格」标记，客机带 `PAX` 徽标） |
+| 选择机型（49 种） | `↑` / `↓` 或 `W` / `S`，或鼠标点击左侧列表（显示 10 行，随选择自动滚动，右侧滚动条；未拥有的机型带「未购买 · ￥价格」标记，客机带 `PAX` 徽标，三架无人机带粉色 `UAV` 徽标） |
 | 购买选中机型 | `B`（或未拥有时按 `Enter` / 点击「购买解锁 ￥xx」：资金足够立即购买并解锁，再按一次 Enter / 点击开始飞行；资金不足提示差额） |
 | 切换模式（4 种） | `←` / `→` 或 `A` / `D`，或点击底部模式卡 |
 | 切换战区地图（6 张） | `Tab` 循环，或 `1`–`6` 直选，或点击左侧面板底部的地图条（民航航线固定「霓虹都会」） |
@@ -150,7 +151,7 @@
 
 | 页签 | 内容 |
 | --- | --- |
-| **概览** | 资金 / 科技点 / 完成航班 / 机库总拥有（x/46）/ 机队规模（x/6）/ 科技树点亮进度、当前已接订单与赚钱流程提示（民航订单 + 制空对抗击落 ￥5,000/架 + 极速穿环 ￥5,000/环 + 作者模式 7878 每次 ￥1,000,000 + 金币兑换科技点档位 + 一键兑换科技点） |
+| **概览** | 资金 / 科技点 / 完成航班 / 机库总拥有（x/49）/ 机队规模（x/6）/ 科技树点亮进度、当前已接订单与赚钱流程提示（民航订单 + 制空对抗击落 ￥5,000/架 + 极速穿环 ￥5,000/环 + 作者模式 7878 每次 ￥1,000,000 + 金币兑换科技点档位 + 一键兑换科技点） |
 | **航线订单** | **10 条城市环线订单**（￥2,600 ～ ￥52,000），可接单（「★ 已接单」）；标注基础报酬、科技点、准点目标时长与机型要求（任意客机 / 需 A320neo 及以上 / 需 787-9、C929、A380、S-1 宽体客机） |
 | **机队** | 6 架客机（2×3 六卡）：C919 翔凤（默认拥有）、A320neo（￥16,800）、波音 787-9（￥68,000）、C929 宽体客机（￥120,000）、A380-800 空中巨无霸（￥220,000）、追光 S-1 超音速客机（￥360,000），购买后永久拥有并写入存档；显示每架客机的性能档案与执飞说明 |
 | **科技树** | 10 大类 × 100 项 = **1000 项科技点**：选类 → 单级升级 / 「本类一键升级」/「全局一键升级（最便宜优先）」；页底内置金色**金币兑换科技点**面板（￥500 → 10 / ￥2,500 → 55 / ￥10,000 → 250），以及整行金色「★ 一键兑换科技点」按钮（全部资金按最优档位贪心拆解：￥10,000 → 250 → ￥2,500 → 55 → ￥500 → 10 → 基础 ￥50 → 1，不足 ￥50 的零头留在资金里） |
@@ -171,13 +172,13 @@
 - **提前落地保护**：还没飞完 8 个城市航点（进近阶段之前）把客机稳稳落在跑道上**不再判坠毁**——只是本次落地不计成绩、不结算，已通过的航点全部保留，并提示「尚未飞完 8 个城市航点 · 落地不计成绩」，加大油门滑跑起飞即可继续飞完航段；真正的大角度俯冲砸地 / 大坡度 / 失速仍按坠毁处理。
 - **起飞与起落架**：滑跑时按住 Shift 加油门，速度超过**抬轮速度（0.82 × 标称起飞速度，C919 约 85 m/s）**后按住 S / ↓ 拉杆立刻抬头离地（HUD 速度块下方实时显示「抬轮速度 / 当前速度」）；继续爬离跑道 40 m 后起落架自动收起（提示「起落架已收起」）；8 个航点飞完进入返场进近时起落架**自动放下**（HUD 显示「进近着陆 · 起落架放下」），地面滑跑 / 自动刹车时始终放下；提前落地后加油门拉杆可再次起飞，已通过航点保留。（v9.2 修复：v9.1 中着陆判定会把刚抬轮离地的飞机当帧按回跑道导致「拉不起来」，现已在离地帧与爬升段屏蔽接地捕获。）
 - **着陆评分（0–100）**：从 100 分起扣——下沉率 ×2.4、中线偏移 ×(24 / 22 m)、坡度 ×1.15、超接地速度 ×0.22（最多扣 18），再加起降保障科技加成（最多 +10），下限 20 分。评级：**完美着陆 S ≥ 92 / 平稳着陆 A ≥ 80 / 合格着陆 B ≥ 65 / 颠簸着陆 C**。
-- **全机型全模式可降落（v9.5）**：降落不再局限于民航航线 —— 巡航训练 / 制空对抗 / 极速穿环中驾驶任意机型（40 架战机 / 特种机或 6 架客机）靠近跑道时起落架自动放下（提示「起落架已放下 · 对准跑道轻接地即可降落」），在 36 号跑道任意位置轻接地（机轮离道面 ≤ 1.2 m 且姿态合规：俯仰 −37°…+20°、下沉率 ≤ 30 m/s、坡度 ≤ 32°、速度 ≥ 55% 失速线）即判**着陆成功**：按同一套 0–100 评分给出 S/A/B/C 评级并奖励 **+100 ～ +500 分**（评分 × 5），提示「着陆成功 · 评级（xx 分）· 着陆奖励 +xxx 分 · 加力滑跑可再次起飞」，油门回到怠速、修复少量 HP，按住 Shift 加油门滑跑、超过抬轮速度后按住 S / ↓ 即可再次起飞；极速穿环中落地停稳时倒计时暂停。姿态不合规（大角度俯冲砸地 / 大坡度 / 失速）仍按坠毁处理。
+- **全机型全模式可降落（v9.5）**：降落不再局限于民航航线 —— 巡航训练 / 制空对抗 / 极速穿环中驾驶任意机型（40 架战机 / 特种机、6 架客机或 3 架无人机）靠近跑道时起落架自动放下（提示「起落架已放下 · 对准跑道轻接地即可降落」），在 36 号跑道任意位置轻接地（机轮离道面 ≤ 1.2 m 且姿态合规：俯仰 −37°…+20°、下沉率 ≤ 30 m/s、坡度 ≤ 32°、速度 ≥ 55% 失速线）即判**着陆成功**：按同一套 0–100 评分给出 S/A/B/C 评级并奖励 **+100 ～ +500 分**（评分 × 5），提示「着陆成功 · 评级（xx 分）· 着陆奖励 +xxx 分 · 加力滑跑可再次起飞」，油门回到怠速、修复少量 HP，按住 Shift 加油门滑跑、超过抬轮速度后按住 S / ↓ 即可再次起飞；极速穿环中落地停稳时倒计时暂停。姿态不合规（大角度俯冲砸地 / 大坡度 / 失速）仍按坠毁处理。
 - **结算公式**：金钱 = 订单报酬 × (0.55 + 0.45 × 着陆评分/100) × 客舱服务倍率，超时（实际用时 > 目标 + 10 s）再 × 0.85，四舍五入到 10 且保底 ￥10；科技点 = 订单科技点 × (0.60 + 0.40 × 着陆评分/100) × 商业运营倍率，保底 1 点。初始资金 ￥5,000、初始科技点 0；所有进度自动写入本地存档 `skyforge_airline.txt`。
 - **金币兑换科技点**：在「科技树」页底部的金色「金币兑换科技点 · CASH → TECH POINTS」面板（同时显示当前资金与可用科技点余额），可直接用航空公司资金购买科技点，三个档位：`￥500 → 10 科技点`、`￥2,500 → 55 科技点`（+10%）、`￥10,000 → 250 科技点`（+25%）；基准比率 ￥50 = 1 科技点，大额档位为固定金额加赠、不乘科技倍率；兑换即时到账，同时计入可用科技点、累计获得与总科技点并立即写入 `skyforge_airline.txt`；资金不足的档位按钮置灰，点击会提示「无法兑换科技点：资金不足（需 ￥xx，当前 ￥yy）」且不扣款。
 - **一键兑换科技点**：同一面板底部新增整行金色「★ 一键兑换科技点」按钮，把当前全部资金按最划算的档位组合一次换完——贪心顺序 ￥10,000 → 250 → ￥2,500 → 55 → ￥500 → 10 → 基础 ￥50 → 1 点，不足 ￥50 的零头（￥0–￥49）留在资金里；按钮文字实时预览「￥花费 → 科技点 +收益（余 ￥零头）」，资金不足 ￥50 时置灰显示「资金不足（至少 ￥50 = 1 科技点）」，点击提示「无法一键兑换科技点：资金不足（至少需要 ￥50 = 1 科技点，当前 ￥xx）」且不扣款；兑换成功立即计入可用 / 累计 / 总科技点并写入 `skyforge_airline.txt`（Toast 与日志均记录花费、收益、零头与兑换后余额）。
 - **10 条订单**：晨光通勤·都会环线（￥2,600 / 40 科技点 / 240 s / 任意客机）→ 霓虹观光·追光天际线（￥3,600 / 60 / 230 s / 任意）→ 滨海夜航·东港走廊（￥5,200 / 90 / 220 s / 任意）→ 跨湾商务快线（￥6,800 / 120 / 210 s / 需 A320neo 及以上）→ 云顶雪峰观景航班（￥8,600 / 160 / 220 s / 需 A320neo 及以上）→ 都会贵宾环线（￥11,000 / 200 / 210 s / 需 A320neo 及以上）→ 梦想客机·宽体展示航班（￥18,000 / 320 / 200 s / 需宽体）→ 追光一号·旗舰跨洋（￥26,000 / 480 / 200 s / 需宽体）→ **C929·洲际快线（￥36,000 / 620 / 190 s / 需宽体）** → **追光 S-1·超音速旗舰航班（￥52,000 / 950 / 165 s / 需宽体）**。宽体客机指 787-9、C929、A380-800、追光 S-1。
 - 战斗机不可执飞航班订单；未购买的客机在列表中带「未购买」标记，需先在「机队」页购买。
-- **全机型资金购买与 SFAL2 存档**：新档只免费拥有 **04 歼-10C 猛龙** 与 **41 C919 翔凤**，其余 44 架（39 架战机 / 特种机 + 5 架客机）全部要用资金购买 —— 在机库选中未拥有机型按 `B` 或 `Enter`（或点击「购买解锁 ￥xx」）即扣款解锁并自动存档，资金不足则提示所需金额与当前资金；存档格式升级为 **SFAL2**（记录 46 架拥有位图），读取 v9.4 的 **SFAL1** 旧档时原 40 架战机 / 特种机自动保留为已拥有、原已购买的客机保持不变，随后写回 SFAL2。
+- **全机型资金购买与 SFAL2 存档**：新档免费拥有 **04 歼-10C 猛龙**、**41 C919 翔凤** 以及 **v9.8 三架无人机（47–49，￥0 赠礼）**，其余 44 架（39 架战机 / 特种机 + 5 架客机）全部要用资金购买 —— 在机库选中未拥有机型按 `B` 或 `Enter`（或点击「购买解锁 ￥xx」）即扣款解锁并自动存档，资金不足则提示所需金额与当前资金；存档格式为 **SFAL2**（记录 49 架拥有位图），读取 v9.4 的 **SFAL1** 旧档或 v9.5–v9.7 的 46 位 SFAL2 旧档时：原 40 架战机 / 特种机自动保留为已拥有、原已购买的客机保持不变、**三架无人机自动补赠为已拥有**，随后写回 SFAL2。
 - **任意模式任意机型都能降落**：不止民航航线 —— 制空对抗 / 极速穿环 / 巡航训练中驾驶任意战机或客机贴近跑道时起落架自动放下，轻接地即按同一套 0–100 评分判 S/A/B/C 并奖励 **+100 ～ +500 分**，可继续加油门滑跑再次起飞（极速穿环中接地停稳后倒计时暂停，不会白白烧时间）。
 
 ### 作者密码 7878（三档循环）
@@ -188,7 +189,7 @@
 | --- | --- | --- |
 | 0 · 标准 | 无 | 默认难度 |
 | 1 · 作者模式（无限机炮 + 推力 129 + 每次 ￥1,000,000） | 绿色「作者模式 · 无限机炮 · 每次 ￥1,000,000」（暂停面板徽标为「作者模式 · 无限机炮 · 推力129 · 每次 ￥1,000,000」） | 降低难度 + 无限机炮 + 全机推力 129 + 每次击落 / 穿环 ￥1,000,000（见下） |
-| 2 · 超推狂暴（46 架全机增益 + 每次 ￥1,000,000） | 橙色「超推狂暴 · 46 架全机增益 · 每次 ￥1,000,000」 | 46 架飞机全部吃到增益 + 每次击落 / 穿环 ￥1,000,000（见下） |
+| 2 · 超推狂暴（49 架全机增益 + 每次 ￥1,000,000） | 橙色「超推狂暴 · 49 架全机增益 · 每次 ￥1,000,000」 | 49 架飞机（含三架无人机）全部吃到增益 + 每次击落 / 穿环 ￥1,000,000（见下） |
 
 当前档位会即时显示在机库顶栏、HUD 顶栏（「作者模式 · 无限机炮 · 每次 ￥1,000,000」/「超推狂暴 · 每次 ￥1,000,000」）与暂停面板徽标上；飞行途中在暂停界面输入也会立刻对当前座机生效（血量按当前百分比换算）。
 
@@ -202,7 +203,7 @@
 - 导弹锁定速度提升 50%。
 - **每次击落 / 穿环 ￥1,000,000**：制空对抗每击落 1 架敌机、极速穿环每穿过 1 个光环，当帧直接入账 ￥1,000,000 并写入存档（击落 Toast 追加「（作者模式）」，HUD 本局奖金与结算面板奖励条同步按 ￥1,000,000 / 次显示）；
 
-**② 超推狂暴（46 架全机增益，从安-225、六架客机到追光者 X-900 全部生效）**
+**② 超推狂暴（49 架全机增益，从安-225、六架客机、三架无人机到追光者 X-900 全部生效）**
 - 推力 ×1.60、极速上限 ×1.25：开加力平飞约 1.58× 标称极速（例如歼-20 由 1.26× → 1.58×，约 560 → 885 m/s），起飞滑跑距离大幅缩短；
 - 机动 ×1.35：俯仰 / 滚转 / 偏航速率与压坡度转向全面加强；
 - 机体 HP ×1.50，受到的导弹 / 机炮 / 撞机伤害 ×0.70；
@@ -211,7 +212,7 @@
 - 视觉反馈：加力尾焰更长更亮、加力时镜头 FOV 再放宽、节流条显示「加力 · 狂暴」。
 - **每次击落 / 穿环 ￥1,000,000**：与作者模式档位相同 —— 制空对抗每击落 1 架敌机、极速穿环每穿过 1 个光环实时入账 ￥1,000,000 并写入存档（超推狂暴 + 百万奖励双 Buff 同时生效）。
 
-### 46 种机型（40 架战机 / 特种机 + 6 架民航客机）
+### 49 种机型（40 架战机 / 特种机 + 6 架民航客机 + 3 架无人机）
 
 | # | 机型 | 定位 | # | 机型 | 定位 |
 | --- | --- | --- | --- | --- | --- |
@@ -238,13 +239,17 @@
 | 21 | 幻影 2000-5 | 单发三角翼制空战斗机 | 44 | C929 宽体客机 `PAX` | 国产宽体远程洲际客机 |
 | 22 | JAS-39E 鹰狮 | 轻型多用途战斗机 | 45 | A380-800 空中巨无霸 `PAX` | 四发双层超大型远程客机 |
 | 23 | F-15EX 鹰 II | 重型制空战斗机 | 46 | 追光 S-1 超音速客机 `PAX` | 超音速旗舰干线客机（全场最强客机） |
+| 47 | 追光 FPV 穿越机 `UAV` | 五寸花飞穿越机（v9.8 赠礼） | 48 | 大疆 DJI FPV 数字图传穿越机 `UAV` | 一体化 4K 数字图传穿越机（v9.8 赠礼） |
+| 49 | 追光 Air 4 Pro 航拍无人机 `UAV` | 三轴云台三摄航拍无人机（v9.8 赠礼） | | | |
 
-- **全部 46 架都用资金购买**：新档免费拥有 `04 歼-10C 猛龙` 与 `41 C919 翔凤`，其余 44 架按标价用资金解锁（机库选中按 `B` / `Enter` 或点击「购买解锁 ￥xx」，客机也可在「机队」页购买）；飞机越强价格越高，四款新战机与三款新客机位于价格顶端。
-- **46 架全部由 Blender 建模**：`tools/blender/` 的 Blender Python 脚本在 Blender 5.3 里生成网格对象（机身 + 起落架两个对象、共享 PBR 顶点属性材质、自定义法线），保存为 `assets/models/skyforge_models.blend` 并导出 `assets/models/skyforge_models.bin`（SFM1）；其中 01–10 与 B-2A 为手工机型（`sf_hc.py`），11–46 由**参数化规格表**（`AirSpec` → `air_specs.json` + `sf_spec.py`，36 条规格）生成：升力体机身、5 种座舱（气泡/串列/并排/运输机窗带/隐身小舱）、腹部盒 / 两侧盒 / DSI 进气道、主翼（上反/下反、翼尖吊舱、前掠翼、鸭翼）、单垂尾 / 双垂尾 / 外倾双垂尾 / V 尾 / T 尾 / 双尾撑 / **无垂尾**、单发 / 并列双发 / 宽间距双发 / 翼下或机身侧 2–4 发吊舱发动机 / **三发（两侧双发 + 机背中发）**、单轮 / 双轮 / 四轮小车起落架与专属涂装；六架客机还用到客机舷窗带座舱、翼下大涵道比双发 / 四发吊舱、垂尾饰带与宽轮距双轮主起落架。
+- **46 架战机 / 客机用资金购买，3 架无人机赠礼**：新档免费拥有 `04 歼-10C 猛龙`、`41 C919 翔凤` 与 `47–49` 三架无人机；其余 44 架按标价用资金解锁（机库选中按 `B` / `Enter` 或点击「购买解锁 ￥xx」，客机也可在「机队」页购买）；飞机越强价格越高，四款新战机与三款新客机位于价格顶端；三架无人机标价 ￥0，新档默认拥有，读取旧档（SFAL1 / 46 位 SFAL2）时自动补赠。
+- **49 架全部由 Blender 建模**：`tools/blender/` 的 Blender Python 脚本在 Blender 5.3 里生成网格对象（机身 + 起落架两个对象、共享 PBR 顶点属性材质、自定义法线），保存为 `assets/models/skyforge_models.blend` 并导出 `assets/models/skyforge_models.bin`（SFM1）；其中 01–10、B-2A 与 **47–49 三架无人机**为手工机型（`sf_hc.py` 的 `build_fpv_racer` / `build_dji_fpv` / `build_photo_drone`：碳纤维 X 型机架、无刷电机与双叶桨、图传棒状天线、一体化机身、三轴云台相机与起落架；按约 5–6 倍真机尺寸建模以便与喷气机同台展示），11–46 由**参数化规格表**（`AirSpec` → `air_specs.json` + `sf_spec.py`，36 条规格）生成：升力体机身、5 种座舱（气泡/串列/并排/运输机窗带/隐身小舱）、腹部盒 / 两侧盒 / DSI 进气道、主翼（上反/下反、翼尖吊舱、前掠翼、鸭翼）、单垂尾 / 双垂尾 / 外倾双垂尾 / V 尾 / T 尾 / 双尾撑 / **无垂尾**、单发 / 并列双发 / 宽间距双发 / 翼下或机身侧 2–4 发吊舱发动机 / **三发（两侧双发 + 机背中发）**、单轮 / 双轮 / 四轮小车起落架与专属涂装；六架客机还用到客机舷窗带座舱、翼下大涵道比双发 / 四发吊舱、垂尾饰带与宽轮距双轮主起落架。
 - B-2A 幽灵为单独手工建模的锯齿后缘飞翼（4 喷口 + 翼面小隆起座舱）。
 - 四架重型机（安-225、B-2A、运-20B、图-160M）在列表里带橙色 `HEAVY` 徽标。
 - 十架「超推」新机（31–40：米格-25PD、SR-71A、苏-47、歼-36、X-15A-2、F-14D，以及新增的歼-50、米格-41、F-47、追光者 X-900）在列表里带红色 `HYPER` 徽标。
 - 六架民航客机（41–46）在列表里带青色 `PAX` 徽标，未购买时显示灰色「未购买」标记。
+- 三架无人机（47–49）在列表里带粉色 `UAV` 徽标（￥0 赠礼，新档与旧档读取时均自动拥有）。
+- v9.8 顺带修复了 Blender 侧配色表与 Rust 端不同步的问题：此前 `sf_core.py` 的 `PALETTE_RGB` 只到 35 号，36–45（超推战机与六架客机）在 Blender 资产里回退成 F-22 灰色涂装，现已补齐 36–48 并重新导出，客机恢复白蓝涂装、超推机恢复各自专属配色。
 - 每架飞机都有独立档案：尺寸、重量、乘员、动力、武器、6 项能力条与专属台词。
 
 #### 四款「超强」新战机（37–40 · v9.5 · 数值目前全场最强）
@@ -271,8 +276,18 @@
 
 > 六架客机均为 `PAX` 客机（列表青色徽标）：可在任意模式驾驶（任意模式中同样可以降落），但只有已拥有的客机才能执飞「民航航线」订单；客机在民航航线模式中无需开火（HUD 武器卡显示为「机炮 / 民航客机 / —」）。参数：接地/抬轮速度 vto 104 / 102 / 108 / 110 / 118 / 112 m/s，失速线 vstall 62 / 60 / 64 / 63 / 66 / 62 m/s。
 
+#### 三架无人机「UAV」（47–49 · v9.8 · 版本赠礼）
+
+| # | 机型 | 定位 | 极速 | 推力 | 价格 | 爽点 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 47 | 追光 FPV 穿越机 | 五寸花飞穿越机 | 300 m/s | 27 | ￥0（赠礼） | 碳纤维 X 型机架 + 四台无刷电机 + 五寸双叶桨 + 30° 上仰运动相机 + 双图传「棒棒糖」天线 + 前粉后青战术灯；**滚转 4.40 rad/s、俯仰 2.25 rad/s 全场第一**（转得比谁都快），HP 46、2 导弹、2 热焰弹、机炮 0.050 s / 4 伤害，操控容错 100 |
+| 48 | 大疆 DJI FPV 数字图传穿越机 | 一体化 4K 数字图传穿越机 | 360 m/s | 31 | ￥0（赠礼） | 一体化流线机身 + 深色座舱盖 + 前置 4K 云台相机 + 数字图传天线；极速 360 m/s（三架最快）、滚转 3.85 rad/s、俯仰 1.95 rad/s、推力 31，HP 62、4 导弹、4 热焰弹、机炮 0.054 s / 4.5 伤害，能缠斗的六边形选手 |
+| 49 | 追光 Air 4 Pro 航拍无人机 | 三轴云台三摄航拍无人机 | 270 m/s | 23 | ￥0（赠礼） | 圆润折叠机身 + 前视避障双目 + 吊挂三轴云台三摄相机 + 四脚下伸起落架 + 四臂航行灯；**操控容错满分 100**（全场最好开），HP 70（三架最硬）、2 导弹、4 热焰弹、机炮 0.060 s / 3.5 伤害，三架里最稳 |
+
+> 三架无人机与 46 架战机 / 客机同场竞技：vto 76 / 82 / 70 m/s、失速线 26 / 30 / 26 m/s，`UAV` 粉色徽标；作为版本赠礼标价 ￥0——新档默认拥有，读取旧档（SFAL1 / 46 位 SFAL2）时自动补赠为已拥有；不参与民航航线订单（不可执飞航班），但任意模式都可驾驶、可在 36 号跑道轻接地降落；三段视角中座舱视角（`T`）在无人机上等同于 FPV 机头第一人称；飞行时追尾镜头跟随速率提升到 14（普通机 6.8），机库展示镜头也会按机身尺寸自动拉远（`max(length×1.38, span×1.06, cam_dist×0.85)`，对 46 架战机 / 客机数值零影响）。
+
 <details>
-<summary><b>全部 46 架机型售价一览（￥ · 新档免费拥有 04 歼-10C 与 41 C919）</b></summary>
+<summary><b>全部 49 架机型售价一览（￥ · 新档免费拥有 04 歼-10C、41 C919 与 47–49 三架无人机）</b></summary>
 
 | # | 机型 | 售价 | # | 机型 | 售价 |
 | --- | --- | --- | --- | --- | --- |
@@ -299,6 +314,8 @@
 | 21 | 幻影 2000-5 | ￥13,000 | 44 | C929 宽体客机 | ￥120,000 |
 | 22 | JAS-39E 鹰狮 | ￥9,000 | 45 | A380-800 空中巨无霸 | ￥220,000 |
 | 23 | F-15EX 鹰 II | ￥24,000 | 46 | 追光 S-1 超音速客机 | ￥360,000 |
+| 47 | 追光 FPV 穿越机 | ￥0（赠礼） | 48 | 大疆 DJI FPV 数字图传穿越机 | ￥0（赠礼） |
+| 49 | 追光 Air 4 Pro 航拍无人机 | ￥0（赠礼） | | | |
 
 </details>
 
@@ -331,7 +348,7 @@
   - 体积感云团 billboard、尾焰 / 加力蓝焰、热焰弹、曳光弹、导弹烟迹、撞击水花烟雾；
   - 机库场景：圆形发光平台、灯柱、轮转展示台与切机摆动动画（平台尺寸随机型体量自适应）；
   - 霓虹都会城市天际线：都会高台上程序化生成的摩天楼群（玻璃幕墙 + 窗灯）、霓虹灯带、追光塔与东港双子塔，以及民航航线的航点光柱与返场进近引导环。
-- **多地图渲染**：114 个静态网格槽位 + 1 个海面槽位（共 115 个网格槽）——6 张地形网格（5 张固定地图 + 1 个种子世界动态网格，换种时重建上传）+ 46 套玩家机体 / 起落架 + 4 套敌机机体 / 起落架 + 基地 / 雷达 / 航点环 / 机库 / 导弹 / 城市天际线；全部机体网格来自 Blender 导出的模型资产（`skyforge_models.bin`，50 条目约 9.2 MB），缺失时回退到旧的程序化建模。
+- **多地图渲染**：120 个静态网格槽位 + 1 个海面槽位（共 121 个网格槽）——6 张地形网格（5 张固定地图 + 1 个种子世界动态网格，换种时重建上传）+ 49 套玩家机体 / 起落架 + 4 套敌机机体 / 起落架 + 基地 / 雷达 / 航点环 / 机库 / 导弹 / 城市天际线；全部机体网格来自 Blender 导出的模型资产（`skyforge_models.bin`，53 条目约 9.3 MB），缺失时回退到旧的程序化建模。
 - **跨平台**：同一份 `lib.rs` 共享 crate 同时编译为 Windows 原生 exe（`main.rs` → `desktop_main`）与 Android 原生库 `libskyforge.so`（`android_main`，`#[no_mangle]` 导出给 NativeActivity）；Android 上 wgpu 使用 Vulkan 后端，并自动回退 OpenGL ES。
 - **飞行模型**：升力 / 阻力 / 推力 / 失速、起落架与地面滑跑、跑道约束、加力推力（节流 > 93% 额外 +60% 推力）、G 载荷与过载提示、地形撞海 / 撞山判定、空中重生；压坡度协调转弯。
 - **战斗**：机炮（射速 / 散布 / 命中率统计）、**无锁定自动追踪空空导弹**（按 F 直接发射；自动选敌 / 前向 60° 锥优先 / 途中重捕获 / 比例导引提前量 / 近炸引信；锁定环、目标框与锁定音保留作提前锁定辅助）、来袭导弹告警 RWR、热焰弹诱骗、敌机 AI（巡航 / 追踪 / 规避）、波次生成、得分与评级（S/A/B/C/D 与评语）、任意模式任意机型跑道降落与着陆奖励分。
@@ -342,11 +359,11 @@
 - **脚本目录 `skyforge-rt/tools/blender/`**：
   - `build_skyforge_models.py`：入口，在 Blender 5.3 无界面模式下运行（`blender -b --factory-startup --python …`）；
   - `sf_core.py`：向量 / 矩阵、材质角色与网格构建器（放样机身、机翼、尾翼、盒体、圆柱、椭球等图元）；
-  - `sf_hc.py`：10 架手工机型（安-225、歼-20、歼-16、歼-10C、歼-35A、F-22A、F-35A、苏-57、台风、阵风）+ B-2A；
+  - `sf_hc.py`：10 架手工机型（安-225、歼-20、歼-16、歼-10C、歼-35A、F-22A、F-35A、苏-57、台风、阵风）+ B-2A + v9.8 三架无人机（47 追光 FPV 穿越机、48 大疆 DJI FPV、49 追光 Air 4 Pro 航拍无人机）；
   - `sf_spec.py` + `air_specs.json`：11–46 参数化机型（36 条规格：11–40 战机 / 特种机 + 41–46 六架客机；规格表由 `cargo test dump_air_specs_and_stats` 从 `data.rs` 导出，保证与机型数据一致）。
 - **输出**：
-  - `assets/models/skyforge_models.blend`：Blender 源文件，50 个机体对象（46 架玩家机 + 4 套敌机涂装；每架分机身 / 起落架两个对象，共享顶点属性 PBR 材质 `Skyforge_PBR`），可在 Blender 里继续编辑；
-  - `assets/models/skyforge_models.bin`：SFM1 二进制资产（50 条目：46 架玩家机 + 4 架「赤隼」敌机涂装，9,233,392 字节），由 `include_bytes!` 同时编进 exe 与 apk。
+  - `assets/models/skyforge_models.blend`：Blender 源文件，53 个机体对象（49 架玩家机 + 4 套敌机涂装；每架分机身 / 起落架两个对象，共享顶点属性 PBR 材质 `Skyforge_PBR`），可在 Blender 里继续编辑；
+  - `assets/models/skyforge_models.bin`：SFM1 二进制资产（53 条目：49 架玩家机 + 4 架「赤隼」敌机涂装，9,748,132 字节），由 `include_bytes!` 同时编进 exe 与 apk。
 - **重新生成**：
 
 ```powershell
@@ -356,7 +373,7 @@ blender.exe -b --factory-startup --python tools\blender\build_skyforge_models.py
 $env:SF_SPECS_OUT = "tools\blender\air_specs.json"; cargo test --release dump_air_specs_and_stats -- --nocapture
 ```
 
-- **运行时接入**：`src/gfx/blender_models.rs` 解析 SFM1 → `MeshBuilder`；`lib.rs` 的 `upload_static` 优先使用 Blender 模型，缺失条目时回退到 `models.rs` 的程序化建模。单元测试 `parses_asset`、`matches_procedural` 校验 Blender 网格与原程序化几何逐顶点一致（最大误差 < 3e-4）。
+- **运行时接入**：`src/gfx/blender_models.rs` 解析 SFM1 → `MeshBuilder`；`lib.rs` 的 `upload_static` 优先使用 Blender 模型，缺失条目时回退到 `models.rs` 的程序化建模。单元测试 `parses_asset`、`matches_procedural` 校验 Blender 网格与原程序化几何逐顶点一致（最大误差 < 3e-4；v9.8 起 `matches_procedural` 覆盖全部 49 架玩家机 + 4 套敌机涂装共 53 个条目）。
 
 ### 工程结构与构建
 
@@ -365,7 +382,7 @@ skyforge-rt/
 ├─ Cargo.toml
 ├─ assets/
 │  ├─ models/skyforge_models.bin     Blender 导出模型资产（SFM1，编译期内嵌进 exe 与 apk）
-│  ├─ models/skyforge_models.blend   Blender 源文件（50 个机体对象）
+│  ├─ models/skyforge_models.blend   Blender 源文件（53 个机体对象）
 │  └─ simhei.ttf                     内嵌中文字体
 ├─ tools/blender/                    Blender 建模脚本与参数化规格表（见上一节）
 ├─ android/
@@ -379,8 +396,8 @@ skyforge-rt/
    ├─ ui.rs          2D 顶点批处理 + 字体图集（ab_glyph）
    ├─ flight.rs      飞行动力学与输入（含科技加成参数）
    ├─ combat.rs      任务逻辑：武器、无锁定自动追踪导弹、敌机 AI、波次、计分、评级、全机型接地判定 / 自动滑跑 / 订单结算
-   ├─ airline.rs     航空公司经营：金钱、科技点、10 大类 × 100 项科技树（1000 项）、6 架客机机队、10 条订单、全 46 架机型价格与资金购买、SFAL2 存档（兼容 SFAL1 迁移）、结算公式与 skyforge_airline.txt 本地存档
-   ├─ data.rs        46 种机型（40 战机 / 特种机 + 6 客机）数据、四种模式、6 张战区地图（5 张固定 + 种子世界占位，岛屿/航点/配色/云参数）、环境配色
+   ├─ airline.rs     航空公司经营：金钱、科技点、10 大类 × 100 项科技树（1000 项）、6 架客机机队、10 条订单、全 49 架机型价格与资金购买（44 架收费 + 3 架无人机赠礼）、SFAL2 存档（兼容 SFAL1 与 46 位旧 SFAL2 迁移，自动补赠无人机）、结算公式与 skyforge_airline.txt 本地存档
+   ├─ data.rs        49 种机型（40 战机 / 特种机 + 6 客机 + 3 无人机）数据、四种模式、6 张战区地图（5 张固定 + 种子世界占位，岛屿/航点/配色/云参数）、环境配色
    ├─ seedworld.rs   种子世界生成器：18 位种子 → 10 主题 / 5–7 岛 / 8 航点 / 云层，Perlin fbm + ridged + 域扭曲高度场，随机换种与全局世界管理
    ├─ models.rs      程序化飞机建模（作为 Blender 资产缺失时的回退；同时导出参数化机型规格）
    ├─ world.rs       多地图地形/城市天际线/云层/基地跑道/海面/航点环/机库平台（ACTIVE_MAP 活动地图）
@@ -398,7 +415,7 @@ skyforge-rt/
 ```powershell
 cd skyforge-rt
 cargo build --release      # 产物：target\release\SkyforgeRT.exe
-cargo test --release       # 42 项单元测试：飞行模型 / 航空公司经营（全机型资金购买、SFAL1→SFAL2 旧档迁移、金币兑换科技点三档 ￥500→10 / ￥2,500→55 / ￥10,000→250 与余额不足保护、一键兑换科技点最优档位贪心拆解 / 零头留资金 / 不足 ￥50 保护 / 存档往返）/ 民航着陆与起飞模拟（自动飞控落 36 号跑道、跑道头接地、提前落地保护、俯冲仍坠毁、正常起飞离地不被按回跑道、提前落地后可再次起飞）/ 制空对抗击落每架 +￥5,000、极速穿环每环 +￥5,000 / 作者模式档位每次 ￥1,000,000 / 导弹无锁定自动追踪 / 任意机型在制空对抗中降落并再次起飞 + Blender 模型资产解析（46 架玩家机 + 4 架敌机共 50 条目）/ 与原程序化几何一致性测试 / 种子世界（Perlin 确定性 / 种子敏感 / 18 位种子范围格式与解析 / 随机种子多样 / 同种子同世界 / 异种子异世界 / 基地走廊净空与 8 航点 / 动态换种全局重建）
+cargo test --release       # 42 项单元测试：飞行模型 / 航空公司经营（全机型资金购买 + 三架无人机赠礼、SFAL1→SFAL2 与 46 位旧 SFAL2 → 49 位 SFAL2 旧档迁移并自动补赠无人机、金币兑换科技点三档 ￥500→10 / ￥2,500→55 / ￥10,000→250 与余额不足保护、一键兑换科技点最优档位贪心拆解 / 零头留资金 / 不足 ￥50 保护 / 存档往返）/ 民航着陆与起飞模拟（自动飞控落 36 号跑道、跑道头接地、提前落地保护、俯冲仍坠毁、正常起飞离地不被按回跑道、提前落地后可再次起飞）/ 制空对抗击落每架 +￥5,000、极速穿环每环 +￥5,000 / 作者模式档位每次 ￥1,000,000 / 导弹无锁定自动追踪 / 任意机型在制空对抗中降落并再次起飞 + Blender 模型资产解析（49 架玩家机 + 4 架敌机共 53 条目）/ 与原程序化几何一致性测试（全部 53 条目逐顶点比对，含 3 架无人机与 6 架客机）/ 种子世界（Perlin 确定性 / 种子敏感 / 18 位种子范围格式与解析 / 随机种子多样 / 同种子同世界 / 异种子异世界 / 基地走廊净空与 8 航点 / 动态换种全局重建）
 ```
 
 Android 交叉编译与打包（需要 JDK 21、Android SDK Platform 36、Build-Tools 36.0.0、NDK 28 clang 工具链，以及 `rustup target add aarch64-linux-android`）：
@@ -425,8 +442,8 @@ game-1/
 ```
 
 > 本版本文件校验（SHA-256）：
-> - `SkyforgeRT.exe`（26,214,400 字节）：`DEDD4D717BC72B62CF9A035495D2B1C3436E0904745CB1F308A44096CB687A09`
-> - `SkyforgeRT.apk`（25,043,447 字节）：`BEFABDCD245DF44E58E96635170343C413F03109BA8654E148459E3AC95FB213`
+> - `SkyforgeRT.exe`（26,750,976 字节）：`64255022363BCA8AC89C032365897D1449B48C80066BB153D37760A3D56D1767`
+> - `SkyforgeRT.apk`（25,575,927 字节）：`E9FA3F0629AAEB62698FFC9B4DFFDE1D6510022160FD09DD0A06D078FFC771B9`
 
 ### 说明与已知限制
 
@@ -440,10 +457,11 @@ game-1/
 - **民航航线仅限「霓虹都会」地图**：选择民航航线模式时地图会自动切到地图 5，且必须驾驶已拥有的客机（战斗机不可执飞订单）；首次选该模式会自动切换到已拥有的客机（默认 C919）。
 - 民航航线中若未能在跑道范围内以合规姿态接地（大角度俯冲 / 大坡度 / 失速 / 撞楼撞海等），该航班按失事处理：本单无收入与科技点，可在结算界面重飞；接地后会自动刹车滑跑，无需手动操作。整条跑道（含两端）都可接地；航段没飞完就提前落在跑道上不算坠毁，可原地重新起飞继续飞完航点。
 - 存档 `skyforge_airline.txt` 与日志同目录（Windows：exe 同目录；Android：应用内部存储 `files/` 目录，与 `skyforge_rt.log` 同处）。删除该文件即可重置资金、已购机型（战机 / 客机）与科技树进度。
-- **全部 46 架机型都要用资金购买**：新档只免费拥有歼-10C 猛龙与 C919 翔凤；旧版 SFAL1 存档首次读取会自动把原 40 架战机 / 特种机全部标记为已拥有（原已购客机保持不变），新四款战机与 C929 / A380-800 / S-1 仍需购买，随后以 SFAL2 格式写回。
+- **46 架战机 / 客机需用资金购买，3 架无人机为赠礼**：新档免费拥有歼-10C 猛龙、C919 翔凤与三架无人机（47–49）；旧版 SFAL1 存档首次读取会自动把原 40 架战机 / 特种机全部标记为已拥有（原已购客机保持不变）并自动补赠三架无人机，新四款战机与 C929 / A380-800 / S-1 仍需购买，随后以 SFAL2 格式写回；读取 v9.5–v9.7 的 46 位 SFAL2 存档同样自动补赠无人机并补足到 49 位（旧客机状态原样保留）。
 - **作者模式 ￥1,000,000 奖励**：仅在 7878 档位 1（作者模式）与档位 2（超推狂暴）生效；标准档位下击落 / 穿环仍为 ￥5,000。
 - **任意模式任意机型都可跑道降落**：巡航 / 制空对抗 / 极速穿环中任何战机、运输机、轰炸机或客机轻接地都能获得 S/A/B/C 评级与 +100～+500 着陆奖励分并再次起飞；大角度俯冲砸地 / 大坡度 / 失速仍按坠毁处理。
 - **种子世界（v9.7）**：作为第 6 张独立地图加入，不取代任何原有地图；民航航线仍固定「霓虹都会」，种子世界没有城市天际线（无摩天楼群）；种子为 18 位十进制数（10^17 ～ 10^18−1，首位 1–9），输入非法（不足 18 位 / 含非数字）会提示并停留在输入态；换种后重建地形与云层约需 0.2–0.3 s（一次短暂卡顿属正常）；Android 触控端只提供「随机换种」按钮，无键盘输入；桌面端手动输入响应主键盘数字行与小键盘数字键。
+- **无人机（v9.8）**：三架无人机按约 5–6 倍真机尺寸建模（约 2.7–3.5 m），以便在以「米」为单位的飞行世界与机库镜头里清楚展示；三架均为 ￥0 赠礼（新档默认拥有、旧档读取时自动补赠），列表带粉色 `UAV` 徽标，不可执飞民航航线订单；三架均无喷口（`nozzles = 0`，没有喷气尾焰，靠四副双叶桨与航行灯表现）；追尾镜头跟随速率为 14（普通机 6.8），座舱视角（`T`）等同 FPV 机头第一人称、看不到机身；v9.8 还修复了 Blender 资产里 36–45 号配色回退为 F-22 灰色的问题（客机恢复白蓝涂装）。
 - 若运行异常，可查看 exe 同目录 `skyforge_rt.log`（含按键事件与 panic 信息）；Android 版日志位于应用内部存储 `/data/data/io.github.gw6767.skyforge/files/skyforge_rt.log`。
 
 ### 声明
@@ -461,13 +479,14 @@ game-1/
 
 **Skyforge RT** (追光长空) is a 3D flight combat game written from scratch in Rust (`wgpu 26` + `winit 0.30`) with all aircraft modelled in Blender, shipping as both a **Windows executable** and an **Android APK**:
 
-- **46 playable aircraft** — 40 combat / special-mission aircraft (from the J-10C and F-22A to the An-225, B-2A and Tu-160M; six high-thrust "HYPER" showstoppers — MiG-25PD, SR-71A, Su-47, J-36, X-15A-2, F-14D — and **four all-new top-tier fighters in v9.5: J-50 XuanNiao, MiG-41 Foxhound II, F-47 NGAD and the Skyforge X-900 Flagship (six perfect 100 stats)**) and **6 airliners** (COMAC C919, Airbus A320neo, Boeing 787-9 Dreamliner, COMAC C929, Airbus A380-800 and Skyforge S-1 Supersonic); each has its own **Blender-modelled** 3D model, dimensions, flight parameters and six stat bars.
-- **One model asset, two platforms** — the Windows exe and the Android apk embed the very same Blender-exported asset `skyforge_models.bin` at compile time (50 airframe entries: 46 player aircraft + 4 Red Falcon enemy liveries, ~9.2 MB), so both look identical.
+- **49 playable aircraft** — 40 combat / special-mission aircraft (from the J-10C and F-22A to the An-225, B-2A and Tu-160M; six high-thrust "HYPER" showstoppers — MiG-25PD, SR-71A, Su-47, J-36, X-15A-2, F-14D — and **four all-new top-tier fighters in v9.5: J-50 XuanNiao, MiG-41 Foxhound II, F-47 NGAD and the Skyforge X-900 Flagship (six perfect 100 stats)**), **6 airliners** (COMAC C919, Airbus A320neo, Boeing 787-9 Dreamliner, COMAC C929, Airbus A380-800 and Skyforge S-1 Supersonic) and **three drones, all-new in v9.8**: the Skyforge FPV Racer, the DJI FPV digital-FPV quad and the Skyforge Air 4 Pro camera drone; each has its own **Blender-modelled** 3D model, dimensions, flight parameters and six stat bars.
+- **One model asset, two platforms** — the Windows exe and the Android apk embed the very same Blender-exported asset `skyforge_models.bin` at compile time (53 airframe entries: 49 player aircraft + 4 Red Falcon enemy liveries, ~9.3 MB), so both look identical.
 - **6 theatre maps** — Dawn Archipelago, Frostfall Reach, Ember Mesa, Nocturne Sea, **Neon Harbor City** (a dusk waterfront metropolis with skyscraper skyline, neon light bands and a landmark tower; a general-purpose theatre and the dedicated airspace of Airline Ops) and **SEEDCRAFT (种子世界), all-new in v9.7** — a Minecraft-style procedural world fully determined by an **18-digit seed** and Perlin noise (fbm + ridged + domain warping): the same seed always yields the same world; a random 18-digit seed is drawn at every launch, press `R` (or click "随机换种") to reroll one and `N` (or click "手动输入") to type any 18-digit seed.
 - **4 game modes** — Cruise Training / Air Superiority / Time Attack / **Airline Ops**; the three combat modes combine freely with all 6 maps (18 combinations), while Airline Ops always flies over Neon Harbor City.
 - **Airline management + 1,000 tech points** — fly an airliner through 8 city waypoints, return and land smoothly on Runway 36 to earn money and tech points based on your landing score and punctuality; **Air Superiority pays +￥5,000 per enemy shot down and Time Attack pays +￥5,000 per ring passed — and on the author tiers (author code 7878 tier 1 / 2) each kill or ring pays ￥1,000,000** (credited and saved instantly); convert funds straight into tech points on the Tech Tree tab (￥500 → 10, ￥2,500 → 55, ￥10,000 → 250; +10% / +25% bonus on the larger tiers) — or hit the full-width "★ 一键兑换科技点" (one-click exchange all) button at the bottom of the panel to convert every last yuan at the best tiers at once, keeping any remainder under ￥50 as cash — and spend tech points in a 10-category × 100-item = **1,000-item tech tree** (bonuses apply to all flight, landing and combat), with automatic local saving.
-- **Every aircraft is bought with money** — all 46 jets / airliners must be unlocked with funds (a fresh save owns the J-10C and the C919 for free): select any aircraft in the hangar and press B or Enter to buy it, or buy airliners from the Fleet tab; v9.4 saves migrate automatically (all 40 original combat aircraft stay owned; the four new fighters and three new airliners must be bought).
+- **Every jet and airliner is bought with money — the three drones are a release gift** — all 46 jets / airliners must be unlocked with funds (a fresh save owns the J-10C, the C919 and the three drones 47–49 for free): select any aircraft in the hangar and press B or Enter to buy it, or buy airliners from the Fleet tab; v9.4 saves (SFAL1) and the 46-bit SFAL2 saves of v9.5–v9.7 migrate automatically (all 40 original combat aircraft stay owned, the three drones are granted automatically; the four new fighters and three new airliners must still be bought).
 - **SEEDCRAFT — 18-digit seeds × Perlin noise, fully procedural** — the 6th map is completely determined by one 18-digit decimal seed (10^17 … 999,999,999,999,999,999, first digit 1–9): one of 10 themes (Emerald Isles / Sakura Isles / Golden Autumn / Amethyst Waste / Frostblue Reach / Magma Fields / Azure Dreamsea / Aurora Night / Amber Dunes / Coral Lagoon — each with its own sky / sun / fog / ocean / cloud colours and terrain colour ramp), 5–7 islands (Main / Atoll / Snow / RedRock / Mist, picked by theme-weighted random), each shaped by Perlin fbm + ridged octaves with domain warping (atolls form rings, snow peaks get sharp ridged crests, red-rock islands become 4–6-step terraces), 26–43 cloud clusters and 8 waypoints (ring waypoints around the islands plus a final approach gate so you can land); the base take-off corridor is always kept clear. With the 6th map selected the hangar shows a live seed bar (seed / theme / island count / cloud count): press `R` or click "随机换种" for a different random seed (terrain and clouds rebuild in ~0.25 s), press `N` or click "手动输入" to enter 18 digits (Enter confirm / Esc cancel / Backspace delete; an invalid seed shows an orange hint and keeps the input active); the HUD badge, radar, terrain-crash checks and waypoint rings all follow the seed world; the Android touch build offers the "随机换种" button on the bar (no keyboard entry).
+- **Three drones (all-new in v9.8 · a release gift)** — slots 47–49 at the end of the hangar are the **Skyforge FPV Racer** (5-inch freestyle quad — **roll 4.40 rad/s and pitch 2.25 rad/s, the best in the game**), the **DJI FPV** digital-FPV quad (integrated body + 4K gimbal camera, 360 m/s top speed) and the **Skyforge Air 4 Pro camera drone** (triple-camera 3-axis gimbal, control tolerance 100), all carrying a pink `UAV` badge in the list. All three are hand-modelled in Blender at roughly 5–6× real size (carbon X frame, brushless motors and twin-blade props, lollipop video antennas, gimbal cameras and landing gear) and cost ￥0 — owned by default on a fresh save and granted automatically when an older save (SFAL1 or 46-bit SFAL2) is loaded; they can be flown in any mode and can land on the runway like every other aircraft, but cannot fly Airline Ops orders.
 - **No-lock, auto-tracking air-to-air missiles** — press F and the missile picks a target by itself (preferring enemies inside a forward 60° cone, otherwise the nearest one), flies a proportional-navigation lead pursuit, re-acquires another live enemy mid-flight if its target is destroyed or lost, and carries a proximity fuse for a wider hit radius.
 - **Every aircraft can land on the runway in every mode** — not just airliners: any fighter / transport / bomber in any mode that returns and touches down gently on Runway 36 is credited with a safe landing, graded S / A / B / C from the same 0–100 landing score with a **+100 to +500 point** landing bonus, and can throttle up and take off again.
 - **Ray-traced-style visuals** — real-time planar sea reflections, soft shadows, HDR + 4× MSAA, two-stage bloom, ACES tone mapping, procedural HDR sky and volumetric clouds.
@@ -482,16 +501,16 @@ game-1/
 - **Cash rewards per kill / per ring** — Air Superiority pays ￥5,000 for every enemy shot down and Time Attack pays ￥5,000 for every ring passed; **on the author tiers (author code 7878 tier 1 / 2) every kill or ring pays ￥1,000,000**; the money is credited to the airline funds on the very frame of the event and saved immediately (kept even if you quit early); the kill / ring toast, the HUD status line ("奖金 ￥xx") and the gold reward strip on the result screen all show the running total (flat amounts, not multiplied by tech bonuses).
 - **Money → tech point exchange** — the gold "金币兑换科技点 · CASH → TECH POINTS" panel at the bottom of the Tech Tree tab converts airline funds into tech points in one click: `￥500 → 10`, `￥2,500 → 55 (+10%)`, `￥10,000 → 250 (+25%)`, base rate ￥50 = 1 tech point; points are credited instantly to the available / earned / lifetime totals and auto-saved; a tier you cannot afford is greyed out and clicking it reports "无法兑换科技点：资金不足" without charging anything; the exchange rate is fixed and unaffected by Cabin Service / Business multipliers; the full-width gold "★ 一键兑换科技点" button below the tiers exchanges all of your money in one click by greedily picking the best tiers — ￥10,000 → 250 first, then ￥2,500 → 55, then ￥500 → 10, and finally the base rate ￥50 → 1 point for the rest, leaving any remainder under ￥50 in your wallet; the label previews "￥spent → +gain (change ￥left)" live, is greyed out below ￥50 ("资金不足（至少 ￥50 = 1 科技点）"), reports "无法一键兑换科技点：资金不足" without charging, and on success credits available / earned / lifetime tech points and auto-saves instantly;
 - **Double afterburner thrust + halved weapon cooldowns** — above 93% throttle the afterburner bonus went from +30% to +60% of rated thrust, so full-afterburner level speed is now ~1.26× listed vmax (was 1.14×); the cannon interval is halved and the missile launch cooldown drops from 1.05 s to 0.52 s.
-- **Author code `7878` cycles three tiers** — Standard → "Author Mode" (**infinite cannon + thrust 129 + ￥1,000,000 per kill / ring**) → "Overdrive" (**a buff for all 46 aircraft + ￥1,000,000 per kill / ring**) → Standard.
+- **Author code `7878` cycles three tiers** — Standard → "Author Mode" (**infinite cannon + thrust 129 + ￥1,000,000 per kill / ring**) → "Overdrive" (**a buff for all 49 aircraft + ￥1,000,000 per kill / ring**) → Standard.
 - **Airline Ops + Airline company panel** — press `L` in the hangar (or click "航空公司" in the top bar) to open the full-screen panel with four tabs: Overview / Route Orders / Fleet / Tech Tree — accept orders, buy airliners, upgrade a single item / max out one category / global one-click upgrade (cheapest first). **10 city-loop orders (￥2,600 – ￥52,000)**, **6 airliners (C919 owned by default, A320neo ￥16,800, 787-9 ￥68,000, C929 ￥120,000, A380-800 ￥220,000, Skyforge S-1 ￥360,000)** and 10 categories × 100 = 1,000 tech points, plus the **money → tech point exchange** panel at the bottom of the Tech Tree tab (￥500 → 10 / ￥2,500 → 55 / ￥10,000 → 250 + a full-width "★ 一键兑换科技点" exchange-all button).
-- **Blender modelling pipeline** — scripts under `tools/blender/` build all 46 aircraft (40 combat / special-mission aircraft + 6 airliners, plus 4 Red Falcon enemy liveries) in Blender 5.3, producing an editable `.blend` source and `skyforge_models.bin` (SFM1), which is compiled into both the exe and the apk via `include_bytes!`.
+- **Blender modelling pipeline** — scripts under `tools/blender/` build all 49 aircraft (40 combat / special-mission aircraft + 6 airliners + 3 drones, plus 4 Red Falcon enemy liveries) in Blender 5.3, producing an editable `.blend` source and `skyforge_models.bin` (SFM1), which is compiled into both the exe and the apk via `include_bytes!`.
 - **Android touch build** — floating virtual stick + 6-button touch HUD, an "航空公司" (Airline) button in the top bar for the management panel, and an "Author code 7878" button on the pause screen so the three tiers work without a keyboard.
 - Procedurally synthesized audio (muted by default on Windows, one-key toggle; the Android build runs silent).
 - Draggable 3D hangar turntable whose platform scales with the aircraft's size.
 
 ### Running
 
-Just double-click `SkyforgeRT.exe`; the hangar menu is ready within a few seconds (uploading the 50 embedded Blender models takes about 2 seconds).
+Just double-click `SkyforgeRT.exe`; the hangar menu is ready within a few seconds (uploading the 53 embedded Blender models takes about 2 seconds).
 
 - OS: Windows 10 / 11 x64 with a Vulkan- or DX12-capable GPU (developed and tested on an RX 580 at 1920×1080).
 - The window starts at 1600×900; press `F11` or click "全屏" (Fullscreen) to toggle borderless fullscreen.
@@ -502,7 +521,7 @@ Just double-click `SkyforgeRT.exe`; the hangar menu is ready within a few second
 
 Download and install `SkyforgeRT.apk` (requires Android 8.0+, arm64-v8a device with a Vulkan or OpenGL ES 3.0 driver).
 
-- Launches in landscape straight into the hangar: drag with one finger in the 3D view to rotate it, tap to pick aircraft / mode / map, then tap "开始飞行" (Start) to sortie; the "航空公司" button in the top bar opens the management panel (accept orders / buy airliners / tech tree, all by tapping); with the 6th map selected, tap the "随机换种" button on the seed bar to draw a new random 18-digit seed (the touch build has no keyboard entry).
+- Launches in landscape straight into the hangar: drag with one finger in the 3D view to rotate it, tap to pick aircraft / mode / map, then tap "开始飞行" (Start) to sortie; the "航空公司" button in the top bar opens the management panel (accept orders / buy airliners / tech tree, all by tapping); with the 6th map selected, tap the "随机换种" button on the seed bar to draw a new random 18-digit seed (the touch build has no keyboard entry); slots 47–49 at the bottom of the list are the three v9.8 gift drones — just tap to fly them.
 - In flight the HUD is touch-driven: press anywhere on the left half of the screen to summon a **floating virtual stick** (left / right = roll and bank-to-turn, up / down = pitch); six round buttons sit at the bottom right (cannon, missile, flares, afterburner, decelerate, camera); the pause button is at the top left (in Airline Ops the aircraft brakes automatically after touchdown — no manual braking needed).
 - The pause screen has an "作者码 7878" button at the bottom left; each tap cycles one tier (Standard → Author Mode → Overdrive) and the label changes to "作者码 · 低难度" / "作者码 · 超推狂暴" accordingly.
 - The Android build runs **silent** (the audio module is disabled on Android).
@@ -514,7 +533,7 @@ Download and install `SkyforgeRT.apk` (requires Android 8.0+, arm64-v8a device w
 
 | Action | Keys |
 | --- | --- |
-| Select aircraft (46) | `↑` / `↓` or `W` / `S`, or click the left-hand list (10 rows visible, auto-scrolls, scrollbar on the right; unowned aircraft carry a "未购买 · ￥price" tag, airliners carry a `PAX` badge) |
+| Select aircraft (49) | `↑` / `↓` or `W` / `S`, or click the left-hand list (10 rows visible, auto-scrolls, scrollbar on the right; unowned aircraft carry a "未购买 · ￥price" tag, airliners carry a `PAX` badge, the three drones carry a pink `UAV` badge) |
 | Buy the selected aircraft | `B` (or press `Enter` / click "购买解锁 ￥xx" while it is unowned: enough funds → buys and unlocks it immediately, press Enter / click again to sortie; not enough funds → a banner shows the shortfall) |
 | Switch mode (4) | `←` / `→` or `A` / `D`, or click the mode cards at the bottom |
 | Switch theatre map (6) | `Tab` cycles, `1`–`6` selects directly, or click the map strip at the bottom-left (Airline Ops is fixed to Neon Harbor City) |
@@ -625,7 +644,7 @@ Type `7` `8` `7` `8` (top row or numpad) in the **hangar menu** or on the **paus
 | --- | --- | --- |
 | 0 · Standard | — | Default difficulty |
 | 1 · Author Mode (infinite cannon + thrust 129 + ￥1,000,000 per kill / ring) | green "作者模式 · 无限机炮 · 每次 ￥1,000,000" badge (pause-panel badge reads "作者模式 · 无限机炮 · 推力129 · 每次 ￥1,000,000") | Easier enemies + infinite cannon + thrust 129 on every airframe + ￥1,000,000 per kill / ring (below) |
-| 2 · Overdrive (all 46 aircraft buffed + ￥1,000,000 per kill / ring) | orange "超推狂暴 · 46 架全机增益 · 每次 ￥1,000,000" badge | Buffs every one of the 46 aircraft and pays ￥1,000,000 per kill / ring (below) |
+| 2 · Overdrive (all 49 aircraft buffed + ￥1,000,000 per kill / ring) | orange "超推狂暴 · 49 架全机增益 · 每次 ￥1,000,000" badge | Buffs every one of the 49 aircraft (drones included) and pays ￥1,000,000 per kill / ring (below) |
 
 The active tier is shown immediately in the hangar top bar, the HUD top strip ("作者模式 · 无限机炮 · 每次 ￥1,000,000" / "超推狂暴 · 每次 ￥1,000,000") and the pause-panel badge. Toggling mid-flight from the pause screen re-bases the hull HP to the new maximum while keeping the current damage percentage.
 
@@ -639,7 +658,7 @@ The active tier is shown immediately in the hangar top bar, the HUD top strip ("
 - Missile lock speed +50%.
 - **￥1,000,000 per kill / per ring** — every enemy shot down in Air Superiority and every ring passed in Time Attack credits ￥1,000,000 on the spot and saves it (the kill toast appends "（作者模式）"; the HUD "奖金" line and the result-screen reward strip both show ￥1,000,000 per event).
 
-**② Overdrive (all 46 aircraft, from the An-225 and the six airliners to the Skyforge X-900)**
+**② Overdrive (all 49 aircraft, from the An-225, the six airliners and the three drones to the Skyforge X-900)**
 - Thrust ×1.60 and top-speed cap ×1.25: full-afterburner level speed reaches ~1.58× listed vmax (e.g. the J-20 goes from 1.26× to 1.58×, roughly 560 → 885 m/s), and take-off rolls get much shorter.
 - Agility ×1.35: pitch / roll / yaw rates and banked turns.
 - Hull HP ×1.50 and incoming missile / cannon / collision damage ×0.70.
@@ -648,7 +667,7 @@ The active tier is shown immediately in the hangar top bar, the HUD top strip ("
 - Visual feedback: longer, brighter afterburner plumes, wider camera FOV under afterburner, and the throttle bar reads "加力 · 狂暴".
 - **￥1,000,000 per kill / per ring** — same as Author Mode: every enemy shot down in Air Superiority and every ring passed in Time Attack credits ￥1,000,000 instantly and saves it (Overdrive + million-yen rewards stack).
 
-### 46 aircraft (40 combat / special-mission aircraft + 6 airliners)
+### 49 aircraft (40 combat / special-mission aircraft + 6 airliners + 3 drones)
 
 | # | Aircraft | Role | # | Aircraft | Role |
 | --- | --- | --- | --- | --- | --- |
@@ -675,13 +694,17 @@ The active tier is shown immediately in the hangar top bar, the HUD top strip ("
 | 21 | Mirage 2000-5 | Single-engine delta-wing fighter | 44 | COMAC C929 `PAX` | Domestic wide-body long-haul airliner |
 | 22 | JAS-39E Gripen | Light multirole fighter | 45 | Airbus A380-800 `PAX` | Quad-engine double-deck ultra-large long-haul airliner |
 | 23 | F-15EX Eagle II | Heavy air-superiority fighter | 46 | Skyforge S-1 Supersonic `PAX` | Supersonic flagship trunk-line airliner (strongest airliner in the game) |
+| 47 | Skyforge FPV Racer `UAV` | 5-inch freestyle FPV quad (v9.8 gift) | 48 | DJI FPV `UAV` | Integrated 4K digital-FPV quad (v9.8 gift) |
+| 49 | Skyforge Air 4 Pro Camera Drone `UAV` | Triple-camera 3-axis gimbal camera drone (v9.8 gift) | | | |
 
-- **All 46 aircraft are bought with money**: a fresh save owns `04 J-10C` and `41 C919` for free, while the other 44 are unlocked at their listed price (select one in the hangar and press `B` / `Enter` or click "购买解锁 ￥xx"; airliners can also be bought on the Fleet tab). Stronger aircraft cost more — the four new fighters and the three new airliners sit at the top of the price list.
-- **All 46 aircraft are modelled in Blender**: the Blender Python scripts under `tools/blender/` build mesh objects in Blender 5.3 (two objects per aircraft — airframe + landing gear — sharing a vertex-attribute PBR material, with custom normals), save `assets/models/skyforge_models.blend` and export `assets/models/skyforge_models.bin` (SFM1). Aircraft 01–10 and the B-2A are hand-modelled (`sf_hc.py`); 11–46 come from the **parametric spec table** (`AirSpec` → `air_specs.json` + `sf_spec.py`, 36 specs): blended fuselage lofts, 5 canopy styles (bubble / tandem / side-by-side / transport window band / stealth hump), box / side-box / DSI intakes, wings (anhedral/dihedral, wingtip pods, forward-swept wings, canards), single / twin / canted twin / V-tail / T-tail / twin-boom / **tailless** tails, single / paired / wide-spaced twin / podded 2–4 engine layouts / **triple engines (two flanking + one dorsal centre)**, single / dual / four-wheel bogie landing gear and dedicated liveries; the six airliners add an airliner window-band canopy, under-wing high-bypass twin / quad engine pods, a fin accent band and wide-track dual-wheel main gear.
+- **46 jets / airliners are bought with money — the 3 drones are a gift**: a fresh save owns `04 J-10C`, `41 C919` and the three drones `47–49` for free, while the other 44 are unlocked at their listed price (select one in the hangar and press `B` / `Enter` or click "购买解锁 ￥xx"; airliners can also be bought on the Fleet tab). Stronger aircraft cost more — the four new fighters and the three new airliners sit at the top of the price list; the three drones are priced ￥0 and are also granted automatically when an older save (SFAL1 / 46-bit SFAL2) is read.
+- **All 49 aircraft are modelled in Blender**: the Blender Python scripts under `tools/blender/` build mesh objects in Blender 5.3 (two objects per aircraft — airframe + landing gear — sharing a vertex-attribute PBR material, with custom normals), save `assets/models/skyforge_models.blend` and export `assets/models/skyforge_models.bin` (SFM1). Aircraft 01–10, the B-2A and **the three drones 47–49** are hand-modelled (`sf_hc.py`: `build_fpv_racer` / `build_dji_fpv` / `build_photo_drone` — carbon X frame, brushless motors and twin-blade props, lollipop video antennas, integrated fuselage, 3-axis gimbal cameras and landing gear, modelled at roughly 5–6× real size so they read clearly next to the jets); 11–46 come from the **parametric spec table** (`AirSpec` → `air_specs.json` + `sf_spec.py`, 36 specs): blended fuselage lofts, 5 canopy styles (bubble / tandem / side-by-side / transport window band / stealth hump), box / side-box / DSI intakes, wings (anhedral/dihedral, wingtip pods, forward-swept wings, canards), single / twin / canted twin / V-tail / T-tail / twin-boom / **tailless** tails, single / paired / wide-spaced twin / podded 2–4 engine layouts / **triple engines (two flanking + one dorsal centre)**, single / dual / four-wheel bogie landing gear and dedicated liveries; the six airliners add an airliner window-band canopy, under-wing high-bypass twin / quad engine pods, a fin accent band and wide-track dual-wheel main gear.
 - The B-2A Spirit is a separately hand-modelled flying wing with a sawtooth trailing edge (4 exhausts + small cockpit hump).
 - The four heavies (An-225, B-2A, Y-20B, Tu-160M) carry an orange `HEAVY` badge in the list.
 - The ten "HYPER" aircraft (31–40: MiG-25PD, SR-71A, Su-47, J-36, X-15A-2, F-14D plus the new J-50, MiG-41, F-47 and Skyforge X-900) carry a red `HYPER` badge in the list.
 - The six airliners (41–46) carry a cyan `PAX` badge in the list, replaced by a grey "未购买" (not owned) tag until purchased.
+- The three drones (47–49) carry a pink `UAV` badge in the list (￥0 gifts — always owned on a fresh save and granted automatically to older saves).
+- v9.8 also fixes a palette-sync bug on the Blender side: `PALETTE_RGB` in `sf_core.py` used to stop at index 35, so aircraft 36–45 (the HYPER fighters and the six airliners) fell back to the F-22 grey livery inside the Blender asset; indices 36–48 are now in sync and the asset has been re-exported — airliners are back to their white/blue liveries and the HYPER fighters to their own colours.
 - Every aircraft has its own dossier: dimensions, weight, crew, powerplant, weapons, six stat bars and a quote.
 
 #### Four "super" new fighters (37–40 · v9.5 · strongest stats in the game right now)
@@ -708,8 +731,18 @@ The active tier is shown immediately in the hangar top bar, the HUD top strip ("
 
 > All six carry the `PAX` airliner tag (cyan badge in the list): they can be flown in any mode (and can land in any mode too), but only an owned airliner may fly an Airline Ops order, and in Airline Ops they never need to fire (the HUD weapon card reads "机炮 / 民航客机 / —"). Parameters: rotation speed vto 104 / 102 / 108 / 110 / 118 / 112 m/s, stall speed vstall 62 / 60 / 64 / 63 / 66 / 62 m/s.
 
+#### Three drones "UAV" (47–49 · v9.8 · release gift)
+
+| # | Aircraft | Role | Top speed | Thrust | Price | What makes it fun |
+| --- | --- | --- | --- | --- | --- | --- |
+| 47 | Skyforge FPV Racer | 5-inch freestyle FPV quad | 300 m/s | 27 | ￥0 (gift) | Carbon X frame + four brushless motors + 5-inch twin-blade props + 30° uptilt action camera + twin lollipop video antennas + pink/cyan LED kit; **roll 4.40 rad/s and pitch 2.25 rad/s — the best in the game**, HP 46, 2 missiles, 2 flares, cannon 0.050 s / 4 dmg, control tolerance 100 |
+| 48 | DJI FPV | Integrated 4K digital-FPV quad | 360 m/s | 31 | ￥0 (gift) | Integrated streamlined fuselage + dark canopy + front 4K gimbal camera + digital video antennas; 360 m/s top speed (fastest of the three), roll 3.85 rad/s, pitch 1.95 rad/s, thrust 31, HP 62, 4 missiles, 4 flares, cannon 0.054 s / 4.5 dmg — a six-sided dogfighter with digital FPV vision |
+| 49 | Skyforge Air 4 Pro Camera Drone | Triple-camera 3-axis gimbal camera drone | 270 m/s | 23 | ￥0 (gift) | Rounded folding body + forward binocular obstacle-avoidance sensors + underslung triple-camera 3-axis gimbal + four extended landing legs + arm LEDs; **control tolerance 100 (easiest to fly in the game)**, HP 70 (toughest of the three), 2 missiles, 4 flares, cannon 0.060 s / 3.5 dmg — the calmest of the trio |
+
+> The three drones share the sky with the 46 jets / airliners: vto 76 / 82 / 70 m/s, stall speed 26 / 30 / 26 m/s, pink `UAV` badge in the list. As a release gift they are priced ￥0 — owned by default on a fresh save and granted automatically when an older save (SFAL1 / 46-bit SFAL2) is loaded; they cannot fly Airline Ops orders, but can be flown in any mode and can land gently on Runway 36. Of the three camera views, the cockpit view (`T`) on a drone is a nose-mounted first-person (FPV) view with no airframe visible; in flight the chase camera follows faster (lag rate 14 vs 6.8 for other aircraft), and the hangar showcase camera pulls back automatically for their size (`max(length×1.38, span×1.06, cam_dist×0.85)`, which changes nothing for the 46 jets / airliners).
+
 <details>
-<summary><b>Full price list — all 46 aircraft (￥ · free on a fresh save: 04 J-10C and 41 C919)</b></summary>
+<summary><b>Full price list — all 49 aircraft (￥ · free on a fresh save: 04 J-10C, 41 C919 and the three drones 47–49)</b></summary>
 
 | # | Aircraft | Price | # | Aircraft | Price |
 | --- | --- | --- | --- | --- | --- |
@@ -736,6 +769,8 @@ The active tier is shown immediately in the hangar top bar, the HUD top strip ("
 | 21 | Mirage 2000-5 | ￥13,000 | 44 | COMAC C929 | ￥120,000 |
 | 22 | JAS-39E Gripen | ￥9,000 | 45 | Airbus A380-800 | ￥220,000 |
 | 23 | F-15EX Eagle II | ￥24,000 | 46 | Skyforge S-1 Supersonic | ￥360,000 |
+| 47 | Skyforge FPV Racer | ￥0 (gift) | 48 | DJI FPV | ￥0 (gift) |
+| 49 | Skyforge Air 4 Pro Camera Drone | ￥0 (gift) | | | |
 
 </details>
 
@@ -768,7 +803,7 @@ Pick a map on the "战区地图" (theatre) strip at the bottom of the left panel
   - Volumetric billboard clouds, exhaust and afterburner plumes, flares, tracers, missile smoke trails, splash and debris FX.
   - Hangar scene: glowing circular platform, light masts, rotating turntable and aircraft-switch swing animation (platform size adapts to the aircraft).
   - Neon Harbor City skyline: procedural skyscraper clusters (glass curtain walls + lit windows), neon light bands, the Skyforge Tower and East Port Twin Towers on the city plateaus, plus waypoint light pillars and a return-approach guidance ring in Airline Ops.
-- **Multi-map rendering**: 114 static mesh slots plus 1 ocean slot (115 mesh slots in total) — 6 terrain meshes (5 fixed maps + 1 dynamic Seedcraft mesh rebuilt and re-uploaded on every reroll) + 46 player airframe / gear sets + 4 enemy airframe / gear sets + base / radar / waypoint rings / hangar / missiles / city skyline; every aircraft mesh comes from the Blender-exported asset (`skyforge_models.bin`, 50 entries, ~9.2 MB), falling back to the legacy procedural builder if an entry is missing.
+- **Multi-map rendering**: 120 static mesh slots plus 1 ocean slot (121 mesh slots in total) — 6 terrain meshes (5 fixed maps + 1 dynamic Seedcraft mesh rebuilt and re-uploaded on every reroll) + 49 player airframe / gear sets + 4 enemy airframe / gear sets + base / radar / waypoint rings / hangar / missiles / city skyline; every aircraft mesh comes from the Blender-exported asset (`skyforge_models.bin`, 53 entries, ~9.3 MB), falling back to the legacy procedural builder if an entry is missing.
 - **Cross-platform**: the same shared crate `lib.rs` compiles to a native Windows exe (`main.rs` → `desktop_main`) and to the Android native library `libskyforge.so` (`android_main`, exported `#[no_mangle]` for NativeActivity); on Android wgpu uses the Vulkan backend with automatic OpenGL ES fallback.
 - **Flight model**: lift / drag / thrust / stall, landing gear and ground roll, runway constraints, afterburner thrust (+60% above 93% throttle), G-load and overload cues, terrain / sea crash detection, mid-air respawn, bank-to-turn coordination.
 - **Combat**: cannon (fire rate / spread / hit statistics), **no-lock auto-tracking air-to-air missiles** (press F to fire; auto target pick with forward-60°-cone priority, mid-flight re-acquisition, proportional-navigation lead, proximity fuse; the lock ring / target box / lock tone remain as an optional pre-lock aid), RWR incoming-missile warning, flare decoys, enemy AI (patrol / pursue / evade), wave spawning, scoring and S/A/B/C/D rating with remarks, runway touchdown with a landing bonus in every mode and for every aircraft.
@@ -779,11 +814,11 @@ Pick a map on the "战区地图" (theatre) strip at the bottom of the left panel
 - **Scripts in `skyforge-rt/tools/blender/`**:
   - `build_skyforge_models.py` — entry point, run headless via `blender -b --factory-startup --python …`;
   - `sf_core.py` — vectors / matrices, material roles and the mesh builder (lofted fuselages, wings, fins, boxes, cylinders, ellipsoids, …);
-  - `sf_hc.py` — 10 hand-modelled aircraft (An-225, J-20, J-16, J-10C, J-35A, F-22A, F-35A, Su-57, Typhoon, Rafale) + B-2A;
+  - `sf_hc.py` — 10 hand-modelled aircraft (An-225, J-20, J-16, J-10C, J-35A, F-22A, F-35A, Su-57, Typhoon, Rafale) + B-2A + the three v9.8 drones (47 Skyforge FPV Racer, 48 DJI FPV, 49 Skyforge Air 4 Pro Camera Drone);
   - `sf_spec.py` + `air_specs.json` — the 11–46 parametric aircraft (36 specs: combat aircraft 11–40 plus airliners 41–46; the spec table is dumped from `data.rs` by `cargo test dump_air_specs_and_stats`, so it stays in sync with the aircraft data).
 - **Outputs**:
-  - `assets/models/skyforge_models.blend` — Blender source file with 50 airframe objects (46 player aircraft + 4 enemy liveries; each split into airframe + landing-gear objects sharing the vertex-attribute PBR material `Skyforge_PBR`), editable in Blender;
-  - `assets/models/skyforge_models.bin` — SFM1 binary asset (50 entries: 46 player + 4 Red Falcon enemy liveries, 9,233,392 bytes) embedded into both exe and apk via `include_bytes!`.
+  - `assets/models/skyforge_models.blend` — Blender source file with 53 airframe objects (49 player aircraft + 4 enemy liveries; each split into airframe + landing-gear objects sharing the vertex-attribute PBR material `Skyforge_PBR`), editable in Blender;
+  - `assets/models/skyforge_models.bin` — SFM1 binary asset (53 entries: 49 player + 4 Red Falcon enemy liveries, 9,748,132 bytes) embedded into both exe and apk via `include_bytes!`.
 - **Regenerate**:
 
 ```powershell
@@ -793,7 +828,7 @@ blender.exe -b --factory-startup --python tools\blender\build_skyforge_models.py
 $env:SF_SPECS_OUT = "tools\blender\air_specs.json"; cargo test --release dump_air_specs_and_stats -- --nocapture
 ```
 
-- **Runtime hook-up**: `src/gfx/blender_models.rs` parses SFM1 → `MeshBuilder`; `upload_static` in `lib.rs` prefers the Blender model and falls back to the procedural `models.rs` builder when an entry is missing. Unit tests `parses_asset` and `matches_procedural` verify the Blender mesh matches the original procedural geometry vertex-for-vertex (max error < 3e-4).
+- **Runtime hook-up**: `src/gfx/blender_models.rs` parses SFM1 → `MeshBuilder`; `upload_static` in `lib.rs` prefers the Blender model and falls back to the procedural `models.rs` builder when an entry is missing. Unit tests `parses_asset` and `matches_procedural` verify the Blender mesh matches the original procedural geometry vertex-for-vertex (max error < 3e-4; since v9.8 `matches_procedural` covers all 49 player aircraft + 4 enemy liveries = 53 entries).
 
 ### Project layout & build
 
@@ -802,7 +837,7 @@ skyforge-rt/
 ├─ Cargo.toml
 ├─ assets/
 │  ├─ models/skyforge_models.bin     Blender-exported model asset (SFM1, embedded into exe & apk at compile time)
-│  ├─ models/skyforge_models.blend   Blender source file (50 airframe objects)
+│  ├─ models/skyforge_models.blend   Blender source file (53 airframe objects)
 │  └─ simhei.ttf                     embedded CJK font
 ├─ tools/blender/                    Blender modelling scripts & parametric spec table (see previous section)
 ├─ android/
@@ -816,8 +851,8 @@ skyforge-rt/
    ├─ ui.rs          2D vertex batching + glyph atlas (ab_glyph)
    ├─ flight.rs      flight dynamics & controls (takes the tech bonus)
    ├─ combat.rs      mission logic: weapons, no-lock auto-tracking missiles, enemy AI, waves, scoring, rating, touchdown check for every aircraft / auto-brake rollout / Airline Ops order settlement
-   ├─ airline.rs     airline management: money, tech points, 10 × 100 tech tree (1,000 items), 6-airliner fleet, 10 orders, prices for all 46 aircraft, money purchases, SFAL2 save (+ SFAL1 migration), settlement formulas and the skyforge_airline.txt local save
-   ├─ data.rs        46 aircraft definitions (40 combat / special-mission aircraft + 6 airliners), 4 modes, 6 theatre maps (5 fixed + Seedcraft placeholder; islands/waypoints/palettes/cloud params), env palettes
+   ├─ airline.rs     airline management: money, tech points, 10 × 100 tech tree (1,000 items), 6-airliner fleet, 10 orders, prices for all 49 aircraft (44 paid + 3 gift drones), money purchases, SFAL2 save (+ SFAL1 and 46-bit SFAL2 migration, auto-granting the drones), settlement formulas and the skyforge_airline.txt local save
+   ├─ data.rs        49 aircraft definitions (40 combat / special-mission aircraft + 6 airliners + 3 drones), 4 modes, 6 theatre maps (5 fixed + Seedcraft placeholder; islands/waypoints/palettes/cloud params), env palettes
    ├─ seedworld.rs   Seedcraft generator: 18-digit seed → 10 themes / 5–7 islands / 8 waypoints / clouds, Perlin fbm + ridged + domain-warped height field, reroll & global world management
    ├─ models.rs      procedural aircraft modelling (fallback when the Blender asset is missing; also dumps the parametric spec)
    ├─ world.rs       multi-map terrain/city skyline/clouds/base runway/ocean/waypoint rings/hangar platform (ACTIVE_MAP)
@@ -835,7 +870,7 @@ Build & test:
 ```powershell
 cd skyforge-rt
 cargo build --release      # output: target\release\SkyforgeRT.exe
-cargo test --release       # 42 unit tests: flight model / airline economy (all-aircraft purchase with money, SFAL1 → SFAL2 save migration, the three money → tech exchange tiers ￥500→10 / ￥2,500→55 / ￥10,000→250 with an insufficient-funds guard, one-click exchange-all greedy best-tier breakdown / change kept under ￥50 / below-￥50 guard / save round-trip) / landing & take-off simulation (autopilot onto Runway 36, threshold touchdown, early-touchdown protection, steep dive still crashes, normal airline take-off is not re-captured on the runway, re-takeoff after an early touchdown) / +￥5,000 per Dogfight kill and +￥5,000 per Time Attack ring / ￥1,000,000 per kill and per ring on the author tiers / no-lock auto-tracking missiles / any aircraft landing in Air Superiority and taking off again + Blender asset parsing (46 player aircraft + 4 enemy = 50 entries) / procedural-parity tests / Seedcraft (Perlin determinism & seed sensitivity / 18-digit seed range, format & parsing / random seed variety / same seed → same world / different seeds → different worlds / base corridor clearance & 8 waypoints / live reroll rebuilds the global world)
+cargo test --release       # 42 unit tests: flight model / airline economy (all-aircraft purchase with money + the three gift drones, SFAL1 → SFAL2 and 46-bit SFAL2 → 49-bit SFAL2 save migration auto-granting the drones, the three money → tech exchange tiers ￥500→10 / ￥2,500→55 / ￥10,000→250 with an insufficient-funds guard, one-click exchange-all greedy best-tier breakdown / change kept under ￥50 / below-￥50 guard / save round-trip) / landing & take-off simulation (autopilot onto Runway 36, threshold touchdown, early-touchdown protection, steep dive still crashes, normal airline take-off is not re-captured on the runway, re-takeoff after an early touchdown) / +￥5,000 per Dogfight kill and +￥5,000 per Time Attack ring / ￥1,000,000 per kill and per ring on the author tiers / no-lock auto-tracking missiles / any aircraft landing in Air Superiority and taking off again + Blender asset parsing (49 player aircraft + 4 enemy = 53 entries) / procedural-parity tests (all 53 entries compared vertex-for-vertex, drones and airliners included) / Seedcraft (Perlin determinism & seed sensitivity / 18-digit seed range, format & parsing / random seed variety / same seed → same world / different seeds → different worlds / base corridor clearance & 8 waypoints / live reroll rebuilds the global world)
 ```
 
 Android cross-compilation & packaging (requires JDK 21, Android SDK Platform 36, Build-Tools 36.0.0, the NDK 28 clang toolchain, and `rustup target add aarch64-linux-android`):
@@ -862,8 +897,8 @@ game-1/
 ```
 
 > Checksums of this release (SHA-256):
-> - `SkyforgeRT.exe` (26,214,400 bytes): `DEDD4D717BC72B62CF9A035495D2B1C3436E0904745CB1F308A44096CB687A09`
-> - `SkyforgeRT.apk` (25,043,447 bytes): `BEFABDCD245DF44E58E96635170343C413F03109BA8654E148459E3AC95FB213`
+> - `SkyforgeRT.exe` (26,750,976 bytes): `64255022363BCA8AC89C032365897D1449B48C80066BB153D37760A3D56D1767`
+> - `SkyforgeRT.apk` (25,575,927 bytes): `E9FA3F0629AAEB62698FFC9B4DFFDE1D6510022160FD09DD0A06D078FFC771B9`
 
 ### Notes & known limitations
 
@@ -875,12 +910,13 @@ game-1/
 - The hangar turntable spins slowly; very heavy aircraft (An-225 / B-2A / Y-20B / Tu-160M) look large when their nose faces the camera — normal perspective; drag the mouse to rotate the view away.
 - The three "mode time-of-day" palettes only apply to Dawn Archipelago; Frostfall / Ember / Nocturne / Neon Harbor City each have their own fixed sky and lighting; Seedcraft's look is decided by its drawn theme and does not change with mode or time of day.
 - **Airline Ops is restricted to Neon Harbor City**: selecting the mode switches the map to #5 and requires an owned airliner (combat jets cannot fly orders); the first time the mode is selected an owned airliner is picked automatically (C919 by default).
-- **All 46 aircraft are bought with money**: a fresh save only owns the J-10C and the C919 for free; reading an older SFAL1 save keeps all 40 original combat aircraft owned (plus the airliners already bought) and rewrites the file as SFAL2, while the four new fighters and the C929 / A380-800 / S-1 still have to be bought.
+- **46 jets / airliners are bought with money, the 3 drones are a gift**: a fresh save owns the J-10C, the C919 and the three drones (47–49) for free; reading an older SFAL1 save keeps all 40 original combat aircraft owned (plus the airliners already bought) and grants the three drones automatically before rewriting the file as SFAL2, while the four new fighters and the C929 / A380-800 / S-1 still have to be bought; reading a v9.5–v9.7 46-bit SFAL2 save also grants the drones and pads the ownership map to 49 bits (existing airliner states are kept as-is).
 - **Author-tier ￥1,000,000 rewards** only apply on author-code tier 1 (Author Mode) and tier 2 (Overdrive); on the standard tier kills / rings still pay ￥5,000.
 - **Landing on the runway works in every mode and for every aircraft**: in Cruise / Air Superiority / Time Attack any fighter, transport, bomber or airliner that touches down gently on Runway 36 gets a graded landing and a +100 to +500 point bonus and may take off again; a steep dive / excessive bank / stall still crashes.
 - In Airline Ops, failing to touch down inside the runway with a valid attitude (steep dive / excessive bank / stall / hitting a tower or the sea, etc.) counts as a lost flight: no money or tech points for the order, and you may retry from the result screen; after a good touchdown the aircraft brakes automatically — no manual braking. The whole runway (ends included) can be used for touchdown, and touching down early before the route is finished is not a crash — you can take off again and continue.
 - The save `skyforge_airline.txt` lives next to the log (Windows: beside the exe; Android: the app's internal `files/` folder, alongside `skyforge_rt.log`). Delete that file to reset money, owned aircraft (jets and airliners) and tech-tree progress.
 - **Seedcraft (v9.7)**: it is an additional 6th map and replaces none of the old ones; Airline Ops still flies over Neon Harbor City, and Seedcraft has no city skyline; the seed must be an 18-digit decimal number (10^17 – 10^18−1, first digit 1–9) — an invalid entry shows a hint and stays in edit mode; rerolling rebuilds terrain and clouds in ~0.2–0.3 s (a brief hitch is expected); the Android build only offers the "随机换种" button (no keyboard entry), and desktop typing accepts the top-row and numpad digits.
+- **Drones (v9.8)**: the three drones are modelled at roughly 5–6× real size (about 2.7–3.5 m) so they read clearly in a world measured in metres and in the hangar camera; all three are ￥0 gifts (owned by default on a fresh save, granted automatically to older saves), carry a pink `UAV` badge and cannot fly Airline Ops orders; they have no exhaust nozzles (`nozzles = 0`, so no jet plume — their look comes from the four twin-blade props and the LED kit); the chase camera uses a faster follow rate (14 vs 6.8), and the cockpit view (`T`) is a nose-mounted first-person (FPV) view with no airframe visible; v9.8 also fixes the Blender asset palettes for aircraft 36–45, which used to fall back to the F-22 grey (airliners are back to white/blue).
 - If something goes wrong, check `skyforge_rt.log` next to the executable (key events and panic messages); on Android the log lives in the app's internal storage at `/data/data/io.github.gw6767.skyforge/files/skyforge_rt.log`.
 
 ### Disclaimer
