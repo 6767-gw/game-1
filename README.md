@@ -12,7 +12,7 @@
 ![Theatres](https://img.shields.io/badge/theatres-6-1d9bf0)
 ![Modes](https://img.shields.io/badge/modes-4-ffb703)
 ![Tech points](https://img.shields.io/badge/tech%20tree-1000-30c48d)
-![Size](https://img.shields.io/badge/exe-~25.5%20MB%20%C2%B7%20apk-~24.4%20MB-555)
+![Size](https://img.shields.io/badge/exe-~21.7%20MB%20%C2%B7%20apk-~21.3%20MB-555)
 
 **简体中文** ｜ [English](#english) ｜ [GitHub 仓库](https://github.com/6767-gw/game-1) ｜ [在线页面（GitHub Pages）](https://6767-gw.github.io/game-1/)
 
@@ -24,8 +24,10 @@
 
 《追光长空 · SKYFORGE RT》是一款用 Rust（`wgpu 26` + `winit 0.30`）从零实现的 3D 飞行射击游戏，同时发布 **Windows exe** 与 **Android APK**：
 
+- **v10.0 画质增强包（渲染器升级）**：补齐并升级 12 项画质特性——① **程序化噪声**（CPU 生成 2 张 256×256 可平铺细节贴图 + WGSL 哈希 / 3D 值噪声 / Voronoi）② **三平面法线贴图**（fbm 微起伏 + 蒙皮面板缝）③ **粗糙度贴图**（ORM：R 粗糙度 / G 空腔 AO / B 磨损 / A 高度）④ **环境光遮蔽**（贴图空腔 × 阴影图 4 向接触 AO × 半球朝向）⑤ **平行光软阴影**（12 采样 Vogel 盘 PCF + 逐像素 IGN 旋转 + 掠射角加宽）⑥ **次表面散射**（wrap diffuse + 背光透射）⑦ **平面反射**（保留并接入新着色）⑧ **水下焦散**（双 Voronoi 漂移光网，海面 + 贴近海面的地表）⑨ **菲涅耳轮廓光**（`pow(1-ndv, 4)` 常开 + 方向 rim 灯）⑩ **体积雾**（6 步高度衰减 + 三维噪声漂移 + HG 相函数太阳内散射）⑪ **自发光与辉光**（自发光 ×1.45 + 双尺度泛光：紧致 + 宽域两条高斯链）⑫ **ACES 电影色调映射**（Stephen Hill ACESFitted 拟合：输入 / 输出矩阵 + RRT+ODT fit）。新参数复用既有 Frame uniform 的 w 分量，不改变缓冲区 / 绑定布局与玩法数据；Windows exe 与 Android apk 同步重建，43 项测试全部通过；
+- **v9.9 Studio Series 精雕 + 轻量优化**：**歼-20 威龙、歼-16 潜龙、F-22A 猛禽、追光者 X-900、C919 翔凤** 5 架主机型升级为高细节 Blender 精雕网格（合计约 11.7 万顶点 / 11 万机体三角面），新增多站位翼身融合机身、DSI / 菱形进气道与金属唇口、框线气泡座舱、EOTS 金/蓝宝石窗口、RAM 蒙皮接缝与检修盖、作动筒整流罩、双发锯齿花瓣 / 2D 矩形 / 三发喷口、大涵道比涡扇风扇叶盘与全套油气减震起落架；歼-16 / F-22A 的赤隼敌机涂装同步精雕。模型资产改用 **SFM2 量化格式**（9.75 MB → 7.63 MB），exe 26.75 MB → **22.82 MB**、apk 25.58 MB → **22.29 MB**，冷启动 **2.96 s → 约 0.6 s**，43 项发布版测试全部通过。效果图见 [`previews/studio_series_sheet.png`](previews/studio_series_sheet.png) 与 [`previews/j20_before_after.png`](previews/j20_before_after.png)。
 - **49 种可选机型**：40 架战机 / 特种机（歼-10C、F-22A 到安-225、B-2A、图-160M；米格-25PD、SR-71A、苏-47、歼-36、X-15A-2、F-14D 六款「超推 HYPER」高推力爽机；以及 **v9.5 新增四款全场最强战机：歼-50 玄鸟、米格-41 猎狐犬 II、F-47 下一代空优战机、追光者 X-900 终极验证机（六项满分）**）+ 6 架民航客机（C919 翔凤、A320neo、波音 787-9 梦想客机、C929 宽体客机、A380-800 空中巨无霸、追光 S-1 超音速客机）+ **v9.8 新增 3 架无人机：追光 FPV 穿越机、大疆 DJI FPV 数字图传穿越机、追光 Air 4 Pro 航拍无人机**，每架都有独立的 **Blender 建模** 3D 模型、尺寸、飞行参数与 6 项能力条；
-- **双端同源**：Windows exe 与 Android apk 在编译期内嵌同一份 Blender 导出的模型资产 `skyforge_models.bin`（53 个机体条目：49 架玩家机 + 4 架赤隼敌机涂装，约 9.3 MB），两端外观完全一致；
+- **双端同源**：Windows exe 与 Android apk 在编译期内嵌同一份 Blender 导出的模型资产 `skyforge_models.bin`（53 个机体条目：49 架玩家机 + 4 架赤隼敌机涂装，SFM2 量化后约 7.6 MB），两端外观完全一致；v9.9 的 exe 与 apk 已用同一份最终资产重新构建；
 - **6 张战区地图**：曙光群岛、北境冰原、赤岩熔漠、幽蓝夜海、**霓虹都会 NEON HARBOR CITY**（滨海大都会天际线 + 摩天楼群 + 霓虹灯带，通用地图且为民航航线模式专属空域），以及 **v9.7 新增的第 6 张地图「种子世界 SEEDCRAFT」**——像 Minecraft 一样用 **18 位种子**驱动柏林噪声（Perlin fbm + ridged + 域扭曲）实时生成整座群岛：同一种子 = 同一个世界，每次启动随机抽一颗 18 位种子，桌面端按 `R`（或点「随机换种」）换种、按 `N`（或点「手动输入」）输入任意 18 位数字；
 - **4 种玩法模式**：巡航训练 / 制空对抗 / 极速穿环 / **民航航线**；前三种可与 6 张地图自由组合（18 种），民航航线固定执飞霓虹都会；
 - **航空公司经营 + 1000 项科技点**：驾驶客机穿越 8 个城市航点、返场对准 36 号跑道平稳着陆 → 按着陆评分与准点情况结算金钱与科技点；**制空对抗每击落 1 架敌机 +￥5,000、极速穿环每穿过 1 个光环 +￥5,000**，**作者模式（7878 档位 1 / 2）下每次击落 / 穿环直接 +￥1,000,000**（实时入账并自动存档）；金钱可在「科技树」页直接用金币兑换科技点（**￥500 → 10 点、￥2,500 → 55 点、￥10,000 → 250 点**，大额档位加赠 +10% / +25%，或点面板底部整行「★ 一键兑换科技点」把全部资金按最优档位一次换完、不足 ￥50 的零头留作资金）；科技点可在 10 大类 × 100 项 = 1000 项科技树中升级（加成作用于全部飞行、着陆与战斗），进度自动存档；
@@ -34,12 +36,14 @@
 - **三架无人机（v9.8 新增 · 版本赠礼）**：机库末尾 47–49 号新增 **追光 FPV 穿越机（五寸花飞 · 滚转 4.40 rad/s、俯仰 2.25 rad/s 全场第一）**、**大疆 DJI FPV 数字图传穿越机（一体化机身 + 4K 云台 · 极速 360 m/s）**、**追光 Air 4 Pro 航拍无人机（三轴云台三摄 · 操控容错 100）**，列表带粉色 `UAV` 徽标；三架全部为 Blender 手工建模（约 5–6 倍真机尺寸，碳纤维机架 / 双叶桨 / 图传天线 / 云台相机 / 起落架一应俱全），均为 ￥0 赠礼 —— 新档默认拥有、旧档（SFAL1 与 46 位 SFAL2）读取时自动赠送；任意模式可驾驶、可在跑道轻接地降落，不可执飞民航航班订单；
 - **空战导弹无需锁定 · 自动追踪**：按 `F` 直接发射，导弹自动挑选空域内敌机（前向 60° 锥内优先、其次最近），以比例导引提前量追踪，目标被击落或失效时途中自动重捕获下一架敌机，并带近炸引信放宽命中半径；
 - **所有机型、所有模式都可跑道降落**：不止民航客机 —— 任意战机 / 运输机 / 轰炸机在任意模式返场对准 36 号跑道轻接地即判「着陆成功」，按接地质量给出 S/A/B/C 评级并奖励 +100 ～ +500 分，加力滑跑拉动即可再次起飞；
-- **光追风格画面**：海面实时平面反射、软阴影、HDR + 4× MSAA、两级泛光、ACES 色调映射、程序化 HDR 天空与体积云；
+- **光追风格画面（v10.0 画质增强包）**：海面实时平面反射、三平面法线 / 粗糙度细节贴图、环境光遮蔽、12 采样 PCF 软阴影、次表面散射、水下焦散、菲涅耳轮廓光、体积雾、双尺度泛光与自发光、ACES 电影色调映射（ACESFitted）、HDR + 4× MSAA、程序化 HDR 天空与体积云；
 - **零外部依赖**：没有一张图片、一个模型文件或字体文件——飞机模型是内嵌的 Blender 二进制资产，其余全部在启动时程序化生成。
 
 ### 特性亮点
 
-- 自研渲染管线（WGSL）：阴影 → 平面反射 → HDR 主场景 → 泛光 → 色调映射/调色 → 2D UI；
+- 自研渲染管线（WGSL）：阴影 → 平面反射 → HDR 主场景（三平面细节贴图 / 12 采样软阴影 + 接触 AO / SSS / 菲涅耳轮廓光 / 体积雾）→ 双尺度泛光（紧致 + 宽域）→ ACESFitted 色调映射 / 调色 → 2D UI；
+- **Studio Series 精雕**：5 架人气机型改为高细节网格（见上方 v9.9 条目与「Blender 建模管线」），仍使用零贴图的顶点 PBR 材质（颜色 / 粗糙度 / 金属度 / 自发光），并兼容赤隼敌机涂装重建；
+- **性能与体积优化**：SFM2 量化网格（18 字节/顶点、16 位索引 + 32 位回退）使资产减少约 22%；启动时只上传当前地图地形，其余 5 张固定地图首次选中时按需构建（启动 2.96 s → 约 0.6 s、首屏显存占用更低）；每帧复用一个 Draw uniform 暂存缓冲、去掉反射 pass 的重复绑定；发布配置启用全量 LTO + 单 codegen unit + panic=abort；
 - 压坡度协调转弯：`A`/`D` 自动压坡度（最大约 57°）并协调转弯，松开自动改平；关闭飞行辅助后是自由滚转；
 - 完整空战闭环：机炮、**无需锁定的自动追踪空空导弹**（也可提前锁定指定目标）、来袭告警（RWR）、热焰弹诱骗、敌机 AI（巡航/追踪/规避）、两波敌机、S/A/B/C/D 评级；
 - 无限弹药（机炮 / 导弹 / 热焰弹只需等冷却，数量不减）；
@@ -48,14 +52,14 @@
 - **加力推力翻倍 + 武器冷却减半**：节流 > 93% 的加力额外推力由 +30% 上调到 +60%，开加力平飞极速约 1.26× 标称极速（原 1.14×）；机炮射击间隔减半，导弹发射冷却由 1.05 s 减半到 0.52 s；
 - **作者密码 `7878` 三档循环**：标准 → 「作者模式」（**无限机炮 + 推力 129 + 每次 ￥1,000,000**）→ 「超推狂暴」（**49 架全机增益 + 每次 ￥1,000,000**）→ 标准；
 - **民航航线 + 航空公司面板**：机库按 `L`（或点顶栏「航空公司」）打开全屏面板，含「概览 / 航线订单 / 机队 / 科技树」四个页签——接单、买机、单类升级 / 本类一键 / 全局一键（最便宜优先）升级；**10 条城市环线订单（￥2,600 ～ ￥52,000）**、**6 架客机（C919 默认拥有，A320neo ￥16,800，787-9 ￥68,000，C929 ￥120,000，A380-800 ￥220,000，追光 S-1 ￥360,000）**、10 大类共 1000 项科技点，以及科技树页底部的**金币兑换科技点**面板（￥500 → 10 / ￥2,500 → 55 / ￥10,000 → 250 + 整行「★ 一键兑换科技点」按钮）；
-- **Blender 建模管线**：`tools/blender/` 脚本在 Blender 5.3 中生成 49 架飞机（40 架战机 / 特种机 + 6 架客机 + 3 架无人机，另含 4 套「赤隼」敌机涂装）→ `.blend` 源文件 + `skyforge_models.bin`（SFM1）→ `include_bytes!` 同时编进 exe 与 apk；
+- **Blender 建模管线**：`tools/blender/` 脚本在 Blender 5.3 中生成 49 架飞机（40 架战机 / 特种机 + 6 架客机 + 3 架无人机，另含 4 套「赤隼」敌机涂装）→ `.blend` 源文件 + `skyforge_models.bin`（**SFM2**）→ `include_bytes!` 同时编进 exe 与 apk；v9.9 的 `sf_deluxe.py` 接管 5 架精雕机；
 - **Android 触控版**：浮动虚拟摇杆 + 6 按钮触控 HUD，顶栏「航空公司」按钮可开经营面板，暂停页带「作者码 7878」按钮（触屏也能切三档）；
 - 程序化合成音效（Windows 版默认静音，可一键开启；Android 版静音运行）；
 - 鼠标可拖拽旋转的 3D 机库转台，平台尺寸随机型体量自适应。
 
 ### 运行
 
-双击 `SkyforgeRT.exe` 即可，数秒内进入机库主菜单（内嵌 53 个 Blender 模型的上传约 2 秒）。
+双击 `SkyforgeRT.exe` 即可，约 1 秒内进入机库主菜单（最终版冷启动实测约 0.6 s，其中 53 个 Blender 模型上传约 0.02 s；其余 5 张地图的地形会在第一次选中时按需构建）。
 
 - 系统：Windows 10 / 11 x64，需要支持 Vulkan 或 DX12 的独立显卡或核显（开发机 RX 580，1920×1080 流畅）；
 - 窗口默认 1600×900，按 `F11` 或点右上角「全屏」切换无边框全屏；
@@ -243,7 +247,7 @@
 | 49 | 追光 Air 4 Pro 航拍无人机 `UAV` | 三轴云台三摄航拍无人机（v9.8 赠礼） | | | |
 
 - **46 架战机 / 客机用资金购买，3 架无人机赠礼**：新档免费拥有 `04 歼-10C 猛龙`、`41 C919 翔凤` 与 `47–49` 三架无人机；其余 44 架按标价用资金解锁（机库选中按 `B` / `Enter` 或点击「购买解锁 ￥xx」，客机也可在「机队」页购买）；飞机越强价格越高，四款新战机与三款新客机位于价格顶端；三架无人机标价 ￥0，新档默认拥有，读取旧档（SFAL1 / 46 位 SFAL2）时自动补赠。
-- **49 架全部由 Blender 建模**：`tools/blender/` 的 Blender Python 脚本在 Blender 5.3 里生成网格对象（机身 + 起落架两个对象、共享 PBR 顶点属性材质、自定义法线），保存为 `assets/models/skyforge_models.blend` 并导出 `assets/models/skyforge_models.bin`（SFM1）；其中 01–10、B-2A 与 **47–49 三架无人机**为手工机型（`sf_hc.py` 的 `build_fpv_racer` / `build_dji_fpv` / `build_photo_drone`：碳纤维 X 型机架、无刷电机与双叶桨、图传棒状天线、一体化机身、三轴云台相机与起落架；按约 5–6 倍真机尺寸建模以便与喷气机同台展示），11–46 由**参数化规格表**（`AirSpec` → `air_specs.json` + `sf_spec.py`，36 条规格）生成：升力体机身、5 种座舱（气泡/串列/并排/运输机窗带/隐身小舱）、腹部盒 / 两侧盒 / DSI 进气道、主翼（上反/下反、翼尖吊舱、前掠翼、鸭翼）、单垂尾 / 双垂尾 / 外倾双垂尾 / V 尾 / T 尾 / 双尾撑 / **无垂尾**、单发 / 并列双发 / 宽间距双发 / 翼下或机身侧 2–4 发吊舱发动机 / **三发（两侧双发 + 机背中发）**、单轮 / 双轮 / 四轮小车起落架与专属涂装；六架客机还用到客机舷窗带座舱、翼下大涵道比双发 / 四发吊舱、垂尾饰带与宽轮距双轮主起落架。
+- **49 架全部由 Blender 建模**：`tools/blender/` 的 Blender Python 脚本在 Blender 5.3 里生成网格对象（机身 + 起落架两个对象、共享 PBR 顶点属性材质、自定义法线），保存为 `assets/models/skyforge_models.blend` 并导出 `assets/models/skyforge_models.bin`（**SFM2**）。**v9.9 中歼-20 威龙、歼-16 潜龙、F-22A 猛禽、追光者 X-900、C919 翔凤五架由 `sf_deluxe.py` 以高细节重新建模**（详见「Blender 建模管线」）；其余机型沿用 `sf_hc.py` 手工机身、`sf_spec.py` + `air_specs.json` 参数化规格（升力体机身、5 种座舱、盒式 / DSI 进气道、鸭翼 / 前掠翼 / 三角翼 / 飞翼、单发 / 双发 / 四发 / 三发、单轮 / 双轮 / 四轮小车起落架与专属涂装）以及 **47–49 三架无人机**的手工组件（碳纤维 X 型机架、无刷电机与双叶桨、图传棒状天线、三轴云台相机等；按约 5–6 倍真机尺寸建模）。
 - B-2A 幽灵为单独手工建模的锯齿后缘飞翼（4 喷口 + 翼面小隆起座舱）。
 - 四架重型机（安-225、B-2A、运-20B、图-160M）在列表里带橙色 `HEAVY` 徽标。
 - 十架「超推」新机（31–40：米格-25PD、SR-71A、苏-47、歼-36、X-15A-2、F-14D，以及新增的歼-50、米格-41、F-47、追光者 X-900）在列表里带红色 `HYPER` 徽标。
@@ -340,15 +344,32 @@
 
 ### 画面与技术
 
-- **渲染管线（自研，wgpu 26 / WGSL）**：HDR（RGBA16F）× 4× MSAA 主场景 → 泛光链（亮部提取 + 两级高斯模糊）→ ACES 色调映射与调色（对比度 / 饱和 / 暗角 / 胶片颗粒 / 色散）→ 2D UI 叠加层。
-- **光追风格特效**：
+- **渲染管线（自研，wgpu 26 / WGSL，v10.0 画质增强包）**：HDR（RGBA16F）× 4× MSAA 主场景 → 泛光链（亮部提取 + 两级高斯模糊的紧致泛光 + 第三级宽域高斯模糊 `bloom_wide`，半分辨率叠加）→ Stephen Hill **ACESFitted** 电影色调映射与调色（对比度 / 饱和 / 暗角 / 胶片颗粒 / 色散）→ 2D UI 叠加层。
+- **v10.0 画质增强包 · 12 项特性**：
+
+| # | 特性 | 实现 |
+| --- | --- | --- |
+| ① | 程序化噪声 | CPU 生成 2 张 256² 可平铺细节贴图（`render.rs::build_detail_textures`）+ WGSL 哈希 / 3D 值噪声 / Voronoi / fbm |
+| ② | 法线贴图 | 三平面（triplanar）采样细节法线：fbm 微起伏 + 4 竖 2 横蒙皮面板缝，按距离 1500 m 淡出 |
+| ③ | 粗糙度贴图 | 同贴图 ORM 通道：R 粗糙度（0.72–1.32× 原粗糙度）/ G 空腔 AO / B 金属磨损 / A 高度 |
+| ④ | 环境光遮蔽 | 贴图空腔 AO × 阴影图 4 向宽半径接触 AO × 半球朝向遮蔽 |
+| ⑤ | 平行光软阴影 | 12 采样 Vogel 盘 PCF + 逐像素 IGN 旋转 + 掠射角加宽（半影随 N·L 变软） |
+| ⑥ | 次表面散射 | wrap diffuse + 背光透射（薄表面透光），机库 0.30 / 飞行 0.50 强度 |
+| ⑦ | 平面反射 | 保留半分辨率镜像 pass，与解析天空反射混合（0.88） |
+| ⑧ | 水下焦散 | 双 Voronoi 漂移光网：海面浅水焦散（随距离淡出）+ 贴近海面（y < 3.5 m）地表焦散反光 |
+| ⑨ | 菲涅耳轮廓光 | `pow(1 - N·V, 4)` 视角边缘光常开（天空色 + 0.25 太阳色），机库另叠方向 rim 灯 |
+| ⑩ | 体积雾 | 6 步步进：指数高度衰减 + 三维噪声漂移 + Henyey-Greenstein（g = 0.62）太阳内散射；海面与场景共用同一雾体积，原解析雾按 0.45 减薄后叠加 |
+| ⑪ | 自发光与辉光 | 自发光 ×1.45 写入 HDR，双尺度泛光：紧致链（两级高斯）+ 宽域链（`bloom_wide`，半分辨率，宽半径 6.5，权重 1.25） |
+| ⑫ | ACES 电影色调映射 | Stephen Hill ACESFitted（输入 / 输出矩阵 + RRT+ODT fit）替换 Narkowicz 拟合 |
+
+- **其他光追风格特效**：
   - 海面**实时平面反射**（半分辨率镜像 pass，含天空 / 岛屿 / 战机倒影与日落波光），`G` 可开关对比；
-  - 2048² 软阴影（PCF 采样）；
+  - 2048² 软阴影（12 采样旋转 Vogel 盘 PCF + 接触 AO，v10.0 升级，原 3×3 PCF）；
   - 程序化 HDR 天空：太阳盘 + 大气辉光 + 卷云；曙光群岛三套时段配色 + 冰原晴空 / 赤漠落日 / 极夜冷月 / 蓝调霓虹四套战区配色（共 7 套）+ 种子世界 10 套主题配色；
   - 体积感云团 billboard、尾焰 / 加力蓝焰、热焰弹、曳光弹、导弹烟迹、撞击水花烟雾；
   - 机库场景：圆形发光平台、灯柱、轮转展示台与切机摆动动画（平台尺寸随机型体量自适应）；
   - 霓虹都会城市天际线：都会高台上程序化生成的摩天楼群（玻璃幕墙 + 窗灯）、霓虹灯带、追光塔与东港双子塔，以及民航航线的航点光柱与返场进近引导环。
-- **多地图渲染**：120 个静态网格槽位 + 1 个海面槽位（共 121 个网格槽）——6 张地形网格（5 张固定地图 + 1 个种子世界动态网格，换种时重建上传）+ 49 套玩家机体 / 起落架 + 4 套敌机机体 / 起落架 + 基地 / 雷达 / 航点环 / 机库 / 导弹 / 城市天际线；全部机体网格来自 Blender 导出的模型资产（`skyforge_models.bin`，53 条目约 9.3 MB），缺失时回退到旧的程序化建模。
+- **多地图渲染**：120 个静态网格槽位 + 1 个海面槽位（共 121 个网格槽）——6 张地形网格（5 张固定地图 + 1 个种子世界动态网格，换种时重建上传）+ 49 套玩家机体 / 起落架 + 4 套敌机机体 / 起落架 + 基地 / 雷达 / 航点环 / 机库 / 导弹 / 城市天际线；全部机体网格来自 Blender 导出的模型资产（`skyforge_models.bin`，53 条目约 7.6 MB，SFM2），缺失时回退到旧的程序化建模。启动时仅上传当前地图，其余固定地图首次选中时按需构建。
 - **跨平台**：同一份 `lib.rs` 共享 crate 同时编译为 Windows 原生 exe（`main.rs` → `desktop_main`）与 Android 原生库 `libskyforge.so`（`android_main`，`#[no_mangle]` 导出给 NativeActivity）；Android 上 wgpu 使用 Vulkan 后端，并自动回退 OpenGL ES。
 - **飞行模型**：升力 / 阻力 / 推力 / 失速、起落架与地面滑跑、跑道约束、加力推力（节流 > 93% 额外 +60% 推力）、G 载荷与过载提示、地形撞海 / 撞山判定、空中重生；压坡度协调转弯。
 - **战斗**：机炮（射速 / 散布 / 命中率统计）、**无锁定自动追踪空空导弹**（按 F 直接发射；自动选敌 / 前向 60° 锥优先 / 途中重捕获 / 比例导引提前量 / 近炸引信；锁定环、目标框与锁定音保留作提前锁定辅助）、来袭导弹告警 RWR、热焰弹诱骗、敌机 AI（巡航 / 追踪 / 规避）、波次生成、得分与评级（S/A/B/C/D 与评语）、任意模式任意机型跑道降落与着陆奖励分。
@@ -357,13 +378,26 @@
 ### Blender 建模管线
 
 - **脚本目录 `skyforge-rt/tools/blender/`**：
-  - `build_skyforge_models.py`：入口，在 Blender 5.3 无界面模式下运行（`blender -b --factory-startup --python …`）；
+  - `build_skyforge_models.py`：入口，在 Blender 5.3 无界面模式下运行（`blender -b --factory-startup --python …`），输出 SFM2 二进制资产与可编辑 `.blend`；
   - `sf_core.py`：向量 / 矩阵、材质角色与网格构建器（放样机身、机翼、尾翼、盒体、圆柱、椭球等图元）；
-  - `sf_hc.py`：10 架手工机型（安-225、歼-20、歼-16、歼-10C、歼-35A、F-22A、F-35A、苏-57、台风、阵风）+ B-2A + v9.8 三架无人机（47 追光 FPV 穿越机、48 大疆 DJI FPV、49 追光 Air 4 Pro 航拍无人机）；
-  - `sf_spec.py` + `air_specs.json`：11–46 参数化机型（36 条规格：11–40 战机 / 特种机 + 41–46 六架客机；规格表由 `cargo test dump_air_specs_and_stats` 从 `data.rs` 导出，保证与机型数据一致）。
+  - **`sf_deluxe.py`（v9.9 Studio Series 精雕库）**：5 个主机型构建器 + 可复用高细节部件，包括沿放样机腹曲率自动加密的贴面线条 / 蒙皮条带（`add_hull_band`）、框架座舱、EOTS 传感器、带 34° 扭角的涡扇风扇叶盘、逐片建模的双层锯齿花瓣喷口、F-22A 斜切 2D 矩形喷口、带弹翼 / 色环的导弹、油气减震支柱与多片轮毂；
+  - `sf_hc.py`：早期手工机型（安-225、歼-10C、歼-35A、F-35A、苏-57、台风、阵风）+ B-2A + v9.8 三架无人机；歼-20 / 歼-16 / F-22A 由 `sf_deluxe` 接管；
+  - `sf_spec.py` + `air_specs.json`：参数化机型（36 条规格中除 C919 与 X-900 外的 34 条仍用通用参数化机身；规格表由 `cargo test dump_air_specs_and_stats` 从 `data.rs` 导出）；
+  - `render_studio.py` + `tools/make_preview_sheet.py`：棚拍预览渲染（自动取景、三点柔光 + 反射地面、前 / 后 / 侧 / 顶机位、Eevee）与总览图 / 前后对比图合成脚本。
+- **Studio Series 五架精雕机（v9.9）**：
+
+| 机型 | 机体顶点 | 机体三角面 | 起落架顶点 | 喷口 | 代表细节 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 歼-20 威龙 | 14,758 | 18,364 | 5,224 | 2 | 48 段翼身融合放样、DSI 鼓包进气道与金属唇口、框线气泡座舱、EOTS 蓝宝石窗口、RAM 蒙皮接缝、检修盖、双发锯齿花瓣喷口 |
+| 歼-16 潜龙 | 20,952 | 26,258 | 5,224 | 2 | 双座串列舱与 IRST 红外球、箱式进气道、翼尖 / 翼下挂架与 3 枚带色环导弹、双发大喷口、腹鳍与尾刺 |
+| F-22A 猛禽 | 14,532 | 19,840 | 4,174 | 2 | 菱形切面机身与进气道、金色调框线座舱、RAM 低可视度拼色、内嵌弹舱缝线、斜切 2D 矩形锯齿喷口 |
+| 追光者 X-900 | 15,801 | 19,378 | 5,224 | 3 | 机身 / 翼前缘 / 垂尾金色发光能量条、琥珀座舱框、机背第三发进气道、三发花瓣喷口、三联 EOTS |
+| C919 翔凤 | 19,423 | 25,924 | 11,500 | 2 | 56 段机身、驾驶舱 / 乘客窗带、3 道舱门 / 2 道货舱门、贯穿式蓝色腰线、大涵道比涡扇叶盘、翼梢小翼、四轮主起落架 |
+
+  五架合计 **约 11.7 万顶点**（其中机体 95,466、起落架 31,346）与 **109,764 个机体三角面**，全部沿用同一个 `Skyforge_PBR` 顶点属性材质，无贴图、无新纹理依赖。
 - **输出**：
-  - `assets/models/skyforge_models.blend`：Blender 源文件，53 个机体对象（49 架玩家机 + 4 套敌机涂装；每架分机身 / 起落架两个对象，共享顶点属性 PBR 材质 `Skyforge_PBR`），可在 Blender 里继续编辑；
-  - `assets/models/skyforge_models.bin`：SFM1 二进制资产（53 条目：49 架玩家机 + 4 架「赤隼」敌机涂装，9,748,132 字节），由 `include_bytes!` 同时编进 exe 与 apk。
+  - `assets/models/skyforge_models.blend`：Blender 源文件，约 7.2 MB，含 53 个条目（49 架玩家机 + 4 套敌机涂装；每个条目分机身 / 起落架两个对象，共享 `Skyforge_PBR` 材质），可在 Blender 里继续编辑；
+  - `assets/models/skyforge_models.bin`：**SFM2** 二进制资产（53 条目：49 架玩家机 + 4 架「赤隼」敌机涂装，**7,629,098 字节**，较 v9.8 的 9,748,132 字节减少 21.7%），由 `include_bytes!` 同时编进 exe 与 apk。每个顶点 18 字节：`u16 pos[3]`（按条目的 `origin[3] + step[3]` 反量化）、`i8 nrm[3] + pad`、`u8 rgba[4]`、`u8 rough/metal/emis/role`；索引默认 `u16`，单部件超过 65,535 个索引时自动切 `u32`（歼-16 机体即使用 `u32`）。最大机体的位置量化误差约 1.3 mm、法线误差 ≤ 1/127、发光强度按 1/20 档量化。
 - **重新生成**：
 
 ```powershell
@@ -371,9 +405,12 @@ cd skyforge-rt
 blender.exe -b --factory-startup --python tools\blender\build_skyforge_models.py -- --out-bin assets\models\skyforge_models.bin --out-blend assets\models\skyforge_models.blend
 # 如改动了机型规格表，先重新导出 air_specs.json：
 $env:SF_SPECS_OUT = "tools\blender\air_specs.json"; cargo test --release dump_air_specs_and_stats -- --nocapture
+
+# 可选：用棚拍脚本渲染预览图（示例：歼-20 前 3/4 视角；--view 支持 front / rear / side / top）
+blender.exe -b --factory-startup --python tools\blender\render_studio.py -- --blend assets\models\skyforge_models.blend --tag 01_j20 --out ..\previews\j20.png --view front --samples 32
 ```
 
-- **运行时接入**：`src/gfx/blender_models.rs` 解析 SFM1 → `MeshBuilder`；`lib.rs` 的 `upload_static` 优先使用 Blender 模型，缺失条目时回退到 `models.rs` 的程序化建模。单元测试 `parses_asset`、`matches_procedural` 校验 Blender 网格与原程序化几何逐顶点一致（最大误差 < 3e-4；v9.8 起 `matches_procedural` 覆盖全部 49 架玩家机 + 4 套敌机涂装共 53 个条目）。
+- **运行时接入**：`src/gfx/blender_models.rs` 解析 SFM2 → `MeshBuilder`；`lib.rs::upload_static` 优先使用 Blender 模型，缺失条目时回退到 `models.rs` 的程序化建模。`parses_asset` 校验 49 + 4 = 53 个条目；`matches_procedural` 的 46 个非精雕条目（44 架玩家机 + 2 套非精雕敌机涂装）与原程序化几何逐顶点一致（仅含量化误差，阈值 1.5e-2）；`deluxe_models_are_detailed` 另行校验五架精雕机的顶点 / 三角面下限、喷口元数据、有限且归一化的法线、PBR 取值范围、索引合法性与起落架细节。
 
 ### 工程结构与构建
 
@@ -381,10 +418,11 @@ $env:SF_SPECS_OUT = "tools\blender\air_specs.json"; cargo test --release dump_ai
 skyforge-rt/
 ├─ Cargo.toml
 ├─ assets/
-│  ├─ models/skyforge_models.bin     Blender 导出模型资产（SFM1，编译期内嵌进 exe 与 apk）
-│  ├─ models/skyforge_models.blend   Blender 源文件（53 个机体对象）
+│  ├─ models/skyforge_models.bin     Blender 导出模型资产（SFM2，约 7.6 MB，编译期内嵌进 exe 与 apk）
+│  ├─ models/skyforge_models.blend   Blender 源文件（53 个条目，约 7.2 MB）
 │  └─ simhei.ttf                     内嵌中文字体
-├─ tools/blender/                    Blender 建模脚本与参数化规格表（见上一节）
+├─ tools/blender/                    Blender 建模脚本、Studio Series 精雕库、棚拍脚本与参数化规格表（见上一节）
+├─ tools/make_preview_sheet.py       预览总览图 / 前后对比图合成脚本（Pillow）
 ├─ android/
 │  ├─ AndroidManifest.xml
 │  ├─ res/mipmap-xxxhdpi/ic_launcher.png  应用图标
@@ -404,10 +442,10 @@ skyforge-rt/
    ├─ audio.rs       cpal 实时合成音效（默认静音；Android 上为静音实现）
    ├─ mathx.rs       glam 辅助 + 种子化 Perlin 噪声（noise2 / fbm / ridged）
    └─ gfx/
-      ├─ blender_models.rs  SFM1 模型资产解析（aircraft(index, enemy)）
+      ├─ blender_models.rs  SFM2 模型资产解析（aircraft(index, enemy)，量化反序列化）
       ├─ mesh.rs            网格构建器
-      ├─ render.rs          wgpu 渲染器（槽位管理 / 阴影 / 反射 / 主场景 / 泛光 / 合成 / UI 管线）
-      └─ shaders/*.wgsl     scene / sky / ocean / fx / shadow / post / composite / ui
+      ├─ render.rs          wgpu 渲染器（槽位管理 / 阴影 / 反射 / 主场景 / 双尺度泛光 / 合成 / UI 管线；启动时程序化生成 256² 细节法线 + ORM 贴图）
+      └─ shaders/*.wgsl     scene / sky / ocean / fx / shadow / post / composite / ui（v10.0：三平面法线 / ORM、12 采样 PCF、SSS、焦散、菲涅耳轮廓光、体积雾、ACESFitted）
 ```
 
 构建与测试：
@@ -415,7 +453,7 @@ skyforge-rt/
 ```powershell
 cd skyforge-rt
 cargo build --release      # 产物：target\release\SkyforgeRT.exe
-cargo test --release       # 42 项单元测试：飞行模型 / 航空公司经营（全机型资金购买 + 三架无人机赠礼、SFAL1→SFAL2 与 46 位旧 SFAL2 → 49 位 SFAL2 旧档迁移并自动补赠无人机、金币兑换科技点三档 ￥500→10 / ￥2,500→55 / ￥10,000→250 与余额不足保护、一键兑换科技点最优档位贪心拆解 / 零头留资金 / 不足 ￥50 保护 / 存档往返）/ 民航着陆与起飞模拟（自动飞控落 36 号跑道、跑道头接地、提前落地保护、俯冲仍坠毁、正常起飞离地不被按回跑道、提前落地后可再次起飞）/ 制空对抗击落每架 +￥5,000、极速穿环每环 +￥5,000 / 作者模式档位每次 ￥1,000,000 / 导弹无锁定自动追踪 / 任意机型在制空对抗中降落并再次起飞 + Blender 模型资产解析（49 架玩家机 + 4 架敌机共 53 条目）/ 与原程序化几何一致性测试（全部 53 条目逐顶点比对，含 3 架无人机与 6 架客机）/ 种子世界（Perlin 确定性 / 种子敏感 / 18 位种子范围格式与解析 / 随机种子多样 / 同种子同世界 / 异种子异世界 / 基地走廊净空与 8 航点 / 动态换种全局重建）
+cargo test --release       # 43 项单元测试：飞行模型 / 航空公司经营（全机型资金购买 + 三架无人机赠礼、SFAL1→SFAL2 与 46 位旧 SFAL2 → 49 位 SFAL2 旧档迁移并自动补赠无人机、金币兑换科技点三档 ￥500→10 / ￥2,500→55 / ￥10,000→250 与余额不足保护、一键兑换科技点最优档位贪心拆解 / 零头留资金 / 不足 ￥50 保护 / 存档往返）/ 民航着陆与起飞模拟（自动飞控落 36 号跑道、跑道头接地、提前落地保护、俯冲仍坠毁、正常起飞离地不被按回跑道、提前落地后可再次起飞）/ 制空对抗击落每架 +￥5,000、极速穿环每环 +￥5,000 / 作者模式档位每次 ￥1,000,000 / 导弹无锁定自动追踪 / 任意机型在制空对抗中降落并再次起飞 + Blender 模型资产解析（49 架玩家机 + 4 架敌机共 53 条目，SFM2）/ 46 个非精雕条目的程序化几何一致性（量化容差内）/ `deluxe_models_are_detailed` 五架精雕机顶点数、喷口元数据、法线 / PBR / 索引合法性检查 / 种子世界（Perlin 确定性 / 种子敏感 / 18 位种子范围格式与解析 / 随机种子多样 / 同种子同世界 / 异种子异世界 / 基地走廊净空与 8 航点 / 动态换种全局重建）
 ```
 
 Android 交叉编译与打包（需要 JDK 21、Android SDK Platform 36、Build-Tools 36.0.0、NDK 28 clang 工具链，以及 `rustup target add aarch64-linux-android`）：
@@ -438,18 +476,25 @@ GitHub 仓库：<https://github.com/6767-gw/game-1>（GitHub Pages：<https://67
 game-1/
 ├─ README.md          本说明（中英双语）
 ├─ SkyforgeRT.exe     可直接运行的 Windows 可执行文件（内嵌 Blender 模型资产）
-└─ SkyforgeRT.apk     Android 安装包（arm64-v8a，内嵌同一份 Blender 模型资产）
+├─ SkyforgeRT.apk     Android 安装包（arm64-v8a，内嵌同一份 Blender 模型资产）
+├─ SkyforgeRT.apk.idsig  APK v4 签名文件
+└─ previews/           v9.9 精雕总览 `studio_series_sheet.png`、歼-20 前后对比 `j20_before_after.png` 与 5 架单机棚拍图
 ```
 
 > 本版本文件校验（SHA-256）：
-> - `SkyforgeRT.exe`（26,750,976 字节）：`64255022363BCA8AC89C032365897D1449B48C80066BB153D37760A3D56D1767`
-> - `SkyforgeRT.apk`（25,575,927 字节）：`E9FA3F0629AAEB62698FFC9B4DFFDE1D6510022160FD09DD0A06D078FFC771B9`
+> - `SkyforgeRT.exe`（22,824,960 字节，v10.0）：`6772C21F5052EC67F63E9466BC9BDCFF2F29C0DC58C2FFEC53D2D3C94566BC97`
+> - `SkyforgeRT.apk`（22,286,839 字节，v10.0，使用同一份 SFM2 资产）：`D21E27E6DF85EBC010F75564ABA03A2F44661511EDDC6B3D0C4DB0F8F648D761`
+> - `skyforge-rt/assets/models/skyforge_models.bin`（7,629,098 字节，SFM2）：`9DDCC13B1988AE314E98B9672A136B0BEB3DBB684C8FAD7A965EE8D5D015A985`
+> - `skyforge-rt/assets/models/skyforge_models.blend`（7,216,607 字节）：`7AF5AD64A7FAEC1EC7A755F0CB02EEB10601E14532F6344CDCEFD73769D14A97`
 
 ### 说明与已知限制
 
 - 游戏**默认静音**（Windows 版按 `M` 开启合成音效：引擎轰鸣、加力、锁定音、告警、机炮与 UI 音）；**Android 版无音频输出**（静音运行）。
 - **Android 版尚未在真机 / 模拟器上实测**：交叉编译、APK 结构、ELF 16 KB 页对齐、v2/v3 签名校验均已通过，但触控手感与各厂商 GPU 驱动（Vulkan / GLES 3.0）兼容性未经实机验证。
-- Blender 导出的模型网格与原程序化几何逐顶点一致（最大误差 < 3e-4），画面观感与原版相同；要改造型请修改 `tools/blender/` 脚本后重新导出。
+- **v9.9 精雕范围**：歼-20、歼-16、F-22A、X-900、C919 五架使用 `sf_deluxe.py` 的高细节网格（与旧程序化低模不再逐顶点一致，由 `deluxe_models_are_detailed` 验证）；其余 44 架玩家机与 2 套非精雕敌机涂装仍与旧程序化几何在 SFM2 量化容差内一致（位置约 1.3 mm、法线 1/127、8 位 PBR）。要改造型请修改 `tools/blender/` 脚本后重新导出。
+- **SFM2 与体积**：顶点位置量化为 `u16 × 3`（每个条目独立 `origin/step`），法线为 `i8 × 3`，颜色 / 粗糙度 / 金属度为 8 位，发光强度按 1/20 档量化；单部件索引 > 65,535 时自动使用 32 位索引。模型资产从 9.75 MB 降到 7.63 MB，exe 从 26.75 MB 降到 22.82 MB；APK 22.29 MB，v2 + v3 签名与 16 KB 页对齐验证通过（仍未在 Android 真机 / 模拟器上实测）。
+- **v10.0 画质增强包（纯着色器 / 渲染器改动）**：细节贴图在启动时由 CPU 程序化生成（256² 法线 + 256² ORM），不新增任何外部资源；三平面细节贴图按世界尺度 ×0.60 平铺（约 1.6 m 一块），大型机体呈现细密蒙皮板缝，小尺寸无人机（约 3 m）呈细颗粒质感；所有新参数通过既有 Frame uniform 的 w 分量传入（`sun_color.w` = SSS 强度、`horizon_color.w` = 体积雾强度、`misc.w` = 细节贴图强度、`ocean_params.w` = 焦散强度），不改变 uniform 布局与玩法 / 存档数据；机库中 `fog_vol = 0`、`caustics = 0`（室内无海无雾，只启用细节贴图 / 软阴影 / AO / SSS / 轮廓光 / 新 ACES 与双尺度泛光）。
+- **启动优化**：启动时只构建当前地图地形，其余 5 张固定地图在第一次选中时按需上传（第一次切换到某张新地图会有约 0.4–0.6 s 的一次性构建耗时）；种子世界仍按原逻辑换种重建。最终版实测冷启动约 0.58–0.66 s（原 2.96 s）；逐帧 Draw uniform 暂存缓冲复用，减少每帧堆分配；发布配置为全量 LTO、单 codegen unit、`panic = "abort"`。
 - 座舱视角为简化的机头视角（无独立座舱内饰建模）。
 - 制空对抗中任何原因的坠机都会显示为「座机被敌机击落」的失败文案。
 - 机库展示台会缓慢自转，超重型机（安-225 / B-2A / 运-20B / 图-160M）转到机头正对镜头时在画面中会显大，属正常透视效果；可拖动鼠标把视角转开。
@@ -479,8 +524,10 @@ game-1/
 
 **Skyforge RT** (追光长空) is a 3D flight combat game written from scratch in Rust (`wgpu 26` + `winit 0.30`) with all aircraft modelled in Blender, shipping as both a **Windows executable** and an **Android APK**:
 
+- **v10.0 Render Pack (renderer upgrade)** — twelve graphics features in one pass: ① **procedural noise** (two CPU-generated tileable 256² detail maps + WGSL hash / 3-D value noise / Voronoi) ② **triplanar normal map** (fbm micro-relief + engraved skin-panel seams) ③ **roughness map** (ORM: R roughness / G cavity AO / B wear / A height) ④ **ambient occlusion** (ORM cavity × 4-tap contact AO from the shadow map × hemisphere orientation) ⑤ **soft sun shadows** (12-tap Vogel-disk PCF + per-pixel IGN rotation + grazing-angle widening) ⑥ **subsurface scattering** (wrap diffuse + back-light transmission) ⑦ **planar reflection** (kept and fed into the new shading) ⑧ **underwater caustics** (two drifting Voronoi networks: on the sea and on surfaces skimming the surface) ⑨ **Fresnel rim light** (`pow(1-ndv, 4)` always on + directional rim lamp) ⑩ **volumetric fog** (6-step height falloff + 3-D noise drift + HG sun in-scattering) ⑪ **emissive & bloom** (emissive ×1.45 + dual-scale bloom: tight and wide Gaussian chains) ⑫ **ACES filmic tone mapping** (Stephen Hill ACESFitted: input / output matrices + RRT+ODT fit). Every new parameter rides in the unused w component of the existing Frame uniform, so buffer / bind layouts and gameplay data are unchanged; the Windows exe and the Android apk were rebuilt together and all 43 tests pass;
+- **v9.9 Studio Series + lightweight optimisation** — five hero aircraft (**J-20 Mighty Dragon, J-16 Shenlong, F-22A Raptor, Skyforge X-900 and COMAC C919**) were rebuilt as high-detail Blender meshes (~117k vertices / ~110k airframe triangles in total): multi-station blended fuselages, DSI / caret intakes with metal lips, framed bubble canopies, gold/blue EOTS sensor windows, conformal RAM panel seams and access hatches, actuator fairings, twin serrated petal / 2D rectangular / triple nozzles, high-bypass turbofan fan rotors and complete oleo-strut landing gear. The J-16 and F-22A Red Falcon enemy liveries use the same deluxe builders. The model asset moved to the quantized **SFM2** format (9.75 MB → 7.63 MB); the Windows exe shrank from 26.75 MB to **22.82 MB**, the APK from 25.58 MB to **22.29 MB**, cold start dropped from 2.96 s to **~0.6 s**, and all 43 release tests pass. See [`previews/studio_series_sheet.png`](previews/studio_series_sheet.png) and [`previews/j20_before_after.png`](previews/j20_before_after.png).
 - **49 playable aircraft** — 40 combat / special-mission aircraft (from the J-10C and F-22A to the An-225, B-2A and Tu-160M; six high-thrust "HYPER" showstoppers — MiG-25PD, SR-71A, Su-47, J-36, X-15A-2, F-14D — and **four all-new top-tier fighters in v9.5: J-50 XuanNiao, MiG-41 Foxhound II, F-47 NGAD and the Skyforge X-900 Flagship (six perfect 100 stats)**), **6 airliners** (COMAC C919, Airbus A320neo, Boeing 787-9 Dreamliner, COMAC C929, Airbus A380-800 and Skyforge S-1 Supersonic) and **three drones, all-new in v9.8**: the Skyforge FPV Racer, the DJI FPV digital-FPV quad and the Skyforge Air 4 Pro camera drone; each has its own **Blender-modelled** 3D model, dimensions, flight parameters and six stat bars.
-- **One model asset, two platforms** — the Windows exe and the Android apk embed the very same Blender-exported asset `skyforge_models.bin` at compile time (53 airframe entries: 49 player aircraft + 4 Red Falcon enemy liveries, ~9.3 MB), so both look identical.
+- **One model asset, two platforms** — the Windows exe and the Android apk embed the very same Blender-exported asset `skyforge_models.bin` at compile time (53 airframe entries: 49 player aircraft + 4 Red Falcon enemy liveries, ~7.6 MB after SFM2 quantization), so both look identical; both v9.9 binaries were rebuilt with the same final asset.
 - **6 theatre maps** — Dawn Archipelago, Frostfall Reach, Ember Mesa, Nocturne Sea, **Neon Harbor City** (a dusk waterfront metropolis with skyscraper skyline, neon light bands and a landmark tower; a general-purpose theatre and the dedicated airspace of Airline Ops) and **SEEDCRAFT (种子世界), all-new in v9.7** — a Minecraft-style procedural world fully determined by an **18-digit seed** and Perlin noise (fbm + ridged + domain warping): the same seed always yields the same world; a random 18-digit seed is drawn at every launch, press `R` (or click "随机换种") to reroll one and `N` (or click "手动输入") to type any 18-digit seed.
 - **4 game modes** — Cruise Training / Air Superiority / Time Attack / **Airline Ops**; the three combat modes combine freely with all 6 maps (18 combinations), while Airline Ops always flies over Neon Harbor City.
 - **Airline management + 1,000 tech points** — fly an airliner through 8 city waypoints, return and land smoothly on Runway 36 to earn money and tech points based on your landing score and punctuality; **Air Superiority pays +￥5,000 per enemy shot down and Time Attack pays +￥5,000 per ring passed — and on the author tiers (author code 7878 tier 1 / 2) each kill or ring pays ￥1,000,000** (credited and saved instantly); convert funds straight into tech points on the Tech Tree tab (￥500 → 10, ￥2,500 → 55, ￥10,000 → 250; +10% / +25% bonus on the larger tiers) — or hit the full-width "★ 一键兑换科技点" (one-click exchange all) button at the bottom of the panel to convert every last yuan at the best tiers at once, keeping any remainder under ￥50 as cash — and spend tech points in a 10-category × 100-item = **1,000-item tech tree** (bonuses apply to all flight, landing and combat), with automatic local saving.
@@ -489,12 +536,14 @@ game-1/
 - **Three drones (all-new in v9.8 · a release gift)** — slots 47–49 at the end of the hangar are the **Skyforge FPV Racer** (5-inch freestyle quad — **roll 4.40 rad/s and pitch 2.25 rad/s, the best in the game**), the **DJI FPV** digital-FPV quad (integrated body + 4K gimbal camera, 360 m/s top speed) and the **Skyforge Air 4 Pro camera drone** (triple-camera 3-axis gimbal, control tolerance 100), all carrying a pink `UAV` badge in the list. All three are hand-modelled in Blender at roughly 5–6× real size (carbon X frame, brushless motors and twin-blade props, lollipop video antennas, gimbal cameras and landing gear) and cost ￥0 — owned by default on a fresh save and granted automatically when an older save (SFAL1 or 46-bit SFAL2) is loaded; they can be flown in any mode and can land on the runway like every other aircraft, but cannot fly Airline Ops orders.
 - **No-lock, auto-tracking air-to-air missiles** — press F and the missile picks a target by itself (preferring enemies inside a forward 60° cone, otherwise the nearest one), flies a proportional-navigation lead pursuit, re-acquires another live enemy mid-flight if its target is destroyed or lost, and carries a proximity fuse for a wider hit radius.
 - **Every aircraft can land on the runway in every mode** — not just airliners: any fighter / transport / bomber in any mode that returns and touches down gently on Runway 36 is credited with a safe landing, graded S / A / B / C from the same 0–100 landing score with a **+100 to +500 point** landing bonus, and can throttle up and take off again.
-- **Ray-traced-style visuals** — real-time planar sea reflections, soft shadows, HDR + 4× MSAA, two-stage bloom, ACES tone mapping, procedural HDR sky and volumetric clouds.
+- **Ray-traced-style visuals (v10.0 Render Pack)** — real-time planar sea reflections, triplanar normal / roughness detail maps, ambient occlusion, 12-tap PCF soft shadows, subsurface scattering, underwater caustics, Fresnel rim light, volumetric fog, dual-scale bloom with boosted emissive, ACESFitted filmic tone mapping, HDR + 4× MSAA, procedural HDR sky and volumetric clouds.
 - **Zero external assets** — no image, model or font files: aircraft meshes are an embedded Blender binary asset, and everything else is generated procedurally at startup.
 
 ### Highlights
 
-- Custom WGSL render pipeline: shadows → planar reflection → HDR scene → bloom → tone mapping / grading → 2D UI overlay.
+- Custom WGSL render pipeline: shadows → planar reflection → HDR scene (triplanar detail maps / 12-tap soft shadows + contact AO / SSS / Fresnel rim / volumetric fog) → dual-scale bloom (tight + wide) → ACESFitted tone mapping / grading → 2D UI overlay.
+- **Studio Series detailing** — five hero airframes now use high-detail geometry (see the v9.9 bullet above and the Blender pipeline section), still with zero textures: vertex colour / roughness / metallic / emission only, and full compatibility with Red Falcon enemy re-skinning.
+- **Performance & size optimisation** — SFM2 quantized meshes (18 bytes/vertex, 16-bit indices with a 32-bit fallback) cut the embedded asset by ~22%; only the selected terrain map is uploaded at startup and the other five fixed maps are built lazily on first selection (cold start 2.96 s → ~0.6 s, lower first-frame VRAM use); the per-frame draw-uniform staging buffer is reused instead of reallocated, a redundant reflection-pass bind-group call was removed, and release builds use fat LTO + one codegen unit + `panic = "abort"`.
 - Bank-to-turn flight: `A` / `D` rolls into a bank (up to ~57°) and turns coordinately, levelling out automatically on release; disable flight assist for free rolling.
 - Complete air-combat loop: cannon, **auto-tracking air-to-air missiles that need no lock** (you may still pre-lock a target), incoming-missile warning (RWR), flare decoys, enemy AI (patrol / pursue / evade), two enemy waves, S/A/B/C/D rating.
 - Infinite ammo — cannon, missiles and flares only need cooldown, counts never drop.
@@ -503,14 +552,14 @@ game-1/
 - **Double afterburner thrust + halved weapon cooldowns** — above 93% throttle the afterburner bonus went from +30% to +60% of rated thrust, so full-afterburner level speed is now ~1.26× listed vmax (was 1.14×); the cannon interval is halved and the missile launch cooldown drops from 1.05 s to 0.52 s.
 - **Author code `7878` cycles three tiers** — Standard → "Author Mode" (**infinite cannon + thrust 129 + ￥1,000,000 per kill / ring**) → "Overdrive" (**a buff for all 49 aircraft + ￥1,000,000 per kill / ring**) → Standard.
 - **Airline Ops + Airline company panel** — press `L` in the hangar (or click "航空公司" in the top bar) to open the full-screen panel with four tabs: Overview / Route Orders / Fleet / Tech Tree — accept orders, buy airliners, upgrade a single item / max out one category / global one-click upgrade (cheapest first). **10 city-loop orders (￥2,600 – ￥52,000)**, **6 airliners (C919 owned by default, A320neo ￥16,800, 787-9 ￥68,000, C929 ￥120,000, A380-800 ￥220,000, Skyforge S-1 ￥360,000)** and 10 categories × 100 = 1,000 tech points, plus the **money → tech point exchange** panel at the bottom of the Tech Tree tab (￥500 → 10 / ￥2,500 → 55 / ￥10,000 → 250 + a full-width "★ 一键兑换科技点" exchange-all button).
-- **Blender modelling pipeline** — scripts under `tools/blender/` build all 49 aircraft (40 combat / special-mission aircraft + 6 airliners + 3 drones, plus 4 Red Falcon enemy liveries) in Blender 5.3, producing an editable `.blend` source and `skyforge_models.bin` (SFM1), which is compiled into both the exe and the apk via `include_bytes!`.
+- **Blender modelling pipeline** — scripts under `tools/blender/` build all 49 aircraft (40 combat / special-mission aircraft + 6 airliners + 3 drones, plus 4 Red Falcon enemy liveries) in Blender 5.3, producing an editable `.blend` source and `skyforge_models.bin` (**SFM2**), which is compiled into both the exe and the apk via `include_bytes!`; `sf_deluxe.py` supplies the five v9.9 Studio Series airframes.
 - **Android touch build** — floating virtual stick + 6-button touch HUD, an "航空公司" (Airline) button in the top bar for the management panel, and an "Author code 7878" button on the pause screen so the three tiers work without a keyboard.
 - Procedurally synthesized audio (muted by default on Windows, one-key toggle; the Android build runs silent).
 - Draggable 3D hangar turntable whose platform scales with the aircraft's size.
 
 ### Running
 
-Just double-click `SkyforgeRT.exe`; the hangar menu is ready within a few seconds (uploading the 53 embedded Blender models takes about 2 seconds).
+Just double-click `SkyforgeRT.exe`; the hangar menu is ready in about a second (measured cold start ~0.6 s; uploading the 53 embedded Blender models takes ~0.02 s, and the other five fixed terrain maps are built on first selection).
 
 - OS: Windows 10 / 11 x64 with a Vulkan- or DX12-capable GPU (developed and tested on an RX 580 at 1920×1080).
 - The window starts at 1600×900; press `F11` or click "全屏" (Fullscreen) to toggle borderless fullscreen.
@@ -698,7 +747,7 @@ The active tier is shown immediately in the hangar top bar, the HUD top strip ("
 | 49 | Skyforge Air 4 Pro Camera Drone `UAV` | Triple-camera 3-axis gimbal camera drone (v9.8 gift) | | | |
 
 - **46 jets / airliners are bought with money — the 3 drones are a gift**: a fresh save owns `04 J-10C`, `41 C919` and the three drones `47–49` for free, while the other 44 are unlocked at their listed price (select one in the hangar and press `B` / `Enter` or click "购买解锁 ￥xx"; airliners can also be bought on the Fleet tab). Stronger aircraft cost more — the four new fighters and the three new airliners sit at the top of the price list; the three drones are priced ￥0 and are also granted automatically when an older save (SFAL1 / 46-bit SFAL2) is read.
-- **All 49 aircraft are modelled in Blender**: the Blender Python scripts under `tools/blender/` build mesh objects in Blender 5.3 (two objects per aircraft — airframe + landing gear — sharing a vertex-attribute PBR material, with custom normals), save `assets/models/skyforge_models.blend` and export `assets/models/skyforge_models.bin` (SFM1). Aircraft 01–10, the B-2A and **the three drones 47–49** are hand-modelled (`sf_hc.py`: `build_fpv_racer` / `build_dji_fpv` / `build_photo_drone` — carbon X frame, brushless motors and twin-blade props, lollipop video antennas, integrated fuselage, 3-axis gimbal cameras and landing gear, modelled at roughly 5–6× real size so they read clearly next to the jets); 11–46 come from the **parametric spec table** (`AirSpec` → `air_specs.json` + `sf_spec.py`, 36 specs): blended fuselage lofts, 5 canopy styles (bubble / tandem / side-by-side / transport window band / stealth hump), box / side-box / DSI intakes, wings (anhedral/dihedral, wingtip pods, forward-swept wings, canards), single / twin / canted twin / V-tail / T-tail / twin-boom / **tailless** tails, single / paired / wide-spaced twin / podded 2–4 engine layouts / **triple engines (two flanking + one dorsal centre)**, single / dual / four-wheel bogie landing gear and dedicated liveries; the six airliners add an airliner window-band canopy, under-wing high-bypass twin / quad engine pods, a fin accent band and wide-track dual-wheel main gear.
+- **All 49 aircraft are modelled in Blender**: the Blender Python scripts under `tools/blender/` build mesh objects in Blender 5.3 (two objects per aircraft — airframe + landing gear — sharing a vertex-attribute PBR material, with custom normals), save `assets/models/skyforge_models.blend` and export `assets/models/skyforge_models.bin` (**SFM2**). In **v9.9, J-20 Mighty Dragon, J-16 Shenlong, F-22A Raptor, Skyforge X-900 and COMAC C919** are rebuilt as high-detail Studio Series airframes by `sf_deluxe.py` (see "Blender modelling pipeline"); the remaining aircraft still use the `sf_hc.py` hand-modelled hulls, the **parametric spec table** (`AirSpec` → `air_specs.json` + `sf_spec.py`: blended fuselage lofts, five canopy styles, box / DSI intakes, swept / forward-swept / delta / flying wings, single / twin / quadruple engine layouts, single / dual / four-wheel bogie gear and dedicated liveries) and the hand-built components of **the three drones 47–49** (carbon X frame, brushless motors and twin-blade props, lollipop antennas, 3-axis gimbal cameras, modelled at roughly 5–6× real size).
 - The B-2A Spirit is a separately hand-modelled flying wing with a sawtooth trailing edge (4 exhausts + small cockpit hump).
 - The four heavies (An-225, B-2A, Y-20B, Tu-160M) carry an orange `HEAVY` badge in the list.
 - The ten "HYPER" aircraft (31–40: MiG-25PD, SR-71A, Su-47, J-36, X-15A-2, F-14D plus the new J-50, MiG-41, F-47 and Skyforge X-900) carry a red `HYPER` badge in the list.
@@ -795,15 +844,32 @@ Pick a map on the "战区地图" (theatre) strip at the bottom of the left panel
 
 ### Graphics & tech
 
-- **Custom render pipeline (wgpu 26 / WGSL)**: HDR (RGBA16F) × 4× MSAA scene → bloom chain (bright-pass + two-stage Gaussian blur) → ACES tone mapping & grading (contrast / saturation / vignette / film grain / chromatic aberration) → 2D UI overlay.
-- **Ray-traced-style effects**:
+- **Custom render pipeline (wgpu 26 / WGSL, v10.0 Render Pack)**: HDR (RGBA16F) × 4× MSAA scene → bloom chain (bright-pass + two-stage Gaussian "tight" bloom plus a third wide Gaussian `bloom_wide` at half resolution) → Stephen Hill **ACESFitted** filmic tone mapping & grading (contrast / saturation / vignette / film grain / chromatic aberration) → 2D UI overlay.
+- **v10.0 Render Pack — the 12 upgrades**:
+
+| # | Feature | How it is done |
+| --- | --- | --- |
+| ① | Procedural noise | two tileable 256² detail maps generated on the CPU (`render.rs::build_detail_textures`) + WGSL hash / 3-D value noise / Voronoi / fbm |
+| ② | Normal map | triplanar detail normal: fbm micro-relief + a 4×2 grid of engraved skin-panel seams, faded out at 1,500 m |
+| ③ | Roughness map | the ORM map: R roughness (0.72–1.32× base roughness) / G cavity AO / B metal wear / A height |
+| ④ | Ambient occlusion | ORM cavity AO × 4-tap wide-radius contact AO from the shadow map × hemisphere orientation |
+| ⑤ | Soft sun shadows | 12-tap Vogel-disk PCF, per-pixel IGN rotation, widened footprint at grazing angles (penumbra softens towards the terminator) |
+| ⑥ | Subsurface scattering | wrap diffuse + back-light transmission through thin surfaces (0.30 hangar / 0.50 in flight) |
+| ⑦ | Planar reflection | half-resolution mirror pass kept and blended with the analytic sky reflection (0.88) |
+| ⑧ | Underwater caustics | two counter-drifting Voronoi networks: shallow-water caustics on the sea (distance-faded) + caustic bounce on surfaces skimming below y < 3.5 m |
+| ⑨ | Fresnel rim light | always-on `pow(1 - N·V, 4)` edge glow (sky colour + 0.25 sun), plus the directional rim lamp in the hangar |
+| ⑩ | Volumetric fog | 6-step march: exponential height falloff + drifting 3-D noise + Henyey-Greenstein (g = 0.62) sun in-scattering; sea and scene share one fog volume, the old analytic fog is thinned to 0.45 underneath |
+| ⑪ | Emissive & bloom | emissive ×1.45 into the HDR buffer; dual-scale bloom — tight chain (two Gaussian blurs) + wide chain (`bloom_wide`, half-res, radius 6.5, weight 1.25) |
+| ⑫ | ACES filmic tone mapping | Stephen Hill ACESFitted (input / output matrices + RRT+ODT fit) replacing the Narkowicz fit |
+
+- **Other ray-traced-style effects**:
   - Real-time **planar sea reflection** (half-resolution mirror pass with sky / islands / aircraft reflections and sun glitter); toggle with `G`.
-  - 2048² soft shadows (PCF sampling).
+  - 2048² soft shadows (12-tap rotated Vogel-disk PCF + contact AO, upgraded in v10.0 from 3×3 PCF).
   - Procedural HDR sky: sun disc + atmospheric glow + cirrus; 3 time-of-day palettes for Dawn Archipelago plus Frost Clear Sky / Ember Sunset / Polar Night Moon / Blue-Hour Neon (7 palettes in total) + 10 Seedcraft theme palettes.
   - Volumetric billboard clouds, exhaust and afterburner plumes, flares, tracers, missile smoke trails, splash and debris FX.
   - Hangar scene: glowing circular platform, light masts, rotating turntable and aircraft-switch swing animation (platform size adapts to the aircraft).
   - Neon Harbor City skyline: procedural skyscraper clusters (glass curtain walls + lit windows), neon light bands, the Skyforge Tower and East Port Twin Towers on the city plateaus, plus waypoint light pillars and a return-approach guidance ring in Airline Ops.
-- **Multi-map rendering**: 120 static mesh slots plus 1 ocean slot (121 mesh slots in total) — 6 terrain meshes (5 fixed maps + 1 dynamic Seedcraft mesh rebuilt and re-uploaded on every reroll) + 49 player airframe / gear sets + 4 enemy airframe / gear sets + base / radar / waypoint rings / hangar / missiles / city skyline; every aircraft mesh comes from the Blender-exported asset (`skyforge_models.bin`, 53 entries, ~9.3 MB), falling back to the legacy procedural builder if an entry is missing.
+- **Multi-map rendering**: 120 static mesh slots plus 1 ocean slot (121 mesh slots in total) — 6 terrain meshes (5 fixed maps + 1 dynamic Seedcraft mesh rebuilt and re-uploaded on every reroll) + 49 player airframe / gear sets + 4 enemy airframe / gear sets + base / radar / waypoint rings / hangar / missiles / city skyline; every aircraft mesh comes from the Blender-exported asset (`skyforge_models.bin`, 53 entries, ~7.6 MB SFM2), falling back to the legacy procedural builder if an entry is missing. Only the active terrain map is uploaded at startup; the other fixed maps are built on first selection.
 - **Cross-platform**: the same shared crate `lib.rs` compiles to a native Windows exe (`main.rs` → `desktop_main`) and to the Android native library `libskyforge.so` (`android_main`, exported `#[no_mangle]` for NativeActivity); on Android wgpu uses the Vulkan backend with automatic OpenGL ES fallback.
 - **Flight model**: lift / drag / thrust / stall, landing gear and ground roll, runway constraints, afterburner thrust (+60% above 93% throttle), G-load and overload cues, terrain / sea crash detection, mid-air respawn, bank-to-turn coordination.
 - **Combat**: cannon (fire rate / spread / hit statistics), **no-lock auto-tracking air-to-air missiles** (press F to fire; auto target pick with forward-60°-cone priority, mid-flight re-acquisition, proportional-navigation lead, proximity fuse; the lock ring / target box / lock tone remain as an optional pre-lock aid), RWR incoming-missile warning, flare decoys, enemy AI (patrol / pursue / evade), wave spawning, scoring and S/A/B/C/D rating with remarks, runway touchdown with a landing bonus in every mode and for every aircraft.
@@ -812,13 +878,26 @@ Pick a map on the "战区地图" (theatre) strip at the bottom of the left panel
 ### Blender modelling pipeline
 
 - **Scripts in `skyforge-rt/tools/blender/`**:
-  - `build_skyforge_models.py` — entry point, run headless via `blender -b --factory-startup --python …`;
+  - `build_skyforge_models.py` — entry point, run headless via `blender -b --factory-startup --python …`; writes the SFM2 asset and the editable `.blend`;
   - `sf_core.py` — vectors / matrices, material roles and the mesh builder (lofted fuselages, wings, fins, boxes, cylinders, ellipsoids, …);
-  - `sf_hc.py` — 10 hand-modelled aircraft (An-225, J-20, J-16, J-10C, J-35A, F-22A, F-35A, Su-57, Typhoon, Rafale) + B-2A + the three v9.8 drones (47 Skyforge FPV Racer, 48 DJI FPV, 49 Skyforge Air 4 Pro Camera Drone);
-  - `sf_spec.py` + `air_specs.json` — the 11–46 parametric aircraft (36 specs: combat aircraft 11–40 plus airliners 41–46; the spec table is dumped from `data.rs` by `cargo test dump_air_specs_and_stats`, so it stays in sync with the aircraft data).
+  - **`sf_deluxe.py` (v9.9 Studio Series library)** — five hero-aircraft builders plus reusable detail parts: hull-conforming bands that auto-subdivide along the loft (sagitta kept below lift-off), framed bubble canopies, EOTS windows, 34°-twisted turbofan fan rotors, individual overlapping afterburner petals, the F-22A's 2D serrated rectangular nozzle, detailed missiles with fins and colour bands, oleo struts, split hubs and brake hardware;
+  - `sf_hc.py` — early hand-modelled aircraft (An-225, J-10C, J-35A, F-35A, Su-57, Typhoon, Rafale) + B-2A + the three v9.8 drones; J-20 / J-16 / F-22A are taken over by `sf_deluxe`;
+  - `sf_spec.py` + `air_specs.json` — parametric aircraft (34 of the 36 specs remain parametric; C919 and X-900 are deluxe builds; the spec table is dumped from `data.rs` by `cargo test dump_air_specs_and_stats`);
+  - `render_studio.py` + `tools/make_preview_sheet.py` — auto-framed Eevee studio renderer (three-point soft lighting, glossy floor, front / rear / side / top views) and the contact-sheet / before-after composer.
+- **Studio Series airframes (v9.9)**
+
+| Aircraft | Body verts | Body tris | Gear verts | Nozzles | Signature detailing |
+| --- | ---: | ---: | ---: | ---: | --- |
+| J-20 Mighty Dragon | 14,758 | 18,364 | 5,224 | 2 | 48-station blended hull, DSI bumps + metal lips, framed bubble canopy, EOTS sapphire, RAM seams, access hatches, twin serrated petal nozzles |
+| J-16 Shenlong | 20,952 | 26,258 | 5,224 | 2 | Tandem framed canopies + IRST ball, box intakes, wingtip / underwing rails with three banded missiles, twin large petal nozzles, ventral fins + tail sting |
+| F-22A Raptor | 14,532 | 19,840 | 4,174 | 2 | Faceted diamond fuselage + caret intakes, gold-tinted framed canopy, low-vis RAM panels, bay seams, 2D serrated rectangular nozzles |
+| Skyforge X-900 | 15,801 | 19,378 | 5,224 | 3 | Gold electroluminescent spine / wing / fin strips, amber canopy frame, dorsal third-engine scoop, triple petal nozzles, tri-sensor EOTS |
+| COMAC C919 | 19,423 | 25,924 | 11,500 | 2 | 56-station fuselage, cockpit / passenger window belts, doors and cargo hatches, blue cheatline, high-bypass fan rotors, winglets, four-wheel bogies |
+
+  Together: **~117k vertices** (95,466 body + 31,346 gear) and **109,764 body triangles**, all using the same texture-free `Skyforge_PBR` vertex-attribute material.
 - **Outputs**:
-  - `assets/models/skyforge_models.blend` — Blender source file with 53 airframe objects (49 player aircraft + 4 enemy liveries; each split into airframe + landing-gear objects sharing the vertex-attribute PBR material `Skyforge_PBR`), editable in Blender;
-  - `assets/models/skyforge_models.bin` — SFM1 binary asset (53 entries: 49 player + 4 Red Falcon enemy liveries, 9,748,132 bytes) embedded into both exe and apk via `include_bytes!`.
+  - `assets/models/skyforge_models.blend` — Blender source, ~7.2 MB, 53 entries (49 player aircraft + 4 enemy liveries; each split into airframe + landing-gear objects sharing `Skyforge_PBR`), editable in Blender;
+  - `assets/models/skyforge_models.bin` — **SFM2** asset (53 entries: 49 player + 4 Red Falcon enemy liveries, **7,629,098 bytes**, 21.7% smaller than v9.8's 9,748,132 bytes) embedded into exe and apk via `include_bytes!`. Each vertex is 18 bytes: `u16 pos[3]` dequantized with per-entry `origin[3] + step[3]`, `i8 nrm[3] + pad`, `u8 rgba[4]`, `u8 rough/metal/emis/role`; indices are `u16`, falling back to `u32` for parts above 65,535 indices (the J-16 body does). Position error ≤ ~1.3 mm on the largest airframe, normal error ≤ 1/127, emission quantized in 1/20 steps.
 - **Regenerate**:
 
 ```powershell
@@ -826,9 +905,12 @@ cd skyforge-rt
 blender.exe -b --factory-startup --python tools\blender\build_skyforge_models.py -- --out-bin assets\models\skyforge_models.bin --out-blend assets\models\skyforge_models.blend
 # after editing the aircraft spec table, re-dump air_specs.json first:
 $env:SF_SPECS_OUT = "tools\blender\air_specs.json"; cargo test --release dump_air_specs_and_stats -- --nocapture
+
+# optional studio preview (example: J-20 front three-quarter; --view front / rear / side / top)
+blender.exe -b --factory-startup --python tools\blender\render_studio.py -- --blend assets\models\skyforge_models.blend --tag 01_j20 --out ..\previews\j20.png --view front --samples 32
 ```
 
-- **Runtime hook-up**: `src/gfx/blender_models.rs` parses SFM1 → `MeshBuilder`; `upload_static` in `lib.rs` prefers the Blender model and falls back to the procedural `models.rs` builder when an entry is missing. Unit tests `parses_asset` and `matches_procedural` verify the Blender mesh matches the original procedural geometry vertex-for-vertex (max error < 3e-4; since v9.8 `matches_procedural` covers all 49 player aircraft + 4 enemy liveries = 53 entries).
+- **Runtime hook-up**: `src/gfx/blender_models.rs` parses SFM2 → `MeshBuilder`; `upload_static` in `lib.rs` prefers the Blender model and falls back to the procedural `models.rs` builder if an entry is missing. `parses_asset` checks all 53 entries; `matches_procedural` covers the 46 legacy entries (44 player aircraft + 2 non-deluxe enemy liveries) within the quantization tolerance (1.5e-2); `deluxe_models_are_detailed` validates vertex / triangle minimums, nozzle metadata, finite unit normals, PBR ranges, index bounds and detailed landing gear for the five Studio Series airframes.
 
 ### Project layout & build
 
@@ -836,10 +918,11 @@ $env:SF_SPECS_OUT = "tools\blender\air_specs.json"; cargo test --release dump_ai
 skyforge-rt/
 ├─ Cargo.toml
 ├─ assets/
-│  ├─ models/skyforge_models.bin     Blender-exported model asset (SFM1, embedded into exe & apk at compile time)
-│  ├─ models/skyforge_models.blend   Blender source file (53 airframe objects)
+│  ├─ models/skyforge_models.bin     Blender-exported model asset (SFM2, ~7.6 MB, embedded into exe & apk at compile time)
+│  ├─ models/skyforge_models.blend   Blender source file (53 entries, ~7.2 MB)
 │  └─ simhei.ttf                     embedded CJK font
-├─ tools/blender/                    Blender modelling scripts & parametric spec table (see previous section)
+├─ tools/blender/                    Blender scripts, Studio Series library, studio renderer & spec table (see previous section)
+├─ tools/make_preview_sheet.py       contact-sheet / before-after composer (Pillow)
 ├─ android/
 │  ├─ AndroidManifest.xml
 │  ├─ res/mipmap-xxxhdpi/ic_launcher.png  app icon
@@ -859,10 +942,10 @@ skyforge-rt/
    ├─ audio.rs       cpal real-time synthesized sound (muted by default; silent stub on Android)
    ├─ mathx.rs       glam helpers + seeded Perlin noise (noise2 / fbm / ridged)
    └─ gfx/
-      ├─ blender_models.rs  SFM1 model-asset parser (aircraft(index, enemy))
+      ├─ blender_models.rs  SFM2 model-asset parser (aircraft(index, enemy), dequantization)
       ├─ mesh.rs            mesh builder
-      ├─ render.rs          wgpu renderer (slot management / shadow / reflection / scene / bloom / composite / UI pipelines)
-      └─ shaders/*.wgsl     scene / sky / ocean / fx / shadow / post / composite / ui
+      ├─ render.rs          wgpu renderer (slot management / shadow / reflection / scene / dual-scale bloom / composite / UI pipelines; generates the 256² detail normal + ORM maps procedurally at startup)
+      └─ shaders/*.wgsl     scene / sky / ocean / fx / shadow / post / composite / ui (v10.0: triplanar normal/ORM, 12-tap PCF, SSS, caustics, Fresnel rim, volumetric fog, ACESFitted)
 ```
 
 Build & test:
@@ -870,7 +953,7 @@ Build & test:
 ```powershell
 cd skyforge-rt
 cargo build --release      # output: target\release\SkyforgeRT.exe
-cargo test --release       # 42 unit tests: flight model / airline economy (all-aircraft purchase with money + the three gift drones, SFAL1 → SFAL2 and 46-bit SFAL2 → 49-bit SFAL2 save migration auto-granting the drones, the three money → tech exchange tiers ￥500→10 / ￥2,500→55 / ￥10,000→250 with an insufficient-funds guard, one-click exchange-all greedy best-tier breakdown / change kept under ￥50 / below-￥50 guard / save round-trip) / landing & take-off simulation (autopilot onto Runway 36, threshold touchdown, early-touchdown protection, steep dive still crashes, normal airline take-off is not re-captured on the runway, re-takeoff after an early touchdown) / +￥5,000 per Dogfight kill and +￥5,000 per Time Attack ring / ￥1,000,000 per kill and per ring on the author tiers / no-lock auto-tracking missiles / any aircraft landing in Air Superiority and taking off again + Blender asset parsing (49 player aircraft + 4 enemy = 53 entries) / procedural-parity tests (all 53 entries compared vertex-for-vertex, drones and airliners included) / Seedcraft (Perlin determinism & seed sensitivity / 18-digit seed range, format & parsing / random seed variety / same seed → same world / different seeds → different worlds / base corridor clearance & 8 waypoints / live reroll rebuilds the global world)
+cargo test --release       # 43 unit tests: flight model / airline economy (all-aircraft purchase with money + the three gift drones, SFAL1 → SFAL2 and 46-bit SFAL2 → 49-bit SFAL2 save migration auto-granting the drones, the three money → tech exchange tiers ￥500→10 / ￥2,500→55 / ￥10,000→250 with an insufficient-funds guard, one-click exchange-all greedy best-tier breakdown / change kept under ￥50 / below-￥50 guard / save round-trip) / landing & take-off simulation (autopilot onto Runway 36, threshold touchdown, early-touchdown protection, steep dive still crashes, normal airline take-off is not re-captured on the runway, re-takeoff after an early touchdown) / +￥5,000 per Dogfight kill and +￥5,000 per Time Attack ring / ￥1,000,000 per kill and per ring on the author tiers / no-lock auto-tracking missiles / any aircraft landing in Air Superiority and taking off again + Blender asset parsing (49 player aircraft + 4 enemy = 53 SFM2 entries) / procedural parity for the 46 legacy entries within quantization tolerance / `deluxe_models_are_detailed` checks for the five Studio Series airframes (vertex counts, nozzle metadata, finite unit normals, PBR ranges, index bounds, gear detail) / Seedcraft (Perlin determinism & seed sensitivity / 18-digit seed range, format & parsing / random seed variety / same seed → same world / different seeds → different worlds / base corridor clearance & 8 waypoints / live reroll rebuilds the global world)
 ```
 
 Android cross-compilation & packaging (requires JDK 21, Android SDK Platform 36, Build-Tools 36.0.0, the NDK 28 clang toolchain, and `rustup target add aarch64-linux-android`):
@@ -893,18 +976,25 @@ Repository root layout:
 game-1/
 ├─ README.md          this document (Chinese + English)
 ├─ SkyforgeRT.exe     ready-to-run Windows executable (embeds the Blender model asset)
-└─ SkyforgeRT.apk     Android package (arm64-v8a, embeds the same Blender model asset)
+├─ SkyforgeRT.apk     Android package (arm64-v8a, embeds the same Blender model asset)
+├─ SkyforgeRT.apk.idsig  APK v4 signature file
+└─ previews/          v9.9 Studio Series sheet, J-20 before/after card and individual studio renders
 ```
 
 > Checksums of this release (SHA-256):
-> - `SkyforgeRT.exe` (26,750,976 bytes): `64255022363BCA8AC89C032365897D1449B48C80066BB153D37760A3D56D1767`
-> - `SkyforgeRT.apk` (25,575,927 bytes): `E9FA3F0629AAEB62698FFC9B4DFFDE1D6510022160FD09DD0A06D078FFC771B9`
+> - `SkyforgeRT.exe` (22,824,960 bytes, v10.0): `6772C21F5052EC67F63E9466BC9BDCFF2F29C0DC58C2FFEC53D2D3C94566BC97`
+> - `SkyforgeRT.apk` (22,286,839 bytes, v10.0, same SFM2 asset): `D21E27E6DF85EBC010F75564ABA03A2F44661511EDDC6B3D0C4DB0F8F648D761`
+> - `skyforge-rt/assets/models/skyforge_models.bin` (7,629,098 bytes, SFM2): `9DDCC13B1988AE314E98B9672A136B0BEB3DBB684C8FAD7A965EE8D5D015A985`
+> - `skyforge-rt/assets/models/skyforge_models.blend` (7,216,607 bytes): `7AF5AD64A7FAEC1EC7A755F0CB02EEB10601E14532F6344CDCEFD73769D14A97`
 
 ### Notes & known limitations
 
 - The game **starts muted** (press `M` on Windows to enable synthesized SFX: engine roar, afterburner, lock tone, warnings, cannon and UI sounds); **the Android build has no audio output** and runs silent.
 - **The Android build has not been tested on a real device or emulator**: cross-compilation, the APK structure, ELF 16 KB page alignment and v2/v3 signature verification all pass, but touch feel and GPU driver compatibility across vendors (Vulkan / GLES 3.0) are unverified on hardware.
-- The Blender-exported meshes match the original procedural geometry vertex-for-vertex (max error < 3e-4), so the visuals are identical to the procedural version; edit the scripts in `tools/blender/` and re-export to change a shape.
+- **v9.9 deluxe scope**: J-20, J-16, F-22A, X-900 and C919 use the high-detail `sf_deluxe.py` meshes (no longer vertex-identical to the old procedural block-outs; guarded by `deluxe_models_are_detailed`), while the other 44 player aircraft and 2 non-deluxe enemy liveries still match the legacy procedural geometry within SFM2 quantization tolerance (~1.3 mm positions, 1/127 normals, 8-bit PBR).
+- **SFM2 & size**: positions are quantized to `u16 × 3` with per-entry `origin/step`, normals to `i8 × 3`, colour / roughness / metal to 8 bits, emission in 1/20 steps; parts above 65,535 indices automatically use 32-bit indices. The asset shrank from 9.75 MB to 7.63 MB and the exe from 26.75 MB to 22.82 MB; the APK is 22.29 MB, verified for v2 + v3 signatures and 16 KB page alignment (still not run on Android hardware or an emulator).
+- **v10.0 Render Pack (renderer / shader-only change)**: the detail maps are generated procedurally on the CPU at startup (256² normal + 256² ORM), with no new external assets; the triplanar detail tile is mapped at world scale ×0.60 (about 1.6 m per tile), so large airframes read as fine panel skin while the small drones (~3 m) get a fine-grained texture; every new parameter rides in the unused w components of the existing Frame uniform (`sun_color.w` = SSS strength, `horizon_color.w` = volumetric-fog strength, `misc.w` = detail-map strength, `ocean_params.w` = caustics strength) — the uniform layout and gameplay / save data are unchanged; the hangar sets `fog_vol = 0` and `caustics = 0` (no sea or fog indoors — detail maps / soft shadows / AO / SSS / rim light / the new ACES and dual-scale bloom are active).
+- **Startup optimisation**: only the current terrain map is built at startup; the other five fixed maps are uploaded on first selection (a one-off ~0.4–0.6 s build the first time a new map is chosen), while Seedcraft still rebuilds on seed changes. Measured cold start dropped from 2.96 s to ~0.58–0.66 s; the per-frame draw-uniform staging Vec is reused, a duplicate reflection-pass bind was removed, and release builds use fat LTO, a single codegen unit and `panic = "abort"`.
 - The cockpit view is a simplified nose view (no separate cockpit interior model).
 - In Air Superiority, any crash is reported as "aircraft shot down".
 - The hangar turntable spins slowly; very heavy aircraft (An-225 / B-2A / Y-20B / Tu-160M) look large when their nose faces the camera — normal perspective; drag the mouse to rotate the view away.
